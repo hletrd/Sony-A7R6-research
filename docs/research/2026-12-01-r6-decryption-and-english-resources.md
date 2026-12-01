@@ -19,7 +19,18 @@ The R6 output contained `firmware.fdat` (337,004,544 bytes), `firmware.tar` (336
 
 **Direct observation.** Six `string_english*.uxc` files are present in the R6 application resources. `string_english_func_j.uxc` contains the ASCII labels `White Balance`, `Shutter Speed`, `Focus Mode`, `Image Quality`, and `Movie Settings`. The resource is 171,856 bytes with SHA-256 `a917b7dcf9797b49465c2c124ba2f50f707e4ec5de8b17d2440dc889f7b6a038`.
 
-**Inference.** English menu text ships in the official Japan update package. Its presence makes a regional availability restriction more plausible than an update package with no English menu text. The installed resources and language selection behavior of a restricted body remain unverified.
+## Regional downloads
+
+**Direct observation.** Sony China's ILCE-7RM6 1.02 download, article `00003255`, completed with HTTP 200 and redirected to the same Sony CDN object as Sony Japan's 1.02 download. Both full files were 338,327,032 bytes and had the same SHA-256. `cmp -s` returned `0`. The English resources verified in the Japan package are therefore also present in the China package. [Sony Japan release](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/software/00413256) · [Sony China release](https://service.sony.com.cn/download/firm/00003255.html) · [Firmware manifest](../../data/firmware-manifest.json)
+
+Sony Japan and Sony China also link to the same `SCREADER.DAT` CDN object. HTTP HEAD requests followed both regional links to the same URL and returned HTTP 200, a matching ETag, and a content length of 2,377,576,088 bytes. The screen-reader check used response headers. [Sony Japan screen-reader download](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/software/00384399) · [Sony China screen-reader download](https://service.sony.com.cn/download/firm/00003231.html)
+
+## Sony language settings
+
+- **Initial setup.** The English Help Guide places language selection on the camera before Creators' App pairing. The Japanese guide begins with accessibility and privacy settings. Both guides list date and time, automatic power-off temperature, and device name as the settings handled by Creators' App during initial setup. [English setup guide](https://helpguide.sony.net/ilc/2620/v1/en/contents/211h_initial_settings.html) · [Japanese setup guide](https://helpguide.sony.net/ilc/2620/v1/ja/contents/211h_initial_settings.html)
+- **Screen reader.** The English, Korean, and Simplified Chinese guides describe adding an available screen-reader language and optionally changing the display language with it. They say available languages vary by country or region. The Japanese guide describes updating screen-reader data and omits the add-language option. Sony Asia's support article describes language-setting restrictions for Japanese purchases and limits English selection for Chinese purchases. Availability on a specific restricted R6 remains unverified. [English guide](https://helpguide.sony.net/ilc/2620/v1/en/contents/202h_screen_reader.html) · [Korean guide](https://helpguide.sony.net/ilc/2620/v1/ko/contents/202h_screen_reader.html) · [Chinese guide](https://helpguide.sony.net/ilc/2620/v1/zh-cn/contents/202h_screen_reader.html) · [Japanese guide](https://helpguide.sony.net/ilc/2620/v1/ja/contents/202h_screen_reader.html) · [Sony Asia restrictions](https://www.sony-asia.com/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/articles/00007605)
+
+**Inference.** Identical body firmware files coexist with different language options documented by Sony. This supports a body-dependent availability restriction. The location and behavior of that restriction on the user's camera remain unverified.
 
 ## Language change evidence
 
@@ -48,4 +59,22 @@ resource="$result_dir/R6/firmware.tar_unpacked/0700_part_image/dev/nflasha15.gz_
 shasum -a 256 "$resource"
 rg -a -o 'White Balance|Shutter Speed|Focus Mode|Image Quality|Movie Settings' "$resource" | sort -u
 shasum -a 256 BODYDATA.DAT A7R5_4.00.DAT
+```
+
+For the regional check, fetch both support-page download URLs into separate files. After both downloads complete, check the byte lengths and SHA-256, then compare with `cmp -s`.
+
+```sh
+set -e
+result_dir=$(mktemp -d)
+for market in jp cn; do
+  curl --proto '=https' --proto-redir '=https' -fsSL \
+    -o "$result_dir/BODYDATA-$market.DAT" \
+    "https://support.d-imaging.sony.co.jp/download/NEX/by48483927/BODYDATA.DAT?fm=$market"
+  wc -c < "$result_dir/BODYDATA-$market.DAT"
+  shasum -a 256 "$result_dir/BODYDATA-$market.DAT"
+  curl --proto '=https' --proto-redir '=https' -fsSIL \
+    -w 'Effective URL: %{url_effective}\n' \
+    "https://support.d-imaging.sony.co.jp/download/NEX/Oh4511df38/SCREADER.DAT?fm=$market"
+done
+cmp -s "$result_dir/BODYDATA-jp.DAT" "$result_dir/BODYDATA-cn.DAT"
 ```

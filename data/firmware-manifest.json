@@ -112,6 +112,17 @@
         "sha256": "831fa09a2839840cd0066fec2cc7ad68c0bb574ecd28ecd4305a64690eb454e9",
         "byte_for_byte_match": true
       },
+      "regional_download_comparison": {
+        "checked_on": "2026-12-01",
+        "market": "CN",
+        "baseline_market": "JP",
+        "release_page": "https://service.sony.com.cn/download/firm/00003255.html",
+        "download_url": "https://support.d-imaging.sony.co.jp/download/NEX/by48483927/BODYDATA.DAT?fm=cn",
+        "effective_download_url": "https://di.update.sony.net/NEX/by48483927/BODYDATA.DAT",
+        "size_bytes": 338327032,
+        "sha256": "831fa09a2839840cd0066fec2cc7ad68c0bb574ecd28ecd4305a64690eb454e9",
+        "cmp_exit_code": 0
+      },
       "error": "No decrypter found",
       "ufu_crc_valid": true,
       "extraction_follow_up": {

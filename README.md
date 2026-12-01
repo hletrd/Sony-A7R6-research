@@ -9,7 +9,7 @@ As of 2026-12-01, Sony lists **1.02** as the latest A7R VI body firmware. The of
 | Target | Result | Evidence |
 | --- | --- | --- |
 | A7R VI 1.02 | The updated `a7iv` branch decrypted and extracted the official package. Internal model ID `0x50030030` and version `1.02` were verified. | [Offline extraction](docs/research/2026-12-01-r6-decryption-and-english-resources.md#offline-extraction) |
-| A7R VI English menu | The official Japan package contains English menu text. Activation on a region-restricted 1.02 body remains unverified. | [English resources and tool status](docs/research/2026-12-01-r6-decryption-and-english-resources.md#english-menu-resources) |
+| A7R VI English menu | The Japan and China 1.02 downloads are byte-identical and contain English menu text. Activation on a region-restricted 1.02 body remains unverified. | [Regional downloads and language settings](docs/research/2026-12-01-r6-decryption-and-english-resources.md#regional-downloads) |
 | A7R V 4.00 | Decryption with `CXD90057_k8` and file extraction succeeded. Internal model ID `0x11030080` and version `4.00` were verified. | [Offline validation](docs/research/2026-11-05-fwtool-a7iv.md) |
 | Sony LUT Camera | Direct installation on A7R V or A7R VI is unverified. The project reports A6300 validation. | [LUT applicability](docs/research/2026-11-05-sony-lut-camera.md) |
 
