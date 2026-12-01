@@ -96,7 +96,7 @@
       "identified_version": null,
       "expected_model": "ILCE-7RM6",
       "expected_version": "1.02",
-      "identification_basis": "byte-for-byte match to the official Sony Japan download; internal FDAT identity unverified",
+      "identification_basis": "byte-for-byte match to the official Sony Japan download; see extraction_follow_up for internal FDAT identity",
       "official_hash_comparison_performed": true,
       "official_download": {
         "checked_on": "2026-11-25",
@@ -113,7 +113,24 @@
         "byte_for_byte_match": true
       },
       "error": "No decrypter found",
-      "ufu_crc_valid": true
+      "ufu_crc_valid": true,
+      "extraction_follow_up": {
+        "date": "2026-12-01",
+        "branch": "a7iv",
+        "tool_commit": "a2f77d6e471ab084b5c7af85e65a5f1fe64cbfc5",
+        "exit_code": 0,
+        "input_unchanged": true,
+        "crypter": "CXD90201_k0",
+        "model_id": "0x50030030",
+        "identified_model": "ILCE-7RM6",
+        "identified_version": "1.02",
+        "english_string_file_count": 6,
+        "english_string_sample": {
+          "file": "string_english_func_j.uxc",
+          "size_bytes": 171856,
+          "sha256": "a917b7dcf9797b49465c2c124ba2f50f707e4ec5de8b17d2440dc889f7b6a038"
+        }
+      }
     }
   ]
 }
