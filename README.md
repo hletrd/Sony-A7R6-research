@@ -9,13 +9,14 @@ As of 2026-12-07, Sony lists **1.02** as the latest A7R VI body firmware. The of
 | Target | Result | Evidence |
 | --- | --- | --- |
 | A7R VI 1.02 | The updated `a7iv` branch decrypted and extracted the official package. Internal model ID `0x50030030` and version `1.02` were verified. | [Offline extraction](docs/research/2026-12-01-r6-decryption-and-english-resources.md#offline-extraction) |
-| A7R VI English menu | The Japan and China 1.02 downloads are byte-identical and contain English menu text. Activation on a region-restricted 1.02 body remains unverified in the December 7 review. | [Regional downloads](docs/research/2026-12-01-r6-decryption-and-english-resources.md#regional-downloads) · [December 7 review](docs/research/2026-12-01-r6-decryption-and-english-resources.md#december-7-compatibility-review) |
+| A7R VI English menu | The Japan and China 1.02 downloads are byte-identical. The English, Japanese, Simplified Chinese, and Korean menu resources match on all 12,830 index keys. Activation on a region-restricted body remains unverified. | [Regional packages and menu resource coverage](docs/research/2026-12-07-regional-menu-resource-coverage.md) |
 | BIONZ XR2 comparison | A7 V 2.00 extraction and English resources verified. Sony's A7 V, A7R VI, and FX5 source archives contain closely related Linux 5.15.179 trees. | [Comparison and α6700 report](docs/research/2026-12-07-bionz-xr2-and-language-comparison.md) |
 | A7R V 4.00 | Decryption with `CXD90057_k8` and file extraction succeeded. Internal model ID `0x11030080` and version `4.00` were verified. | [Offline validation](docs/research/2026-11-05-fwtool-a7iv.md) |
 | Sony LUT Camera | Direct installation on A7R V or A7R VI is unverified. The project reports A6300 validation. | [LUT applicability](docs/research/2026-11-05-sony-lut-camera.md) |
 
 ## Research records
 
+- [Regional firmware and menu resource coverage](docs/research/2026-12-07-regional-menu-resource-coverage.md)
 - [BIONZ XR2 cameras and menu language evidence](docs/research/2026-12-07-bionz-xr2-and-language-comparison.md)
 - [A7R VI 1.02 decryption and English resources](docs/research/2026-12-01-r6-decryption-and-english-resources.md)
 - [A7R VI 1.02 release and static analysis](docs/research/2026-11-25-r6-firmware-1.02.md)

@@ -1,5 +1,7 @@
 # BIONZ XR2 cameras and menu language evidence
 
+The [regional firmware follow-up](2026-12-07-regional-menu-resource-coverage.md) adds the α6700 extraction, Japan-China byte comparisons, and per-language resource ID measurements.
+
 ## Camera lineup
 
 Sony's November Alpha catalog and FX5 product materials identify three camera families using BIONZ XR2 as of 2026-12-07. The FX5B is the FX5 package without the XLR handle. [Sony Alpha catalog](https://www.sony.jp/products/catalog/ichigan-a1_a9_a7series_2611.pdf#page=8) · [Sony FX5 product page](https://pro.sony/ue_US/products/handheld-camcorders/ilme-fx5)
