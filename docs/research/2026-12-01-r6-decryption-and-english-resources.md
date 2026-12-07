@@ -41,6 +41,14 @@ Sony Japan and Sony China also link to the same `SCREADER.DAT` CDN object. HTTP 
 
 **Unverified.** No reproducible public report reviewed here demonstrated activating English on a region-restricted R6 running 1.02 and retaining it after a restart. All local checks used firmware files and source code.
 
+## December 7 compatibility review
+
+**Direct observation.** Sony's Japan, US, and South Korea support listings still showed body firmware 1.02. The `fwtool` `a7iv` branch and PR #52 both pointed to the revision tested above. [Sony Japan](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads) · [Sony US](https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads) · [Sony Korea](https://www.sony.co.kr/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads) · [fwtool PR #52](https://github.com/ma1co/fwtool.py/pull/52)
+
+**Direct source observation.** PMCA-RE Reloaded's latest stable release, `v1.18.2` at `93dc56a7d568b2b9a4a931a0c36cd90a7c86e2fd`, and its latest prerelease, `v1.19.0-rc.4` at `e330c9b724f72dd3a830893304e18760ff33a349`, both return `SenserV2Unsupported`. Their `senser.rs` and `devices.rs` files matched byte for byte across the two revisions. The device table continued to mark the R6 community report as disputed. [Stable release](https://github.com/masterflai/pmca-re-reloaded/releases/tag/v1.18.2) · [Prerelease](https://github.com/masterflai/pmca-re-reloaded/releases/tag/v1.19.0-rc.4) · [Authentication code](https://github.com/masterflai/pmca-re-reloaded/blob/e330c9b724f72dd3a830893304e18760ff33a349/crates/pmca-usb/src/senser.rs#L403-L420) · [Device table](https://github.com/masterflai/pmca-re-reloaded/blob/e330c9b724f72dd3a830893304e18760ff33a349/crates/pmca-app/src/devices.rs#L529-L535)
+
+**Unverified.** A new search using `ILCE-7RM6`, `A7R VI`, and `A7RVI` found no reproducible English activation report on a region-restricted 1.02 body. Issue #722 still contained the single August claim. The Camera Language service continued to list the model as requiring a compatibility inquiry. [Issue #722](https://github.com/ma1co/Sony-PMCA-RE/issues/722) · [Service compatibility list](https://cameralanguage.com/en/)
+
 ## Reproduction
 
 The run used macOS 27.2.1 arm64, CPython 3.14.2 managed with uv 0.13.5, pycryptodomex 3.24.1, and PyYAML 6.0.3. Run from a local workspace containing the two verified inputs and this Python environment at `.venv`. Place the Sony Japan package at `BODYDATA.DAT`.
