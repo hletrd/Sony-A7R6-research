@@ -30,6 +30,10 @@ As of 2026-12-09, Sony lists **1.02** as the latest A7R VI body firmware. The of
 - [Firmware identification metadata](data/firmware-manifest.json)
 - [Repository instructions](AGENTS.md)
 
+## Daily public-source review
+
+The mac0 user crontab runs [the review script](tools/daily_r6_review.py) once a day at 09:00 KST. It checks Sony's firmware listing, the tracked GitHub issues and releases, and recent GitHub activity for `ILCE-7RM6`. Dated Markdown summaries go to `sony-camera/artifacts/daily-r6-review/` in the companion workspace. The reports record source failures and leave interpretation of new claims to research review.
+
 ## Local analysis
 
 Original firmware and extracted files are excluded from this repository. Identify inputs by their recorded filenames, sizes, and SHA-256 hashes. Use the recorded tool commits and generate outputs in a separate directory.
