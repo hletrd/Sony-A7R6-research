@@ -1,0 +1,30 @@
+# A7R VI CAMSET and language support
+
+## Firmware and service access
+
+**Direct observation.** On 2026-12-09, Sony's Japan and US download pages still listed 1.02 as the latest A7R VI body firmware. The `fwtool` `a7iv` branch remained at the revision used for the [verified stock extraction](2026-12-01-r6-decryption-and-english-resources.md#offline-extraction). A new search of public reports found no reproducible English activation on a region-restricted R6 1.02. [Sony Japan](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads) · [Sony US](https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads) · [fwtool branch](https://github.com/DavidBuchanan314/fwtool.py/tree/a7iv) · [R6 language issue](https://github.com/ma1co/Sony-PMCA-RE/issues/722)
+
+**Direct source observation.** PMCA-RE Reloaded's latest stable release was `v1.19.0` at `db4ba7c8ed5983210c1f6c8113635fe17bd7e8e0`. Both that release and the reviewed `main` commit `743fd53e0eca255f1adb0ad975e51f944d7d9cfd` return `SenserV2Unsupported` for newer service authentication and mark R6 community support as disputed. The release notes' Japanese-to-English result refers to the `HDR-TG5V` camcorder. [Release notes](https://github.com/masterflai/pmca-re-reloaded/releases/tag/v1.19.0) · [Release authentication code](https://github.com/masterflai/pmca-re-reloaded/blob/db4ba7c8ed5983210c1f6c8113635fe17bd7e8e0/crates/pmca-usb/src/senser.rs#L403-L420) · [Current device table](https://github.com/masterflai/pmca-re-reloaded/blob/743fd53e0eca255f1adb0ad975e51f944d7d9cfd/crates/pmca-app/src/devices.rs#L608-L617)
+
+## CAMSET scope
+
+PMCA 1.19.0 adds reading CAMSET files over USB in PC Remote mode. The maintainer reports that the result matched the card export on an A7CR (`ILCE-7CR`). Sony's A7 V and A7R VI Help Guides list `Language` among the settings excluded from Save/Load Settings. Sony also limits loading to the same camera model and warns that firmware version differences can prevent loading. The USB transport gives another way to read the standard settings export. A language change using that export remains unverified. [PMCA CAMSET release notes](https://github.com/masterflai/pmca-re-reloaded/releases/tag/v1.19.0) · [A7 V Help Guide](https://helpguide.sony.net/ilc/2540/v1/en/contents/0601_save_load_settings.html) · [A7R VI Help Guide](https://helpguide.sony.net/ilc/2620/v1/en/contents/0601_save_load_settings.html)
+
+**External report.** `rohanpandula` reported mapping 211 stills settings with 875 named choices on A7R VI 1.02 and a final restore with zero differences against the original settings backup. On December 7, `camset-dev` pointed to the A7 V definition as a reference for that mapping. Camset 0.5.1 (`1d4cec0636ef41a047ba759e33550842868e8240`) includes definitions for A7 V 2.00 and A7R V 4.00. Its published definitions directory had no R6 entry. [R6 mapping report](https://github.com/camset-dev/camset/issues/10) · [Maintainer follow-up](https://github.com/camset-dev/camset/issues/10#issuecomment-7496109322) · [Camset 0.5.1 release](https://github.com/camset-dev/camset/releases/tag/v0.5.1) · [Published definitions](https://github.com/camset-dev/camset/tree/1d4cec0636ef41a047ba759e33550842868e8240/editor/definitions)
+
+**Direct source observation.** The A7 V and A7R V definition JSON files each contain 42 My Menu slot entries whose choice lists include the `Language` label. Neither definition contains a setting with `language` in its `.settings[].name` field. The 42 entries describe menu shortcuts. They supply no evidence of an editable display-language value in CAMSET. [A7 V definition](https://github.com/camset-dev/camset/blob/1d4cec0636ef41a047ba759e33550842868e8240/editor/definitions/ILCE-7M5_fw2.00.json) · [A7R V definition](https://github.com/camset-dev/camset/blob/1d4cec0636ef41a047ba759e33550842868e8240/editor/definitions/ILCE-7RM5_fw4.00.json)
+
+## Reproduction
+
+Inspect the pinned definitions using GitHub CLI and `jq`. The command prints settings counts and labels. It makes no camera connection.
+
+```sh
+for model in ILCE-7M5_fw2.00 ILCE-7RM5_fw4.00; do
+  gh api -H 'Accept: application/vnd.github.raw+json' \
+    "repos/camset-dev/camset/contents/editor/definitions/$model.json?ref=1d4cec0636ef41a047ba759e33550842868e8240" |
+    jq '{model, settings: (.settings | length),
+      named_language_settings: [.settings[].name | strings | select(test("language"; "i"))],
+      names_with_language_choice: [.settings[] |
+        select([.values | .. | strings | select(. == "Language")] | length > 0) | .name]}'
+done
+```
