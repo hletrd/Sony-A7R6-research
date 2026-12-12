@@ -42,7 +42,15 @@ A7R VI [Dual Gain Shooting](https://helpguide.sony.net/ilc/2620/v1/en/contents/2
 
 The collected [Hearts-Ace R5 source at be3dc9a](https://github.com/Hearts-Ace/sony-a7r5-custom-firmware/tree/be3dc9a622a797ce72270ff39a5d44ccaa33edc8) includes FL2/FL3 slot work and custom color-processing code. Its README distinguishes the main branch from a separate, unmerged photo/PPLUT branch. Those maintainer claims are external evidence; this workspace has not built or installed the modified firmware. Custom Look processing does not by itself establish a generic native user-LUT implementation.
 
-Locally, R5 4.00 extraction has succeeded; the input classified as R6 1.02 has not been decrypted. The [fwtool author reports successful extraction for FX3 and A1 II](https://github.com/ma1co/fwtool.py/pull/52#issuecomment-5625960817), but those donor images have not been tested in this workspace. See the [local extraction record](2026-11-05-fwtool-a7iv.md).
+The November 5 run extracted R5 4.00. The December 1 run extracted R6 1.02. The fwtool author also reports extracting FX3 and A1 II firmware. Local validation covers the R5 and R6 packages. [November 5 extraction record](2026-11-05-fwtool-a7iv.md) · [R6 extraction record](2026-12-01-r6-decryption-and-english-resources.md#offline-extraction) · [fwtool author report](https://github.com/ma1co/fwtool.py/pull/52#issuecomment-5625960817)
+
+## December 12 Arcane Lantern reports
+
+- **External report.** Arcane Lantern's A7R V kit describes working 3840 × 2560 recording at 23.98p in XAVC HS on firmware 4.00. Its full-height window and De-Squeeze Display contribution merged on December 9. The same day's kit documentation reports a working Big 6 display on an A7R V. [Kit notes at the reviewed commit](https://github.com/ArcaneLantern/a7rv-open-gate-test/blob/a14c222b356cc7771a254005e9411479a65db75b/README.md) · [Merged contribution](https://github.com/ArcaneLantern/a7rv-open-gate-test/pull/6)
+- **External report.** On December 11, `lynchseattle` reported a 182.88-second clip on an A7R V 4.00 in PAL mode at 3840 × 2560, 25p, HEVC 10-bit 4:2:2, and about 140 Mb/s. The report also gives a 3:2 clip XML layout. The contribution was still open at the December 12 check. In-camera playback of the 25p HEVC clip was unverified in that report. [A7R V 25p report](https://github.com/ArcaneLantern/a7rv-open-gate-test/pull/9)
+- **External report.** On December 10, `turbojosh22` reported an FX30 6.01 recording at 5760 × 3840 and 23.98p lasting approximately 57 minutes 42 seconds with zero dropped frames in the reported clip. The report covers the tester's FX30 configuration. [FX30 long recording report](https://github.com/ArcaneLantern/fx30-open-gate-test/issues/49)
+
+The public Arcane Lantern repository list contained no A7R VI project at the December 12 check. This workspace reviewed reports and repository status. A7R VI compatibility remains unverified. [Arcane Lantern repositories](https://github.com/orgs/ArcaneLantern/repositories)
 
 ## Initial investigation order
 

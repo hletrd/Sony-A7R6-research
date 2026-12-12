@@ -12,6 +12,7 @@ As of 2026-12-12, Sony lists **1.02** as the latest A7R VI body firmware. The of
 | A7R VI English menu | The English, Japanese, Simplified Chinese, and Korean menu resources match on all 12,830 index keys. Sony excludes the language setting from CAMSET exports. Activation on a region-restricted body remains unverified. | [Regional packages and resources](docs/research/2026-12-07-regional-menu-resource-coverage.md) · [CAMSET and PMCA review](docs/research/2026-12-09-r6-camset-and-pmca-review.md) |
 | BIONZ XR2 comparison | A7 V 2.00 extraction and English resources verified. Sony's A7 V, A7R VI, and FX5 source archives contain closely related Linux 5.15.179 trees. | [Comparison and α6700 report](docs/research/2026-12-07-bionz-xr2-and-language-comparison.md) |
 | A7R V 4.00 | Decryption with `CXD90057_k8` and file extraction succeeded. Internal model ID `0x11030080` and version `4.00` were verified. | [Offline validation](docs/research/2026-11-05-fwtool-a7iv.md) |
+| A7R V video experiments | Arcane Lantern reports working 3:2 open gate and Big 6 on the A7R V 4.00. A contributor also reports a PAL 25p HEVC recording in an open PR. | [December 12 reports](docs/research/2026-11-05-a7rv-feature-port-candidates.md#december-12-arcane-lantern-reports) |
 | Sony LUT Camera | Direct installation on A7R V or A7R VI is unverified. The project reports A6300 validation. | [LUT applicability](docs/research/2026-11-05-sony-lut-camera.md) |
 
 ## Research records
