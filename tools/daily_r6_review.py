@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 SONY = "https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads"
 GH = "/opt/homebrew/bin/gh"
+CAMSET_DEFINITIONS = "https://github.com/camset-dev/camset/tree/main/editor/definitions"
 SOURCES = {
     "R6 service diagnostics": "repos/ma1co/Sony-PMCA-RE/issues/773",
     "R6 language request": "repos/ma1co/Sony-PMCA-RE/issues/722",
@@ -57,11 +58,22 @@ def recent_issues(since):
     result = github("search/issues?" + urlencode({"q": query, "per_page": 30, "sort": "updated"}))
     if result["incomplete_results"]:
         raise ValueError("GitHub returned incomplete search results")
-    terms = re.compile(r"languag|senser|firmware|diagnostic|camset|unlock", re.I)
+    terms = re.compile(r"languag|senser|firmware|diagnostic|camset|unlock|stills-only", re.I)
     return [
         f"- [{item['title']}]({item['html_url']}) · updated {item['updated_at']}"
         for item in result["items"] if terms.search(item["title"])
     ]
+
+
+def camset_definition_line():
+    files = github("repos/camset-dev/camset/contents/editor/definitions?ref=main")
+    definitions = [
+        file["name"]
+        for file in files
+        if file["name"].startswith("ILCE-7RM6_") and file["name"].endswith(".json")
+    ]
+    status = ", ".join(sorted(definitions)) if definitions else "Awaiting an R6 definition"
+    return f"{status} · [Camset definitions]({CAMSET_DEFINITIONS})"
 
 
 def main():
@@ -73,6 +85,7 @@ def main():
     checks = {"Official firmware": firmware_line}
     for label, endpoint in SOURCES.items():
         checks[label] = lambda endpoint=endpoint: github_line(endpoint)
+    checks["R6 CAMSET definition on main"] = camset_definition_line
     errors = (OSError, subprocess.SubprocessError, ValueError, KeyError)
     for label, check in checks.items():
         try:

@@ -4,7 +4,7 @@ Public research into Sony A7R VI (ILCE-7RM6) firmware and A7R V (ILCE-7RM5) feat
 
 ## Current status
 
-As of 2026-12-09, Sony lists **1.02** as the latest A7R VI body firmware. The official Japanese download matches the local research copy byte for byte. [Sony Japan downloads](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads)
+As of 2026-12-12, Sony lists **1.02** as the latest A7R VI body firmware. The official Japanese download matches the local research copy byte for byte. [Sony Japan downloads](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads)
 
 | Target | Result | Evidence |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ As of 2026-12-09, Sony lists **1.02** as the latest A7R VI body firmware. The of
 
 ## Daily public-source review
 
-The mac0 user crontab runs [the review script](tools/daily_r6_review.py) once a day at 09:00 KST. It checks Sony's firmware listing, the tracked GitHub issues and releases, and recent GitHub activity for `ILCE-7RM6`. Dated Markdown summaries go to `sony-camera/artifacts/daily-r6-review/` in the companion workspace. The reports record source failures and leave interpretation of new claims to research review.
+The mac0 user crontab runs the review script once a day at 09:00 KST. It checks Sony's firmware listing, the tracked GitHub issues and releases, the Camset definitions directory, and recent GitHub activity for `ILCE-7RM6`. Dated Markdown summaries go to `sony-camera/artifacts/daily-r6-review/` in the companion workspace. The reports record source failures and leave interpretation of new claims to research review. [Review script](tools/daily_r6_review.py)
 
 ## Local analysis
 

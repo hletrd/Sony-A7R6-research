@@ -18,6 +18,12 @@ PMCA 1.19.0 adds reading CAMSET files over USB in PC Remote mode. The maintainer
 
 **Direct source observation.** The A7 V and A7R V definition JSON files each contain 42 My Menu slot entries whose choice lists include the `Language` label. Neither definition contains a setting with `language` in its `.settings[].name` field. The 42 entries describe menu shortcuts. They supply no evidence of an editable display-language value in CAMSET. [A7 V definition](https://github.com/camset-dev/camset/blob/1d4cec0636ef41a047ba759e33550842868e8240/editor/definitions/ILCE-7M5_fw2.00.json) · [A7R V definition](https://github.com/camset-dev/camset/blob/1d4cec0636ef41a047ba759e33550842868e8240/editor/definitions/ILCE-7RM5_fw4.00.json)
 
+## December 12 follow-up
+
+**External report.** On December 10 UTC, `camset-dev` accepted the proposed scope for an initial stills-only A7R VI 1.02 definition and invited a pull request. The contribution would document the reported still-photo settings, with video modes available for later work. [Maintainer reply](https://github.com/camset-dev/camset/issues/10#issuecomment-7596361982)
+
+**Direct observation.** On December 12, the latest Camset release was 0.5.3 at `3638286fc31625715a2394beb1a14b108223c170`. Its definitions directory and the current `main` directory had no R6 entry. The public pull-request search for `ILCE-7RM6` in the Camset repository returned zero results. The SENSER diagnostic issue #773 still had zero public replies. Sony still listed firmware 1.02, and PMCA-RE Reloaded's latest stable version remained 1.19.0. English-menu activation on a region-restricted R6 remains unverified. [Camset release](https://github.com/camset-dev/camset/releases/tag/v0.5.3) · [Definitions](https://github.com/camset-dev/camset/tree/3638286fc31625715a2394beb1a14b108223c170/editor/definitions) · [Diagnostic issue](https://github.com/ma1co/Sony-PMCA-RE/issues/773) · [Sony downloads](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads) · [PMCA release](https://github.com/masterflai/pmca-re-reloaded/releases/tag/v1.19.0)
+
 ## Reproduction
 
 Inspect the pinned definitions using GitHub CLI and `jq`. The command prints settings counts and labels. It makes no camera connection.
