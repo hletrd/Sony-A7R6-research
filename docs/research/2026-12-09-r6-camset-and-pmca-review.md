@@ -24,6 +24,12 @@ PMCA 1.19.0 adds reading CAMSET files over USB in PC Remote mode. The maintainer
 
 **Direct observation.** On December 12, the latest Camset release was 0.5.3 at `3638286fc31625715a2394beb1a14b108223c170`. Its definitions directory and the current `main` directory had no R6 entry. The public pull-request search for `ILCE-7RM6` in the Camset repository returned zero results. The SENSER diagnostic issue #773 still had zero public replies. Sony still listed firmware 1.02, and PMCA-RE Reloaded's latest stable version remained 1.19.0. English-menu activation on a region-restricted R6 remains unverified. [Camset release](https://github.com/camset-dev/camset/releases/tag/v0.5.3) · [Definitions](https://github.com/camset-dev/camset/tree/3638286fc31625715a2394beb1a14b108223c170/editor/definitions) · [Diagnostic issue](https://github.com/ma1co/Sony-PMCA-RE/issues/773) · [Sony downloads](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads) · [PMCA release](https://github.com/masterflai/pmca-re-reloaded/releases/tag/v1.19.0)
 
+## A7R VI video and RAW follow-up
+
+**Direct observation.** On December 12, the Arcane Lantern organization listed 20 public repositories. None listed the A7R VI in its repository name. The organization's GitHub issue and pull-request search for `ILCE-7RM6` also returned zero results. Sony lists 7680 × 4320 for the R6's 8K recording and 3840 × 2160 for its 4K recording. A 3:2 open-gate recording on an R6 remains unverified in the sources reviewed. [Arcane Lantern repositories](https://github.com/orgs/ArcaneLantern/repositories) · [Sony R6 recording specifications](https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/specifications) · [A7R V reports](2026-11-05-a7rv-feature-port-candidates.md#december-12-arcane-lantern-reports)
+
+**External report.** On December 7, `puzza007` submitted an open PR in NarrativeApp's LibRaw fork carrying its A7 V and A7R VI ARW 6.0 changes onto LibRaw 0.22.3. The author reported identical decoded output before and after the port on 12 R6 and six A7 V files. This concerns decoding files on a computer. A separate open dnglab PR proposes an R6 lens-ID metadata fix and reports a hardware sample from the A7 V. It leaves R6 sample validation open. [NarrativeApp LibRaw PR](https://github.com/NarrativeApp/LibRaw/pull/7) · [dnglab PR](https://github.com/dnglab/dnglab/pull/1021)
+
 ## Reproduction
 
 Inspect the pinned definitions using GitHub CLI and `jq`. The command prints settings counts and labels. It makes no camera connection.
