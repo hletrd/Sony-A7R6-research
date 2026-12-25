@@ -17,3 +17,13 @@
 ## Daily review
 
 The mac0 job produced all nine scheduled 09:00 KST reports from December 13 through December 21. The daily job tracks source changes. This review checked the corresponding public release notes, issues, and repository trees.
+
+## December 25 follow-up
+
+**Direct observation.** Sony still lists 1.02 for the A7R VI. The #773 diagnostic report remains open with zero public replies. PMCA-RE Reloaded 1.21.0, released on December 24 at `ab03dcc1c6cdf34da84411ad95a3570c38ea8cbf`, still returns `SenserV2Unsupported` for the newer service authentication and lists the R6 report as disputed. English-menu activation on a region-restricted R6 remains unverified. [Sony Japan downloads](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads) · [Diagnostic report](https://github.com/ma1co/Sony-PMCA-RE/issues/773) · [PMCA 1.21.0](https://github.com/masterflai/pmca-re-reloaded/releases/tag/v1.21.0) · [Authentication status](https://github.com/masterflai/pmca-re-reloaded/blob/ab03dcc1c6cdf34da84411ad95a3570c38ea8cbf/crates/pmca-usb/src/senser.rs#L403-L420)
+
+**Direct source observation.** Camset 0.6.6 at `b14ab878ebf03d7b4eae36c29369f98e6edd052a` and the reviewed `main` definitions directory had no R6 entry. The stills mapping issue remains open. Arcane Lantern's unified catalogue still contained 18 model directories at `28a9de3e0e5e2881ea6fe4d46fb0d2bce82c0cff`, with R6 open gate unverified. [Camset definitions](https://github.com/camset-dev/camset/tree/b14ab878ebf03d7b4eae36c29369f98e6edd052a/editor/definitions) · [Mapping issue](https://github.com/camset-dev/camset/issues/10) · [Arcane Lantern catalogue](https://github.com/ArcaneLantern/arcane-lantern-patch-kit/tree/28a9de3e0e5e2881ea6fe4d46fb0d2bce82c0cff/catalogue/cameras)
+
+**Direct source observation.** Upstream LibRaw lists R6 support in its November `202611` snapshot. The upstream 0.22.3 tag's camera list has no R6 entry. The [NarrativeApp branch described above](#raw-decoding-and-bluetooth) carries its own R6 decoder changes onto 0.22.3. [LibRaw snapshot announcement](https://www.libraw.org/node/2882) · [Upstream 0.22.3 camera list](https://github.com/LibRaw/LibRaw/blob/cf02d66eb5c19d4e46df7aee0582e47a4918509a/src/tables/cameralist.cpp)
+
+The mac0 job produced all four scheduled 09:00 KST reports from December 22 through December 25. No source check reported a failure in those runs.

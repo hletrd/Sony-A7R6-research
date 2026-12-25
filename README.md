@@ -4,13 +4,13 @@ Public research into Sony A7R VI (ILCE-7RM6) firmware and A7R V (ILCE-7RM5) feat
 
 ## Current status
 
-As of 2026-12-21, Sony lists **1.02** as the latest A7R VI body firmware. The official Japanese download matches the local research copy byte for byte. [Sony Japan downloads](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads)
+As of 2026-12-25, Sony lists **1.02** as the latest A7R VI body firmware. The official Japanese download matches the local research copy byte for byte. [Sony Japan downloads](https://support.sony.jp/electronics/support/e-mount-body-ilce-7-series/ilce-7rm6/downloads)
 
 | Target | Result | Evidence |
 | --- | --- | --- |
 | A7R VI 1.02 | The updated `a7iv` branch decrypted and extracted the official package. Internal model ID `0x50030030` and version `1.02` were verified. | [Offline extraction](docs/research/2026-12-01-r6-decryption-and-english-resources.md#offline-extraction) |
 | A7R VI English menu | The English, Japanese, Simplified Chinese, and Korean menu resources match on all 12,830 index keys. Sony excludes the language setting from CAMSET exports. Activation on a region-restricted body remains unverified. | [Regional packages and resources](docs/research/2026-12-07-regional-menu-resource-coverage.md) · [CAMSET and PMCA review](docs/research/2026-12-09-r6-camset-and-pmca-review.md) |
-| A7R VI open gate | Sony lists 16:9 rasters for 8K and 4K recording. The December 21 Arcane Lantern catalogue has no R6 profile. | [December 21 status](docs/research/2026-12-21-r6-public-status.md#firmware-and-camera-side-support) |
+| A7R VI open gate | Sony lists 16:9 rasters for 8K and 4K recording. The Arcane Lantern catalogue reviewed December 25 has no R6 profile. | [December 25 follow-up](docs/research/2026-12-21-r6-public-status.md#december-25-follow-up) |
 | BIONZ XR2 comparison | A7 V 2.00 extraction and English resources verified. Sony's A7 V, A7R VI, and FX5 source archives contain closely related Linux 5.15.179 trees. | [Comparison and α6700 report](docs/research/2026-12-07-bionz-xr2-and-language-comparison.md) |
 | A7R V 4.00 | Decryption with `CXD90057_k8` and file extraction succeeded. Internal model ID `0x11030080` and version `4.00` were verified. | [Offline validation](docs/research/2026-11-05-fwtool-a7iv.md) |
 | A7R V video experiments | Arcane Lantern reports working 3:2 open gate and Big 6 on the A7R V 4.00. A contributor also reports a PAL 25p HEVC recording in an open PR. | [December 12 reports](docs/research/2026-11-05-a7rv-feature-port-candidates.md#december-12-arcane-lantern-reports) |
