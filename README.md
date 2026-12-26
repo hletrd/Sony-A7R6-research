@@ -20,6 +20,7 @@ As of 2026-12-26, Sony lists **4.00** for the A7R V and **1.02** for the A7R VI.
 
 ## Research records
 
+- [A7R V and VI settings evidence, AF-C lens limits, and RAW dimensions](docs/research/2026-12-26-settings-bursts-and-raw.md)
 - [A7R V and A7R VI firmware, shooting, and software comparison](docs/research/2026-12-26-a7rv-a7rvi-comparison.md)
 - [A7R V 59.94p open gate and custom firmware](docs/research/2026-12-26-a7rv-public-feature-status.md)
 - [A7 IV open gate, RAW video, and burst tests](docs/research/2026-12-26-a7-iv-public-feature-status.md)
