@@ -18,3 +18,15 @@ These research candidates were collected on 2026-11-05. Their target cameras and
 | [EnglandLobster/sony-lut-camera](https://github.com/EnglandLobster/sony-lut-camera) | LUT processing in older Android/PMCA environments |
 
 The source collection was refreshed on 2026-11-25. See the [A7R VI 1.02 follow-up](research/2026-11-25-r6-firmware-1.02.md), [fwtool experiment](research/2026-11-05-fwtool-a7iv.md), and [LUT applicability review](research/2026-11-05-sony-lut-camera.md) for the specific revisions and behavior checked.
+
+## Public evidence reviewed on December 26
+
+| Source | Coverage |
+| --- | --- |
+| [Arcane Lantern A7R V kit](https://github.com/ArcaneLantern/a7rv-open-gate-test) and [unified catalogue](https://github.com/ArcaneLantern/arcane-lantern-patch-kit) | R5 hardware reports and emulator records. The reviewed catalogues have no R6 profile. |
+| [ArakiW A7R V source](https://github.com/ArakiW/sony-a7r5-custom-firmware) | R5 computational stills and monitoring features, with author-reported camera results. |
+| [Yangzhihong23 A7R VI notes](https://github.com/Yangzhihong23/a7rvi-firmware-notes) | Independent static and emulator evidence about R6 1.02 lens, burst, AF, and storage behavior. |
+| [Camset](https://github.com/camset-dev/camset) | Model- and firmware-specific settings coverage, with proofs for selected R5 settings. |
+| [CineD camera database](https://www.cined.com/camera-database/) and [Atomos camera compatibility](https://www.atomos.com/compatible-cameras/) | Measured video timings and recorder-side RAW modes for both bodies. |
+
+The [December 26 comparison](research/2026-12-26-a7rv-a7rvi-comparison.md) identifies pinned revisions, firmware versions, and outstanding checks.
