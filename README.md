@@ -13,12 +13,13 @@ As of 2026-12-25, Sony lists **1.02** as the latest A7R VI body firmware. The of
 | A7R VI open gate | Sony lists 16:9 rasters for 8K and 4K recording. The Arcane Lantern catalogue reviewed December 25 has no R6 profile. | [December 25 follow-up](docs/research/2026-12-21-r6-public-status.md#december-25-follow-up) |
 | BIONZ XR2 comparison | A7 V 2.00 extraction and English resources verified. Sony's A7 V, A7R VI, and FX5 source archives contain closely related Linux 5.15.179 trees. | [Comparison and α6700 report](docs/research/2026-12-07-bionz-xr2-and-language-comparison.md) |
 | A7R V 4.00 | Decryption with `CXD90057_k8` and file extraction succeeded. Internal model ID `0x11030080` and version `4.00` were verified. | [Offline validation](docs/research/2026-11-05-fwtool-a7iv.md) |
-| A7R V video experiments | Arcane Lantern reports working 3:2 open gate and Big 6 on the A7R V 4.00. A contributor also reports a PAL 25p HEVC recording in an open PR. | [December 12 reports](docs/research/2026-11-05-a7rv-feature-port-candidates.md#december-12-arcane-lantern-reports) |
+| A7R V video experiments | Public A7R V 4.00 tests cover 3840 × 2560 open gate at 23.98p, 25p, and 59.94p, plus Big 6 and de-squeeze. The 59.94p recording uses a binned readout and has unreliable in-camera playback. | [December 26 review](docs/research/2026-12-26-a7rv-public-feature-status.md) |
 | A7 IV video and stills experiments | Public hardware reports cover 29.97p open gate, 5.8K-oversampled 4K 50p, RAW video, USB-C SSD recording, and faster electronic-shutter bursts. These results apply to the cited ILCE-7M4 builds. | [December 26 review](docs/research/2026-12-26-a7-iv-public-feature-status.md) |
 | Sony LUT Camera | Direct installation on A7R V or A7R VI is unverified. The project reports A6300 validation. | [LUT applicability](docs/research/2026-11-05-sony-lut-camera.md) |
 
 ## Research records
 
+- [A7R V 59.94p open gate and custom firmware](docs/research/2026-12-26-a7rv-public-feature-status.md)
 - [A7 IV open gate, RAW video, and burst tests](docs/research/2026-12-26-a7-iv-public-feature-status.md)
 - [A7R VI public status on December 21](docs/research/2026-12-21-r6-public-status.md)
 - [A7R VI CAMSET and language support](docs/research/2026-12-09-r6-camset-and-pmca-review.md)
