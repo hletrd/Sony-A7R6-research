@@ -41,3 +41,15 @@ The [December 26 comparison](research/2026-12-26-a7rv-a7rvi-comparison.md) ident
 | [Saschl/alpha-gps](https://github.com/Saschl/alpha-gps/pull/387) (`#368`, `#387`), [masterflai/pmca-re-reloaded](https://github.com/masterflai/pmca-re-reloaded) (`v1.21.0`), [camset-dev/camset](https://github.com/camset-dev/camset) (`v0.7.5`) | Community BLE GPS confirmation on A7R VI, post-CXD90014 FDAT decryption and CAMSET tooling status as of 2026-12-30. |
 
 See [External BIONZ XR2 research audit and A7R VI binary cross-verification](research/2026-12-30-external-repos-and-r6-cross-verification.md) for pinned commit SHAs, verification status, and binary proofs.
+
+## Public evidence reviewed on December 31
+
+| Source | Coverage |
+| --- | --- |
+| [Kolari Vision Sony A7R VI Teardown and Disassembly](https://kolarivision.com/sony-a7r-vi-teardown-and-disassembly/) | External teardown report for `ILCE-7RM6` documenting the redesigned interior mount, port-side-first disassembly sequence, and alloy thermal framing around the 66.8 MP stacked sensor and BIONZ XR2 (`CXD90201`). Discrete DRAM and FPGA package markings are not yet publicly photographed. |
+| [Kolari Vision Sony A7R V Teardown Guide](https://kolarivision.com/sony-a7r-v-teardown/) | External teardown report for `ILCE-7RM5` documenting the multi-layered internal assembly and PoP/MCP memory packaging over `CXD90057`, cross-checked against local `MIS.bin` Nanya LPDDR4/4X speed bins. |
+| A7 V (`ILCE-7M5`) teardown coverage (*Hansom's Repairs*, *二手光圈*, *TheNewCamera*, *SonyAddict*, Reddit) | External teardown reports describing the AT&S HDI mainboard, full magnesium alloy rear heatsink chassis, modular dual USB-C circuitry, and monolithic BIONZ XR2 (`CXD90201`) with PoP-stacked Micron LPDDR5 marked `D8DNH`. |
+| Micron FBGA & component catalog (`D8DNH` -> `MT62F1G64D4EK-023 WT:C`) | Catalog reference decoding `D8DNH` to a 64 Gbit (8 GiB, 1G × 64-bit QDP, 441-ball TFBGA) LPDDR5/LPDDR5X package rated up to 8533 MT/s (4266 MHz clock); one secondary Reddit citation instead referenced a 24 Gbit `MT62F768M32D2DS-023` variant. |
+| [Arm Cortex-A53](https://developer.arm.com/Processors/Cortex-A53), [Cortex-A55](https://developer.arm.com/Processors/Cortex-A55), and [Cortex-A35](https://developer.arm.com/Processors/Cortex-A35) processor documentation | Official Arm microarchitecture and ISA references used alongside directly extracted live `WBI2` `MIDR_EL1`, `REVIDR_EL1`, `CTR_EL0`, and `ID_AA64*` registers to compare `CXD90201` (`MP_CA53 r0p4` + `CP_CA55`) against `CXD90057` (`MP_CA35 r0p2`). |
+
+See [CXD90201 silicon internals and board chips](research/2026-12-31-cxd90201-soc-internals-and-board-chips.md), [XR2 core architecture, live WBI2 clocks, and throughput](research/2026-12-31-xr2-core-performance-clocks-and-wbi-telemetry.md), and [XR2 RTOS evolution, physical RAM architecture, and teardown cross-verification](research/2026-12-31-xr2-rtos-ram-architecture-and-teardowns.md) for binary extractions, register dumps, and cross-verification notes.

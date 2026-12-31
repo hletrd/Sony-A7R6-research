@@ -2,18 +2,18 @@
 
 Public research into Sony A7R VI (ILCE-7RM6) firmware and A7R V (ILCE-7RM5) feature ports, with the FX3 and A1 II as additional reference platforms. This repository records reproducible methods and observed results.
 
-For the consolidated hardware specification matrix, verified results, refutations, ecosystem status, and open research notes in one place, see **[Consolidated findings and hardware specifications](docs/findings.md)** ([hardware spec JSON](data/2026-12-31-xr2-hardware-spec.json)).
+For the consolidated hardware specification matrix, verified results, refutations, ecosystem status, and open research notes in one place, see **[Consolidated findings and hardware specifications](docs/findings.md)** ([hardware spec JSON](data/2026-12-31-xr2-hardware-spec.json) · [chip architecture JSON](data/2026-12-31-cxd90201-chip-architecture.json) · [core clocks JSON](data/2026-12-31-xr2-core-performance-and-clocks.json) · [RTOS, RAM & teardown JSON](data/2026-12-31-xr2-rtos-ram-and-teardown-synthesis.json)).
 
 ## Current status
 
-As of 2026-12-30, Sony lists **4.00** for the A7R V and **1.02** for the A7R VI. The previously measured A7R VI Japanese download matches the local research copy byte for byte. [December 30 follow-up](docs/research/2026-12-29-pal-recording-and-settings.md#december-30-follow-up)
+As of 2026-12-31, Sony lists **4.00** for the A7R V and **1.02** for the A7R VI. The previously measured A7R VI Japanese download matches the local research copy byte for byte. [December 30 follow-up](docs/research/2026-12-29-pal-recording-and-settings.md#december-30-follow-up)
 
 | Target | Result | Evidence |
 | --- | --- | --- |
 | A7R VI 1.02 | The updated `a7iv` branch decrypted and extracted the official package. Internal model ID `0x50030030` and version `1.02` were verified. | [Offline extraction](docs/research/2026-12-01-r6-decryption-and-english-resources.md#offline-extraction) |
 | A7R VI English menu | All 12,830 menu index keys match across EN/JA/ZH/KO resources. Static analysis verified SENSER v2 (RSA-4096 challenge-response, reply type `9`, no v1 fallback) and decoded all 14 regional BK4 presets (`J1`: 1 language; `KR2`/`CN2`: same 7 languages without English). Activation on a region-restricted body remains unverified. | [SENSER v2 and BK4 presets](docs/research/2026-12-30-r6-senser-v2-and-language-lock.md) · [Regional language CSV](data/2026-12-30-r6-regional-languages.csv) |
 | A7R VI open gate | Sony lists 16:9 rasters for 8K and 4K recording. Both Arcane Lantern catalogues checked December 30 omit the R6. Shared XR2 `av-cam.bin` contains compiled X-OCN/LLVC tables including `4992 × 3328` (3:2) and `cpapp-b.bin` includes a 2×2 binned `4992 × 3328` sensor mode, but stock or runtime recording remains unverified. | [BKIDs and XR2 rasters](docs/research/2026-12-30-r6-r5-feature-gates-and-rasters.md) · [Catalogue check](docs/research/2026-12-29-pal-recording-and-settings.md#camera-support-and-language) |
-| BIONZ XR2 comparison | A7 V 2.00 extraction and English resources verified. Exact Linux 5.15.179 diffs cover 17 pseudo-NMI backtrace files (R6 omits `irqchip.gicv3_pseudo_nmi=1`) and 1 FX5 USB port-select change. XR2 upgrades MP to quad Cortex-A53 + GICv3, CP to 6-core `CP_CA55` (`tmon_cpu=0x3F`), Cadence Tensilica DSP2, OP-TEE + RSA-3072 TA, QCA2066/2CX Wi-Fi 6E (`oem_6g_support_disable=0`), LZ77 `WBI2` (`3.45×`), Vivante VIP NPU (`hw_target=0x10000020`, R6-exclusive Slot 21 FP16 `DNN_BIG_DF`), and `ArgoSlvsecMphy` (`IMX01D` vs `IMX910`). R6 uniquely adds 2 GiB uncached capture DRAM (`memrsv=0x80000000@0x300000000:uc`), Lattice MachXO3L FPGA (`pwm_fpga.bit`, `LCMXO3L-1300E-5WLCSP36`), and `libInfraAltModeUsb.so` / `libInfraBattAuth.so`. Cross-verification refuted the external CFexpress PCIe interpretation of `BK4 0x00280030`, tracing it to a 12×5 `uint16_t` Frontcon battery-end table (`cpapp-b.bin` `0x0B92E8E6`). | [Consolidated findings](docs/findings.md) · [Kernel diff and TEE](docs/research/2026-12-30-bionz-xr2-security-and-kernel-diff.md) · [NPU models and storage](docs/research/2026-12-30-xr2-npu-models-and-storage.md) · [Sensors and UI diff](docs/research/2026-12-30-xr2-sensors-and-ui-diff.md) · [Peripherals and WBI2](docs/research/2026-12-30-xr2-peripherals-connectivity-and-wbi.md) · [External audit](docs/research/2026-12-30-external-repos-and-r6-cross-verification.md) |
+| BIONZ XR2 comparison | A7 V 2.00 extraction and exact Linux `5.15.179-scel-rt84` (`PREEMPT_RT`) diffs verified (17 pseudo-NMI backtrace files + 1 FX5 USB port-select change). Live LZ77 `WBI2` RAM snapshots prove `CXD90201` upgrades MP to quad **Cortex-A53 `r0p4`** (vs `Cortex-A35 r0p2` on XR) with **328 live clocks** 100% identical R6 = A7 V (`1,020 MHz` `lm_v_ctrl_m`, `888/592 MHz` Audio DSPs, `594 MHz` Crypto/eMMC), **`SkyHigh S40008` `HS400` eMMC** (2× speed & capacity over R5 `Samsung 4FTE4R` `HS200`), 247 AXI ports (`G0`–`G7`), 5 power islands (`PG_VBB/NPU/VDSP/LLVC/VCD`), 13 PCIe lanes, 16/8/8-gear DFS, 6-core `CP_CA55` with core 4–5 isolation + `BAM` DDR protection + 32-ch `cxdma` split, `av-cam.bin` `ORIL` v5 (73 `GID_*` queues), `subcpu2.bin` (ZPD/IBIS), `AUDIO_DSP2` (`XAF` RTOS + Bluetooth LE Audio LC3), `OP-TEE 4.7.7`, QCA2066/2CX Wi-Fi 6E, on-die Vivante VIP NPU (`0x10000020`, retiring `adam_app.bin` `MP T-Kernel`; R6-exclusive Slot 21 FP16 `DNN_BIG_DF`), and unified `DDR0` + `DDR1` (`512 MiB` `mem2`) + `32.06 MiB` eSRAM. R6 uniquely adds a 2 GiB uncached capture buffer (`4,892 MiB` total), BK4 boot-staged Lattice MachXO3L FPGA (`\pwm_fpga.bit`) & `\psd_2pd.bin` (5 MiB), NIST P-256 ECDSA `libInfraBattAuth.so`, and dual-port `libInfraAltModeUsb.so`. External audits refuted the CFexpress PCIe reading of `BK4 0x00280030` (Frontcon battery-end table) and cross-checked A7 V Micron `D8DNH` (8 GiB LPDDR5-8533 PoP) & Kolari Vision teardowns. | [Consolidated findings](docs/findings.md) · [RTOS, RAM & teardowns](docs/research/2026-12-31-xr2-rtos-ram-architecture-and-teardowns.md) · [Core specs & live clocks](docs/research/2026-12-31-xr2-core-performance-clocks-and-wbi-telemetry.md) · [CXD90201 internals](docs/research/2026-12-31-cxd90201-soc-internals-and-board-chips.md) · [Kernel diff & TEE](docs/research/2026-12-30-bionz-xr2-security-and-kernel-diff.md) · [NPU & storage](docs/research/2026-12-30-xr2-npu-models-and-storage.md) · [Sensors & UI diff](docs/research/2026-12-30-xr2-sensors-and-ui-diff.md) · [Peripherals & WBI2](docs/research/2026-12-30-xr2-peripherals-connectivity-and-wbi.md) · [External audit](docs/research/2026-12-30-external-repos-and-r6-cross-verification.md) |
 | A7R V 4.00 | Decryption with `CXD90057_k8` and file extraction succeeded. Internal model ID `0x11030080` and version `4.00` were verified. | [Offline validation](docs/research/2026-11-05-fwtool-a7iv.md) |
 | A7R V video experiments | A PAL tester recorded 3840 × 2560 at 50p on 4.00 with intermittent activation and visible stretching. Earlier tests cover 23.98p, 25p, 59.94p, Big 6, and de-squeeze. | [50p evidence](docs/research/2026-12-29-pal-recording-and-settings.md#pal-50p-on-the-a7r-v) · [Earlier reports](docs/research/2026-12-26-a7rv-public-feature-status.md) |
 | RAW decoding | DNGLab 0.9.0 decoded all 21 public ARWs and preserved pixel checksums through DNG conversion; Core Image rendered all 21 pairs on macOS 27.2.1. Open-source ARW 6.0 ("Compressed RAW 2", TIFF compression `32766`) decoders merged in December (`inexin/Egami#632` implementing SMPTE RDD 34:2015 LLVC, `NarrativeApp/LibRaw#7` on 0.22.3) corroborate XR2's internal `STILL_RAW_FORMAT_XOCN` / `LLVC` pipeline. | [Decoder comparison](docs/research/2026-12-29-raw-decoding.md) · [External ARW 6.0 audit](docs/research/2026-12-30-external-repos-and-r6-cross-verification.md#open-source-arw-60-lens-correction-and-tooling-ecosystem) |
@@ -23,7 +23,15 @@ As of 2026-12-30, Sony lists **4.00** for the A7R V and **1.02** for the A7R VI.
 
 ## Research records
 
+### Consolidated dossier and reference index
+
 - **[Consolidated findings, hardware specifications, and research notes](docs/findings.md)** · [Hardware spec JSON](data/2026-12-31-xr2-hardware-spec.json)
+- [External sources and public evidence log](docs/sources.md)
+- [Firmware identification metadata](data/firmware-manifest.json)
+- [Repository instructions](AGENTS.md)
+
+### BIONZ XR2 (`CXD90201`) silicon, clocks, RTOS, RAM, and security (Dec 30–31)
+
 - [BIONZ XR2 (`CXD90201`) RTOS evolution, physical RAM architecture, and teardown cross-verification](docs/research/2026-12-31-xr2-rtos-ram-architecture-and-teardowns.md) · [RTOS, RAM, and teardown JSON](data/2026-12-31-xr2-rtos-ram-and-teardown-synthesis.json)
 - [BIONZ XR2 (`CXD90201`) core architecture, live WBI2 clock measurements, DFS, and subsystem throughput](docs/research/2026-12-31-xr2-core-performance-clocks-and-wbi-telemetry.md) · [Core performance and clocks JSON](data/2026-12-31-xr2-core-performance-and-clocks.json)
 - [CXD90201 silicon internals, coprocessor topology, and board-level chips](docs/research/2026-12-31-cxd90201-soc-internals-and-board-chips.md) · [Chip architecture JSON](data/2026-12-31-cxd90201-chip-architecture.json)
@@ -31,15 +39,21 @@ As of 2026-12-30, Sony lists **4.00** for the A7R V and **1.02** for the A7R VI.
 - [BIONZ XR2 peripheral drivers, connectivity, R6-only libraries, and WBI2 layout](docs/research/2026-12-30-xr2-peripherals-connectivity-and-wbi.md)
 - [BIONZ XR2 sensor chip identifiers, readout modes, E-mount telemetry, and UXC UI diff](docs/research/2026-12-30-xr2-sensors-and-ui-diff.md) · [Sensor and UI JSON](data/2026-12-30-xr2-sensor-modes.json)
 - [BIONZ XR2 Vivante NPU models, neural archives, and flash storage layout](docs/research/2026-12-30-xr2-npu-models-and-storage.md) · [VPMN models JSON](data/2026-12-30-xr2-vpmn-models.json)
-- [A7R VI SENSER v2 authentication and regional BK4 language presets](docs/research/2026-12-30-r6-senser-v2-and-language-lock.md) · [14 regional presets](data/2026-12-30-r6-regional-languages.csv)
+- [A7R VI SENSER v2 authentication and regional BK4 language presets](docs/research/2026-12-30-r6-senser-v2-and-language-lock.md) · [14 regional presets CSV](data/2026-12-30-r6-regional-languages.csv)
 - [BIONZ XR2 Linux 5.15.179 kernel diff, DTB hardware, and TEE architecture](docs/research/2026-12-30-bionz-xr2-security-and-kernel-diff.md)
+
+### RAW decoding, video rasters, and cross-body comparisons (Dec 26–30)
+
 - [A7R VI and A7R V BKID mappings, XR2 X-OCN rasters, and lens tables](docs/research/2026-12-30-r6-r5-feature-gates-and-rasters.md) · [BKID and raster JSON](data/2026-12-30-r6-r5-bkid-comparison.json)
-- [A7R V and VI RAW decoding and DNG conversion](docs/research/2026-12-29-raw-decoding.md) · [21 file measurements](data/2026-12-29-dnglab-decode.csv)
+- [A7R V and VI RAW decoding and DNG conversion](docs/research/2026-12-29-raw-decoding.md) · [21 file decode CSV](data/2026-12-29-dnglab-decode.csv)
 - [A7R V PAL 50p footage, HEVC limits, and A7R VI settings](docs/research/2026-12-29-pal-recording-and-settings.md)
-- [A7R V and VI settings evidence, AF-C lens limits, and RAW dimensions](docs/research/2026-12-26-settings-bursts-and-raw.md)
+- [A7R V and VI settings evidence, AF-C lens limits, and RAW dimensions](docs/research/2026-12-26-settings-bursts-and-raw.md) · [DNGLab geometry CSV](data/2026-12-26-dnglab-geometry.csv)
 - [A7R V and A7R VI firmware, shooting, and software comparison](docs/research/2026-12-26-a7rv-a7rvi-comparison.md)
 - [A7R V 59.94p open gate and custom firmware](docs/research/2026-12-26-a7rv-public-feature-status.md)
 - [A7 IV open gate, RAW video, and burst tests](docs/research/2026-12-26-a7-iv-public-feature-status.md)
+
+### Baseline decryption, regional languages, and reference platforms (Nov 5–Dec 21)
+
 - [A7R VI public status on December 21](docs/research/2026-12-21-r6-public-status.md)
 - [A7R VI CAMSET and language support](docs/research/2026-12-09-r6-camset-and-pmca-review.md)
 - [Regional firmware and menu resource coverage](docs/research/2026-12-07-regional-menu-resource-coverage.md)
@@ -47,13 +61,10 @@ As of 2026-12-30, Sony lists **4.00** for the A7R V and **1.02** for the A7R VI.
 - [A7R VI 1.02 decryption and English resources](docs/research/2026-12-01-r6-decryption-and-english-resources.md)
 - [A7R VI 1.02 release and static analysis](docs/research/2026-11-25-r6-firmware-1.02.md)
 - [R6 firmware access and English-menu status](docs/research/2026-11-16-r6-access-and-language-status.md)
-- [FX3-related components found in R5 firmware](docs/research/2026-11-16-r5-fx3-static-audit.md)
+- [FX3-related components found in R5 firmware](docs/research/2026-11-16-r5-fx3-static-audit.md) · [R5/FX3 static audit JSON](data/2026-11-16-r5-fx3-static-audit.json)
 - [A7R V feature-port candidates](docs/research/2026-11-05-a7rv-feature-port-candidates.md)
 - [fwtool a7iv validation](docs/research/2026-11-05-fwtool-a7iv.md)
 - [Sony LUT Camera applicability](docs/research/2026-11-05-sony-lut-camera.md)
-- [External sources](docs/sources.md)
-- [Firmware identification metadata](data/firmware-manifest.json)
-- [Repository instructions](AGENTS.md)
 
 ## Daily public-source review
 
