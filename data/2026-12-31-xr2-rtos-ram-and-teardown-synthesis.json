@@ -1,0 +1,1750 @@
+{
+  "date": "2026-12-31",
+  "runtime_tested": false,
+  "methodology": "Read-only static analysis of official firmware packages (BK4 physical load maps, kemco.txt, tomco.txt, cpapp-b.bin, av-cam.bin, subcpu2.bin, bonobo.bin, dsp2_txt.bin, adam_app.bin, bl31.dec, tee-raw.dec, libInfraBattAuth.so, libInfraAltModeUsb.so, and published Sony GPL Linux kernel sources) cross-referenced against public external teardown reports and Micron FBGA catalog specifications.",
+  "cameras": {
+    "ILCE-7RM6_1.02": {
+      "name": "A7R VI (ILCE-7RM6 1.02)",
+      "soc": "CXD90201",
+      "generation": "BIONZ XR2",
+      "rtos_binaries": {
+        "cpapp_b_bytes": 19746528,
+        "cpapp_osal_version": "OSAL Version 4.2",
+        "cpapp_atm_migration_slots": [
+          "AUTO_TSK_MIG1",
+          "AUTO_TSK_MIG2",
+          "AUTO_TSK_MIG3",
+          "AUTO_TSK_MIG4",
+          "AUTO_TSK_MIG5",
+          "AUTO_TSK_MIG6"
+        ],
+        "cpapp_bam_ddr_protection_present": true,
+        "cpapp_external_adam_ospi_driver_present": false,
+        "cpapp_ondie_npu_drivers_present": true,
+        "av_cam_bytes": 15368224,
+        "av_cam_oril_magic": "ORIL",
+        "av_cam_oril_version": 5,
+        "av_cam_entry_va": "0xffffff8001000058",
+        "av_cam_gid_count": 73,
+        "av_cam_has_llvc_gids": true,
+        "av_cam_has_xavcsmp4": true,
+        "adam_external_rtos": {
+          "present": false
+        },
+        "subcpu2_arm32_present": true,
+        "subcpu2_bytes": 510108,
+        "audio_dsp2_xaf_present": true,
+        "audio_dsp2_txt_bytes": 596456,
+        "audio_dsp2_codecs": [
+          "LC3",
+          "AAC-LC",
+          "SBC",
+          "HiFi Sample Rate Converter",
+          "LpcmCnv_Library",
+          "VolCtrl_Library"
+        ]
+      },
+      "cp_tomco_config": {
+        "cp_cores": 6,
+        "tmon_cpu": "0x3F",
+        "tmon_ignore_intr": "15,27,29,30",
+        "atm_target_pri": 150,
+        "atm_mngtsk_cyc": 1,
+        "atm_load_rst_num": 8,
+        "auto_mig_off": "0x30",
+        "ext_tsk_mig_off": "0x30",
+        "init_fin_off": "0x30",
+        "mpcp_exception_int_no": 291,
+        "reset_req_int_no": 370,
+        "cp_off_cmp_addr": "0xFD008400",
+        "legacy_gpio_exception_port": null,
+        "legacy_gpio_xpoweroff_port": null,
+        "cxdma_map": "0xDD63C0F1",
+        "tmon_addr": "0x03300000",
+        "tmon_size": "0x00200000",
+        "boottime_addr": "0x02000000",
+        "klog_addr": "0x02020000",
+        "wdt_on": true,
+        "wdt_tmo_sec": 7,
+        "uart_baudrate": 460800,
+        "memcfg_count": 15,
+        "memcfg_cached_mib": 493.02,
+        "memcfg_uncached_mib": 2488.94,
+        "memcfg_regions": [
+          {
+            "cp_addr": "0xef480000",
+            "size_bytes": 524288,
+            "size_mib": 0.5,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x03300000",
+            "size_bytes": 2097152,
+            "size_mib": 2.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x02000000",
+            "size_bytes": 131072,
+            "size_mib": 0.125,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x02020000",
+            "size_bytes": 131072,
+            "size_mib": 0.125,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x00906000",
+            "size_bytes": 307200,
+            "size_mib": 0.293,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x02048000",
+            "size_bytes": 19628032,
+            "size_mib": 18.719,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x03e00000",
+            "size_bytes": 35651584,
+            "size_mib": 34.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x06000000",
+            "size_bytes": 81788928,
+            "size_mib": 78.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x11200000",
+            "size_bytes": 52428800,
+            "size_mib": 50.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x14400000",
+            "size_bytes": 31457280,
+            "size_mib": 30.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x16200000",
+            "size_bytes": 403701760,
+            "size_mib": 385.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x2e300000",
+            "size_bytes": 2446327808,
+            "size_mib": 2333.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0xef300000",
+            "size_bytes": 1314816,
+            "size_mib": 1.254,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0xef500000",
+            "size_bytes": 1048576,
+            "size_mib": 1.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0xfd010000",
+            "size_bytes": 50266112,
+            "size_mib": 47.938,
+            "attr": "uc"
+          }
+        ]
+      },
+      "linux_kemco_config": {
+        "memrsv_regions_count": 20,
+        "memrsv_total_mib": 5693.38,
+        "memrsv_regions": [
+          {
+            "phys_start": "0x200000000",
+            "phys_end": "0x200000fff",
+            "size_bytes": 4096,
+            "size_mib": 0.004,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x200020000",
+            "phys_end": "0x20007ffff",
+            "size_bytes": 393216,
+            "size_mib": 0.375,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x201000000",
+            "phys_end": "0x201ffffff",
+            "size_bytes": 16777216,
+            "size_mib": 16.0,
+            "attr": "ex"
+          },
+          {
+            "phys_start": "0x202000000",
+            "phys_end": "0x2027fffff",
+            "size_bytes": 8388608,
+            "size_mib": 8.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x203e00000",
+            "phys_end": "0x203ffffff",
+            "size_bytes": 2097152,
+            "size_mib": 2.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x204000000",
+            "phys_end": "0x2047fffff",
+            "size_bytes": 8388608,
+            "size_mib": 8.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x204800000",
+            "phys_end": "0x204ffffff",
+            "size_bytes": 8388608,
+            "size_mib": 8.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x205000000",
+            "phys_end": "0x205ffffff",
+            "size_bytes": 16777216,
+            "size_mib": 16.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x210000000",
+            "phys_end": "0x2141fffff",
+            "size_bytes": 69206016,
+            "size_mib": 66.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x214200000",
+            "phys_end": "0x215bfcfff",
+            "size_bytes": 27250688,
+            "size_mib": 25.988,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x215bfd000",
+            "phys_end": "0x219bfcfff",
+            "size_bytes": 67108864,
+            "size_mib": 64.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x219bfd000",
+            "phys_end": "0x21dbfcfff",
+            "size_bytes": 67108864,
+            "size_mib": 64.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x21dbfd000",
+            "phys_end": "0x2213fcfff",
+            "size_bytes": 58720256,
+            "size_mib": 56.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x2213fd000",
+            "phys_end": "0x2239fffff",
+            "size_bytes": 39858176,
+            "size_mib": 38.012,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x229a00000",
+            "phys_end": "0x22a3fffff",
+            "size_bytes": 10485760,
+            "size_mib": 10.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x234100000",
+            "phys_end": "0x23fffffff",
+            "size_bytes": 200278016,
+            "size_mib": 191.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x240000000",
+            "phys_end": "0x24d3fffff",
+            "size_bytes": 222298112,
+            "size_mib": 212.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x24d400000",
+            "phys_end": "0x2feffffff",
+            "size_bytes": 2982150144,
+            "size_mib": 2844.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x2ff000000",
+            "phys_end": "0x2ffffffff",
+            "size_bytes": 16777216,
+            "size_mib": 16.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x300000000",
+            "phys_end": "0x37fffffff",
+            "size_bytes": 2147483648,
+            "size_mib": 2048.0,
+            "attr": "uc"
+          }
+        ],
+        "rt_sched_rr_timeslice_ms": 10,
+        "manage_irqd": 129,
+        "softirq_sirqd": 1,
+        "workqueue_pri": 1,
+        "workqueue_pol": 2,
+        "optee_enabled": true,
+        "cxdma_map": "0xF0FFFEC9",
+        "warm_lz77": true,
+        "ramdisk_size_kib": 32768,
+        "irqchip_gicv3_pseudo_nmi": false
+      },
+      "bk4_physical_dram_load_map": [
+        {
+          "file": "\\kemco.txt",
+          "phys_start": "0x200001000",
+          "phys_end": "0x200001fff",
+          "size_bytes": 4096,
+          "size_mib": 0.0039,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\vmlinux.bin",
+          "phys_start": "0x200200000",
+          "phys_end": "0x200cfffff",
+          "size_bytes": 11534336,
+          "size_mib": 11.0,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\av-cam.bin",
+          "phys_start": "0x201000000",
+          "phys_end": "0x201ffffff",
+          "size_bytes": 16777216,
+          "size_mib": 16.0,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\tomco.txt",
+          "phys_start": "0x202040000",
+          "phys_end": "0x202047fff",
+          "size_bytes": 32768,
+          "size_mib": 0.0312,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\cpapp-b.bin",
+          "phys_start": "0x20ae00000",
+          "phys_end": "0x2111fffff",
+          "size_bytes": 104857600,
+          "size_mib": 100.0,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\psd.bin",
+          "phys_start": "0x212708000",
+          "phys_end": "0x213607fff",
+          "size_bytes": 15728640,
+          "size_mib": 15.0,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\lensfile.bin",
+          "phys_start": "0x213608000",
+          "phys_end": "0x213687fff",
+          "size_bytes": 524288,
+          "size_mib": 0.5,
+          "flags": "0x12"
+        },
+        {
+          "file": "\\psd_2pd.bin",
+          "phys_start": "0x213888000",
+          "phys_end": "0x213d87fff",
+          "size_bytes": 5242880,
+          "size_mib": 5.0,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\OldAmtCL.bin",
+          "phys_start": "0x213ee0000",
+          "phys_end": "0x213f4ddcf",
+          "size_bytes": 450000,
+          "size_mib": 0.4292,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\dsp1_dtc.bin",
+          "phys_start": "0x214099000",
+          "phys_end": "0x2140a8fff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\dsp1_itc.bin",
+          "phys_start": "0x2140a9000",
+          "phys_end": "0x2140aafff",
+          "size_bytes": 8192,
+          "size_mib": 0.0078,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\dsp1_txt.bin",
+          "phys_start": "0x2140ab000",
+          "phys_end": "0x214298fff",
+          "size_bytes": 2023424,
+          "size_mib": 1.9297,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\subcpu2.bin",
+          "phys_start": "0x214400000",
+          "phys_end": "0x21447ffff",
+          "size_bytes": 524288,
+          "size_mib": 0.5,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\bonobo.bin",
+          "phys_start": "0x214480000",
+          "phys_end": "0x2144b0fff",
+          "size_bytes": 200704,
+          "size_mib": 0.1914,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\cpImg.dat",
+          "phys_start": "0x2144b1000",
+          "phys_end": "0x2147b0fff",
+          "size_bytes": 3145728,
+          "size_mib": 3.0,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\defdet.bin",
+          "phys_start": "0x2147b1000",
+          "phys_end": "0x214cb0fff",
+          "size_bytes": 5242880,
+          "size_mib": 5.0,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\SysSound.bin",
+          "phys_start": "0x214cb1000",
+          "phys_end": "0x214da8fff",
+          "size_bytes": 1015808,
+          "size_mib": 0.9688,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\DmmCfg.bin",
+          "phys_start": "0x214da9000",
+          "phys_end": "0x214dc1fff",
+          "size_bytes": 102400,
+          "size_mib": 0.0977,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\pwm_fpga.bit",
+          "phys_start": "0x214dc2000",
+          "phys_end": "0x214dcefff",
+          "size_bytes": 53248,
+          "size_mib": 0.0508,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\mpImages.dat",
+          "phys_start": "0x2233fd000",
+          "phys_end": "0x2236fcfff",
+          "size_bytes": 3145728,
+          "size_mib": 3.0,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\dsp2_dtc.bin",
+          "phys_start": "0x229a00000",
+          "phys_end": "0x229a0ffff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\dsp2_itc.bin",
+          "phys_start": "0x229a10000",
+          "phys_end": "0x229a11fff",
+          "size_bytes": 8192,
+          "size_mib": 0.0078,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\dsp2_txt.bin",
+          "phys_start": "0x229a12000",
+          "phys_end": "0x229bfffff",
+          "size_bytes": 2023424,
+          "size_mib": 1.9297,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\wole_app.bin",
+          "phys_start": "0x3fe300000",
+          "phys_end": "0x3fe30ffff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x3"
+        }
+      ]
+    },
+    "ILCE-7M5_2.00": {
+      "name": "A7 V (ILCE-7M5 2.00)",
+      "soc": "CXD90201",
+      "generation": "BIONZ XR2",
+      "rtos_binaries": {
+        "cpapp_b_bytes": 19292760,
+        "cpapp_osal_version": "OSAL Version 4.2",
+        "cpapp_atm_migration_slots": [
+          "AUTO_TSK_MIG1",
+          "AUTO_TSK_MIG2",
+          "AUTO_TSK_MIG3",
+          "AUTO_TSK_MIG4",
+          "AUTO_TSK_MIG5",
+          "AUTO_TSK_MIG6"
+        ],
+        "cpapp_bam_ddr_protection_present": true,
+        "cpapp_external_adam_ospi_driver_present": false,
+        "cpapp_ondie_npu_drivers_present": true,
+        "av_cam_bytes": 15298360,
+        "av_cam_oril_magic": "ORIL",
+        "av_cam_oril_version": 5,
+        "av_cam_entry_va": "0xffffff8001000058",
+        "av_cam_gid_count": 73,
+        "av_cam_has_llvc_gids": true,
+        "av_cam_has_xavcsmp4": true,
+        "adam_external_rtos": {
+          "present": false
+        },
+        "subcpu2_arm32_present": true,
+        "subcpu2_bytes": 510108,
+        "audio_dsp2_xaf_present": true,
+        "audio_dsp2_txt_bytes": 596456,
+        "audio_dsp2_codecs": [
+          "LC3",
+          "AAC-LC",
+          "SBC",
+          "HiFi Sample Rate Converter",
+          "LpcmCnv_Library",
+          "VolCtrl_Library"
+        ]
+      },
+      "cp_tomco_config": {
+        "cp_cores": 6,
+        "tmon_cpu": "0x3F",
+        "tmon_ignore_intr": "15,27,29,30",
+        "atm_target_pri": 150,
+        "atm_mngtsk_cyc": 1,
+        "atm_load_rst_num": 8,
+        "auto_mig_off": "0x30",
+        "ext_tsk_mig_off": "0x30",
+        "init_fin_off": "0x30",
+        "mpcp_exception_int_no": 291,
+        "reset_req_int_no": 370,
+        "cp_off_cmp_addr": "0xFD008400",
+        "legacy_gpio_exception_port": null,
+        "legacy_gpio_xpoweroff_port": null,
+        "cxdma_map": "0xDD63C0F1",
+        "tmon_addr": "0x03300000",
+        "tmon_size": "0x00200000",
+        "boottime_addr": "0x02000000",
+        "klog_addr": "0x02020000",
+        "wdt_on": true,
+        "wdt_tmo_sec": 7,
+        "uart_baudrate": 460800,
+        "memcfg_count": 16,
+        "memcfg_cached_mib": 298.02,
+        "memcfg_uncached_mib": 2683.94,
+        "memcfg_regions": [
+          {
+            "cp_addr": "0xef480000",
+            "size_bytes": 524288,
+            "size_mib": 0.5,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x03300000",
+            "size_bytes": 2097152,
+            "size_mib": 2.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x02000000",
+            "size_bytes": 131072,
+            "size_mib": 0.125,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x02020000",
+            "size_bytes": 131072,
+            "size_mib": 0.125,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x00906000",
+            "size_bytes": 307200,
+            "size_mib": 0.293,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x02048000",
+            "size_bytes": 19628032,
+            "size_mib": 18.719,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x03e00000",
+            "size_bytes": 35651584,
+            "size_mib": 34.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x06000000",
+            "size_bytes": 81788928,
+            "size_mib": 78.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x11200000",
+            "size_bytes": 52428800,
+            "size_mib": 50.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x14400000",
+            "size_bytes": 31457280,
+            "size_mib": 30.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x16200000",
+            "size_bytes": 199229440,
+            "size_mib": 190.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0x22000000",
+            "size_bytes": 1577058304,
+            "size_mib": 1504.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x80000000",
+            "size_bytes": 1073741824,
+            "size_mib": 1024.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0xef300000",
+            "size_bytes": 1314816,
+            "size_mib": 1.254,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0xef500000",
+            "size_bytes": 1048576,
+            "size_mib": 1.0,
+            "attr": "cached"
+          },
+          {
+            "cp_addr": "0xfd010000",
+            "size_bytes": 50266112,
+            "size_mib": 47.938,
+            "attr": "uc"
+          }
+        ]
+      },
+      "linux_kemco_config": {
+        "memrsv_regions_count": 15,
+        "memrsv_total_mib": 3710.38,
+        "memrsv_regions": [
+          {
+            "phys_start": "0x200000000",
+            "phys_end": "0x200000fff",
+            "size_bytes": 4096,
+            "size_mib": 0.004,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x200020000",
+            "phys_end": "0x20007ffff",
+            "size_bytes": 393216,
+            "size_mib": 0.375,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x201000000",
+            "phys_end": "0x201ffffff",
+            "size_bytes": 16777216,
+            "size_mib": 16.0,
+            "attr": "ex"
+          },
+          {
+            "phys_start": "0x202000000",
+            "phys_end": "0x2027fffff",
+            "size_bytes": 8388608,
+            "size_mib": 8.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x203e00000",
+            "phys_end": "0x203ffffff",
+            "size_bytes": 2097152,
+            "size_mib": 2.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x204000000",
+            "phys_end": "0x2047fffff",
+            "size_bytes": 8388608,
+            "size_mib": 8.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x204800000",
+            "phys_end": "0x204ffffff",
+            "size_bytes": 8388608,
+            "size_mib": 8.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x205000000",
+            "phys_end": "0x205ffffff",
+            "size_bytes": 16777216,
+            "size_mib": 16.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x210000000",
+            "phys_end": "0x2141fffff",
+            "size_bytes": 69206016,
+            "size_mib": 66.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x214200000",
+            "phys_end": "0x2239fffff",
+            "size_bytes": 260046848,
+            "size_mib": 248.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x229a00000",
+            "phys_end": "0x22a3fffff",
+            "size_bytes": 10485760,
+            "size_mib": 10.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x230000000",
+            "phys_end": "0x2311fffff",
+            "size_bytes": 18874368,
+            "size_mib": 18.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x231200000",
+            "phys_end": "0x23d1fffff",
+            "size_bytes": 201326592,
+            "size_mib": 192.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x23d200000",
+            "phys_end": "0x2fdbfffff",
+            "size_bytes": 3231711232,
+            "size_mib": 3082.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x2fdc00000",
+            "phys_end": "0x2ffffffff",
+            "size_bytes": 37748736,
+            "size_mib": 36.0,
+            "attr": "cached"
+          }
+        ],
+        "rt_sched_rr_timeslice_ms": 10,
+        "manage_irqd": 129,
+        "softirq_sirqd": 1,
+        "workqueue_pri": 1,
+        "workqueue_pol": 2,
+        "optee_enabled": true,
+        "cxdma_map": "0xF0FFFEC9",
+        "warm_lz77": true,
+        "ramdisk_size_kib": 32768,
+        "irqchip_gicv3_pseudo_nmi": true
+      },
+      "bk4_physical_dram_load_map": [
+        {
+          "file": "\\kemco.txt",
+          "phys_start": "0x200001000",
+          "phys_end": "0x200001fff",
+          "size_bytes": 4096,
+          "size_mib": 0.0039,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\vmlinux.bin",
+          "phys_start": "0x200200000",
+          "phys_end": "0x200cfffff",
+          "size_bytes": 11534336,
+          "size_mib": 11.0,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\av-cam.bin",
+          "phys_start": "0x201000000",
+          "phys_end": "0x201ffffff",
+          "size_bytes": 16777216,
+          "size_mib": 16.0,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\tomco.txt",
+          "phys_start": "0x202040000",
+          "phys_end": "0x202047fff",
+          "size_bytes": 32768,
+          "size_mib": 0.0312,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\cpapp-b.bin",
+          "phys_start": "0x20ae00000",
+          "phys_end": "0x2111fffff",
+          "size_bytes": 104857600,
+          "size_mib": 100.0,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\psd.bin",
+          "phys_start": "0x212708000",
+          "phys_end": "0x213607fff",
+          "size_bytes": 15728640,
+          "size_mib": 15.0,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\lensfile.bin",
+          "phys_start": "0x213608000",
+          "phys_end": "0x213687fff",
+          "size_bytes": 524288,
+          "size_mib": 0.5,
+          "flags": "0x12"
+        },
+        {
+          "file": "\\OldAmtCL.bin",
+          "phys_start": "0x213ee0000",
+          "phys_end": "0x213f4ddcf",
+          "size_bytes": 450000,
+          "size_mib": 0.4292,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\dsp1_dtc.bin",
+          "phys_start": "0x214099000",
+          "phys_end": "0x2140a8fff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\dsp1_itc.bin",
+          "phys_start": "0x2140a9000",
+          "phys_end": "0x2140aafff",
+          "size_bytes": 8192,
+          "size_mib": 0.0078,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\dsp1_txt.bin",
+          "phys_start": "0x2140ab000",
+          "phys_end": "0x214298fff",
+          "size_bytes": 2023424,
+          "size_mib": 1.9297,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\subcpu2.bin",
+          "phys_start": "0x214400000",
+          "phys_end": "0x21447ffff",
+          "size_bytes": 524288,
+          "size_mib": 0.5,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\bonobo.bin",
+          "phys_start": "0x214480000",
+          "phys_end": "0x2144b0fff",
+          "size_bytes": 200704,
+          "size_mib": 0.1914,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\cpImg.dat",
+          "phys_start": "0x2144b1000",
+          "phys_end": "0x2147b0fff",
+          "size_bytes": 3145728,
+          "size_mib": 3.0,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\defdet.bin",
+          "phys_start": "0x2147b1000",
+          "phys_end": "0x214cb0fff",
+          "size_bytes": 5242880,
+          "size_mib": 5.0,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\SysSound.bin",
+          "phys_start": "0x214cb1000",
+          "phys_end": "0x214da8fff",
+          "size_bytes": 1015808,
+          "size_mib": 0.9688,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\DmmCfg.bin",
+          "phys_start": "0x214da9000",
+          "phys_end": "0x214dc1fff",
+          "size_bytes": 102400,
+          "size_mib": 0.0977,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\mpImages.dat",
+          "phys_start": "0x2233fd000",
+          "phys_end": "0x2236fcfff",
+          "size_bytes": 3145728,
+          "size_mib": 3.0,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\dsp2_dtc.bin",
+          "phys_start": "0x229a00000",
+          "phys_end": "0x229a0ffff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\dsp2_itc.bin",
+          "phys_start": "0x229a10000",
+          "phys_end": "0x229a11fff",
+          "size_bytes": 8192,
+          "size_mib": 0.0078,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\dsp2_txt.bin",
+          "phys_start": "0x229a12000",
+          "phys_end": "0x229bfffff",
+          "size_bytes": 2023424,
+          "size_mib": 1.9297,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\wole_app.bin",
+          "phys_start": "0x3fe300000",
+          "phys_end": "0x3fe30ffff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x3"
+        }
+      ]
+    },
+    "ILCE-7RM5_4.00": {
+      "name": "A7R V (ILCE-7RM5 4.00)",
+      "soc": "CXD90057",
+      "generation": "BIONZ XR",
+      "rtos_binaries": {
+        "cpapp_b_bytes": 17617008,
+        "cpapp_osal_version": "OSAL Version 4.2",
+        "cpapp_atm_migration_slots": [
+          "AUTO_TSK_MIG1",
+          "AUTO_TSK_MIG2",
+          "AUTO_TSK_MIG3",
+          "AUTO_TSK_MIG4"
+        ],
+        "cpapp_bam_ddr_protection_present": false,
+        "cpapp_external_adam_ospi_driver_present": true,
+        "cpapp_ondie_npu_drivers_present": false,
+        "av_cam_bytes": 12956536,
+        "av_cam_oril_magic": "ORIL",
+        "av_cam_oril_version": 5,
+        "av_cam_entry_va": "0xffffffc001000058",
+        "av_cam_gid_count": 49,
+        "av_cam_has_llvc_gids": false,
+        "av_cam_has_xavcsmp4": false,
+        "adam_external_rtos": {
+          "present": true,
+          "bytes": 473988,
+          "rtos_banner": "MP T-Kernel Version 1.00.01"
+        },
+        "subcpu2_arm32_present": false,
+        "subcpu2_bytes": 0,
+        "audio_dsp2_xaf_present": false,
+        "audio_dsp2_txt_bytes": 0
+      },
+      "cp_tomco_config": {
+        "cp_cores": 4,
+        "tmon_cpu": "0x0F",
+        "tmon_ignore_intr": "15,27,29,30",
+        "atm_target_pri": 150,
+        "atm_mngtsk_cyc": 1,
+        "atm_load_rst_num": 8,
+        "auto_mig_off": null,
+        "ext_tsk_mig_off": null,
+        "init_fin_off": null,
+        "mpcp_exception_int_no": 296,
+        "reset_req_int_no": 307,
+        "cp_off_cmp_addr": null,
+        "legacy_gpio_exception_port": "18",
+        "legacy_gpio_xpoweroff_port": "1",
+        "cxdma_map": null,
+        "tmon_addr": "0x03400000",
+        "tmon_size": "0x00200000",
+        "boottime_addr": "0x000C0000",
+        "klog_addr": "0x000E0000",
+        "wdt_on": true,
+        "wdt_tmo_sec": 7,
+        "uart_baudrate": 460800,
+        "memcfg_count": 5,
+        "memcfg_cached_mib": 192.0,
+        "memcfg_uncached_mib": 2636.0,
+        "memcfg_regions": [
+          {
+            "cp_addr": "0x04c00000",
+            "size_bytes": 4194304,
+            "size_mib": 4.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x09000000",
+            "size_bytes": 385875968,
+            "size_mib": 368.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x32800000",
+            "size_bytes": 1300234240,
+            "size_mib": 1240.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x80000000",
+            "size_bytes": 1073741824,
+            "size_mib": 1024.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0xd4000000",
+            "size_bytes": 201326592,
+            "size_mib": 192.0,
+            "attr": "du"
+          }
+        ]
+      },
+      "linux_kemco_config": {
+        "memrsv_regions_count": 13,
+        "memrsv_total_mib": 3738.38,
+        "memrsv_regions": [
+          {
+            "phys_start": "0x400000000",
+            "phys_end": "0x400000fff",
+            "size_bytes": 4096,
+            "size_mib": 0.004,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x400020000",
+            "phys_end": "0x40007ffff",
+            "size_bytes": 393216,
+            "size_mib": 0.375,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x401000000",
+            "phys_end": "0x401ffffff",
+            "size_bytes": 16777216,
+            "size_mib": 16.0,
+            "attr": "ex"
+          },
+          {
+            "phys_start": "0x402000000",
+            "phys_end": "0x4023fffff",
+            "size_bytes": 4194304,
+            "size_mib": 4.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x403e00000",
+            "phys_end": "0x403ffffff",
+            "size_bytes": 2097152,
+            "size_mib": 2.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x404000000",
+            "phys_end": "0x4045fffff",
+            "size_bytes": 6291456,
+            "size_mib": 6.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x404c00000",
+            "phys_end": "0x404ffffff",
+            "size_bytes": 4194304,
+            "size_mib": 4.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x405000000",
+            "phys_end": "0x405ffffff",
+            "size_bytes": 16777216,
+            "size_mib": 16.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x410000000",
+            "phys_end": "0x4101fffff",
+            "size_bytes": 2097152,
+            "size_mib": 2.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x410200000",
+            "phys_end": "0x419ffffff",
+            "size_bytes": 165675008,
+            "size_mib": 158.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x423600000",
+            "phys_end": "0x423ffffff",
+            "size_bytes": 10485760,
+            "size_mib": 10.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x424000000",
+            "phys_end": "0x4315fffff",
+            "size_bytes": 224395264,
+            "size_mib": 214.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x431600000",
+            "phys_end": "0x4ffffffff",
+            "size_bytes": 3466592256,
+            "size_mib": 3306.0,
+            "attr": "uc"
+          }
+        ],
+        "rt_sched_rr_timeslice_ms": null,
+        "manage_irqd": 129,
+        "softirq_sirqd": null,
+        "workqueue_pri": null,
+        "workqueue_pol": null,
+        "optee_enabled": false,
+        "cxdma_map": null,
+        "warm_lz77": false,
+        "ramdisk_size_kib": 8192,
+        "irqchip_gicv3_pseudo_nmi": false
+      },
+      "bk4_physical_dram_load_map": [
+        {
+          "file": "\\wole_app.bin",
+          "phys_start": "0x0fe300000",
+          "phys_end": "0x0fe30ffff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\btnv32.bin",
+          "phys_start": "0x0fe320000",
+          "phys_end": "0x0fe32ffff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\kemco.txt",
+          "phys_start": "0x400001000",
+          "phys_end": "0x400001fff",
+          "size_bytes": 4096,
+          "size_mib": 0.0039,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\vmlinux.bin",
+          "phys_start": "0x400080000",
+          "phys_end": "0x4005fffff",
+          "size_bytes": 5767168,
+          "size_mib": 5.5,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\av-cam.bin",
+          "phys_start": "0x401000000",
+          "phys_end": "0x401ffffff",
+          "size_bytes": 16777216,
+          "size_mib": 16.0,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\tomco.txt",
+          "phys_start": "0x800100000",
+          "phys_end": "0x800107fff",
+          "size_bytes": 32768,
+          "size_mib": 0.0312,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\psd.bin",
+          "phys_start": "0x808800000",
+          "phys_end": "0x808cfffff",
+          "size_bytes": 5242880,
+          "size_mib": 5.0,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\lensfile.bin",
+          "phys_start": "0x808d00000",
+          "phys_end": "0x808d7ffff",
+          "size_bytes": 524288,
+          "size_mib": 0.5,
+          "flags": "0x12"
+        },
+        {
+          "file": "\\OldAmtCL.bin",
+          "phys_start": "0x808f80000",
+          "phys_end": "0x808feddcf",
+          "size_bytes": 450000,
+          "size_mib": 0.4292,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\bonobo.bin",
+          "phys_start": "0x809108000",
+          "phys_end": "0x809138fff",
+          "size_bytes": 200704,
+          "size_mib": 0.1914,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\cpImg.dat",
+          "phys_start": "0x809179000",
+          "phys_end": "0x809478fff",
+          "size_bytes": 3145728,
+          "size_mib": 3.0,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\defdet.bin",
+          "phys_start": "0x809479000",
+          "phys_end": "0x809978fff",
+          "size_bytes": 5242880,
+          "size_mib": 5.0,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\SysSound.bin",
+          "phys_start": "0x8099e8e00",
+          "phys_end": "0x809a08dff",
+          "size_bytes": 131072,
+          "size_mib": 0.125,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\DmmCfg.bin",
+          "phys_start": "0x809a08e00",
+          "phys_end": "0x809a21dff",
+          "size_bytes": 102400,
+          "size_mib": 0.0977,
+          "flags": "0x8"
+        }
+      ]
+    },
+    "ILCE-6700_2.00": {
+      "name": "Alpha 6700 (ILCE-6700 2.00)",
+      "soc": "CXD90057",
+      "generation": "BIONZ XR",
+      "rtos_binaries": {
+        "cpapp_b_bytes": 17892024,
+        "cpapp_osal_version": "OSAL Version 4.2",
+        "cpapp_atm_migration_slots": [
+          "AUTO_TSK_MIG1",
+          "AUTO_TSK_MIG2",
+          "AUTO_TSK_MIG3",
+          "AUTO_TSK_MIG4"
+        ],
+        "cpapp_bam_ddr_protection_present": false,
+        "cpapp_external_adam_ospi_driver_present": true,
+        "cpapp_ondie_npu_drivers_present": false,
+        "av_cam_bytes": 13805416,
+        "av_cam_oril_magic": "ORIL",
+        "av_cam_oril_version": 5,
+        "av_cam_entry_va": "0xffffffc001000058",
+        "av_cam_gid_count": 50,
+        "av_cam_has_llvc_gids": false,
+        "av_cam_has_xavcsmp4": false,
+        "adam_external_rtos": {
+          "present": true,
+          "bytes": 474076,
+          "rtos_banner": "MP T-Kernel Version 1.00.01"
+        },
+        "subcpu2_arm32_present": false,
+        "subcpu2_bytes": 0,
+        "audio_dsp2_xaf_present": false,
+        "audio_dsp2_txt_bytes": 0
+      },
+      "cp_tomco_config": {
+        "cp_cores": 4,
+        "tmon_cpu": "0x0F",
+        "tmon_ignore_intr": "15,27,29,30",
+        "atm_target_pri": 150,
+        "atm_mngtsk_cyc": 1,
+        "atm_load_rst_num": 8,
+        "auto_mig_off": null,
+        "ext_tsk_mig_off": null,
+        "init_fin_off": null,
+        "mpcp_exception_int_no": 296,
+        "reset_req_int_no": 307,
+        "cp_off_cmp_addr": null,
+        "legacy_gpio_exception_port": "18",
+        "legacy_gpio_xpoweroff_port": "1",
+        "cxdma_map": null,
+        "tmon_addr": "0x03400000",
+        "tmon_size": "0x00200000",
+        "boottime_addr": "0x000C0000",
+        "klog_addr": "0x000E0000",
+        "wdt_on": true,
+        "wdt_tmo_sec": 7,
+        "uart_baudrate": 460800,
+        "memcfg_count": 5,
+        "memcfg_cached_mib": 192.0,
+        "memcfg_uncached_mib": 1724.0,
+        "memcfg_regions": [
+          {
+            "cp_addr": "0x04c00000",
+            "size_bytes": 4194304,
+            "size_mib": 4.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x09000000",
+            "size_bytes": 117440512,
+            "size_mib": 112.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x1b800000",
+            "size_bytes": 612368384,
+            "size_mib": 584.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0x80000000",
+            "size_bytes": 1073741824,
+            "size_mib": 1024.0,
+            "attr": "uc"
+          },
+          {
+            "cp_addr": "0xd4000000",
+            "size_bytes": 201326592,
+            "size_mib": 192.0,
+            "attr": "du"
+          }
+        ]
+      },
+      "linux_kemco_config": {
+        "memrsv_regions_count": 13,
+        "memrsv_total_mib": 3798.38,
+        "memrsv_regions": [
+          {
+            "phys_start": "0x400000000",
+            "phys_end": "0x400000fff",
+            "size_bytes": 4096,
+            "size_mib": 0.004,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x400020000",
+            "phys_end": "0x40007ffff",
+            "size_bytes": 393216,
+            "size_mib": 0.375,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x401000000",
+            "phys_end": "0x401ffffff",
+            "size_bytes": 16777216,
+            "size_mib": 16.0,
+            "attr": "ex"
+          },
+          {
+            "phys_start": "0x402000000",
+            "phys_end": "0x4023fffff",
+            "size_bytes": 4194304,
+            "size_mib": 4.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x403e00000",
+            "phys_end": "0x403ffffff",
+            "size_bytes": 2097152,
+            "size_mib": 2.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x404000000",
+            "phys_end": "0x404bfffff",
+            "size_bytes": 12582912,
+            "size_mib": 12.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x404c00000",
+            "phys_end": "0x404ffffff",
+            "size_bytes": 4194304,
+            "size_mib": 4.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x405000000",
+            "phys_end": "0x405ffffff",
+            "size_bytes": 16777216,
+            "size_mib": 16.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x410000000",
+            "phys_end": "0x4101fffff",
+            "size_bytes": 2097152,
+            "size_mib": 2.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x410200000",
+            "phys_end": "0x41bffffff",
+            "size_bytes": 199229440,
+            "size_mib": 190.0,
+            "attr": "uc"
+          },
+          {
+            "phys_start": "0x422000000",
+            "phys_end": "0x423ffffff",
+            "size_bytes": 33554432,
+            "size_mib": 32.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x424000000",
+            "phys_end": "0x4303fffff",
+            "size_bytes": 205520896,
+            "size_mib": 196.0,
+            "attr": "cached"
+          },
+          {
+            "phys_start": "0x430400000",
+            "phys_end": "0x4ffffffff",
+            "size_bytes": 3485466624,
+            "size_mib": 3324.0,
+            "attr": "uc"
+          }
+        ],
+        "rt_sched_rr_timeslice_ms": null,
+        "manage_irqd": 129,
+        "softirq_sirqd": null,
+        "workqueue_pri": null,
+        "workqueue_pol": null,
+        "optee_enabled": false,
+        "cxdma_map": null,
+        "warm_lz77": false,
+        "ramdisk_size_kib": 8192,
+        "irqchip_gicv3_pseudo_nmi": false
+      },
+      "bk4_physical_dram_load_map": [
+        {
+          "file": "\\wole_app.bin",
+          "phys_start": "0x0fe300000",
+          "phys_end": "0x0fe30ffff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\btnv32.bin",
+          "phys_start": "0x0fe320000",
+          "phys_end": "0x0fe32ffff",
+          "size_bytes": 65536,
+          "size_mib": 0.0625,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\kemco.txt",
+          "phys_start": "0x400001000",
+          "phys_end": "0x400001fff",
+          "size_bytes": 4096,
+          "size_mib": 0.0039,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\vmlinux.bin",
+          "phys_start": "0x400080000",
+          "phys_end": "0x4005fffff",
+          "size_bytes": 5767168,
+          "size_mib": 5.5,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\av-cam.bin",
+          "phys_start": "0x401000000",
+          "phys_end": "0x401ffffff",
+          "size_bytes": 16777216,
+          "size_mib": 16.0,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\tomco.txt",
+          "phys_start": "0x800100000",
+          "phys_end": "0x800107fff",
+          "size_bytes": 32768,
+          "size_mib": 0.0312,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\psd.bin",
+          "phys_start": "0x808800000",
+          "phys_end": "0x808cfffff",
+          "size_bytes": 5242880,
+          "size_mib": 5.0,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\lensfile.bin",
+          "phys_start": "0x808d00000",
+          "phys_end": "0x808d7ffff",
+          "size_bytes": 524288,
+          "size_mib": 0.5,
+          "flags": "0x12"
+        },
+        {
+          "file": "\\OldAmtCL.bin",
+          "phys_start": "0x808f80000",
+          "phys_end": "0x808feddcf",
+          "size_bytes": 450000,
+          "size_mib": 0.4292,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\bonobo.bin",
+          "phys_start": "0x809108000",
+          "phys_end": "0x809138fff",
+          "size_bytes": 200704,
+          "size_mib": 0.1914,
+          "flags": "0x3"
+        },
+        {
+          "file": "\\cpImg.dat",
+          "phys_start": "0x809179000",
+          "phys_end": "0x809478fff",
+          "size_bytes": 3145728,
+          "size_mib": 3.0,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\defdet.bin",
+          "phys_start": "0x809479000",
+          "phys_end": "0x809978fff",
+          "size_bytes": 5242880,
+          "size_mib": 5.0,
+          "flags": "0x2"
+        },
+        {
+          "file": "\\SysSound.bin",
+          "phys_start": "0x8099e8e00",
+          "phys_end": "0x809a08dff",
+          "size_bytes": 131072,
+          "size_mib": 0.125,
+          "flags": "0x8"
+        },
+        {
+          "file": "\\DmmCfg.bin",
+          "phys_start": "0x809a08e00",
+          "phys_end": "0x809a21dff",
+          "size_bytes": 102400,
+          "size_mib": 0.0977,
+          "flags": "0x8"
+        }
+      ]
+    }
+  },
+  "xr2_cross_body_binary_diffs": {
+    "subcpu2.bin": {
+      "r6_bytes": 510108,
+      "a7v_bytes": 510108,
+      "diff_bytes": 157689,
+      "diff_percent": 30.91
+    },
+    "bonobo.bin": {
+      "r6_bytes": 172144,
+      "a7v_bytes": 172144,
+      "diff_bytes": 43631,
+      "diff_percent": 25.35
+    },
+    "dsp2_txt.bin": {
+      "r6_bytes": 596456,
+      "a7v_bytes": 596456,
+      "diff_bytes": 0,
+      "diff_percent": 0.0
+    },
+    "image.vbf": {
+      "r6_bytes": 4604928,
+      "a7v_bytes": 4604480,
+      "diff_bytes": 86205,
+      "diff_percent": 1.87
+    },
+    "tee-raw.dec": {
+      "r6_bytes": 1306480,
+      "a7v_bytes": 1306480,
+      "diff_bytes": 1064506,
+      "diff_percent": 81.48
+    }
+  },
+  "r6_exclusive_hardware_and_protocols": {
+    "bk4_extra_boot_files_vs_a7v": [
+      "\\pwm_fpga.bit",
+      "\\psd_2pd.bin"
+    ],
+    "pwm_fpga_bit": {
+      "part": "LCMXO3L-1300E-5WLCSP36",
+      "design_name": "hermes_impl1.ncd",
+      "dram_staging_range": "0x214dc2000..0x214dcefff",
+      "dram_staging_kib": 52,
+      "bitstream_bytes": 20331,
+      "bk4_presets_present_count": 14
+    },
+    "psd_2pd_bin": {
+      "dram_staging_range": "0x213888000..0x213d87fff",
+      "dram_staging_mib": 5.0
+    },
+    "libInfraBattAuth_so": {
+      "bytes": 18720,
+      "thread_name": "UPM_TSK_FRONT_BATTERY_AUTHENTICATION",
+      "source_file_tag": "lib_pmr_custom.c",
+      "curve": "prime256v1 (NIST P-256)",
+      "hash": "SHA-256 (EVP_sha256)",
+      "challenge_bytes": 20,
+      "ecdsa_verify_calls": 2,
+      "bk4_ids_read": [
+        "0x009200ef (128 B)",
+        "0x0028001c (4 B)",
+        "0x0028001b (dynamic via Backup_get_datasize)"
+      ]
+    },
+    "libInfraAltModeUsb_so": {
+      "bytes": 22968,
+      "ports": [
+        "USB_ALTERNATE_MODE_ACTIVE_PORT_PORT0",
+        "USB_ALTERNATE_MODE_ACTIVE_PORT_PORT1"
+      ],
+      "supported_kinds": [
+        "USB_ALTERNATE_MODE_KIND_TC",
+        "USB_ALTERNATE_MODE_KIND_RELEASE"
+      ]
+    }
+  },
+  "cxdma_32ch_ownership_xr2": {
+    "mp_linux_map": "0xF0FFFEC9",
+    "mp_channel_count": 23,
+    "cp_rtos_map": "0xDD63C0F1",
+    "cp_channel_count": 17,
+    "shared_overlap_mask": "0xD063C0C1",
+    "shared_overlap_count": 12,
+    "union_active_channels": 28
+  },
+  "ddr_and_esram_architecture": {
+    "CXD90201_XR2": {
+      "ddr0_base": "0x200000000",
+      "ddr1_base": "0x600000000",
+      "ddr1_linux_mem2_range": "0x640000000..0x65fffffff",
+      "ddr1_linux_mem2_mib": 512,
+      "ddr1_linux_numa_node": 1,
+      "esram_total_mib": 32.0625,
+      "bl31_sram2_base": "0x3fe000000",
+      "wole_app_sram2_range": "0x3fe300000..0x3fe30ffff",
+      "dts_memmap_profiles": [
+        "3G",
+        "4G",
+        "6G (added 2025)",
+        "8G"
+      ]
+    },
+    "CXD90057_XR": {
+      "ddr0_base": "0x400000000",
+      "cp_bk4_high_base": "0x800000000",
+      "ddr_controllers_count": 4,
+      "esram_base": "0x0fe000000",
+      "esram_total_mib": 16.0,
+      "wole_app_esram_range": "0x0fe300000..0x0fe30ffff",
+      "btnv32_esram_range": "0x0fe320000..0x0fe32ffff"
+    }
+  },
+  "external_teardown_cross_verification": {
+    "evidence_level": "External report cross-checked against Direct observation",
+    "a7v_ilce_7m5_teardowns": {
+      "sources": [
+        "Hansom's Repairs (YouTube)",
+        "\u4e8c\u624b\u5149\u5708 / TheNewCamera / SonyAddict / Reddit"
+      ],
+      "pcb_vendor_reported": "AT&S (high-density interconnect HDI mainboard)",
+      "chassis_thermal_reported": "Full magnesium alloy rear chassis with thermal pads over SoC",
+      "soc_packaging_reported": "Monolithic BIONZ XR2 (CXD90201) with PoP-stacked Micron LPDDR5",
+      "dram_fbga_code_reported": "D8DNH",
+      "micron_catalog_decode_d8dnh": "MT62F1G64D4EK-023 WT:C (64 Gbit = 8 GiB, 1G x 64-bit QDP, 441-ball TFBGA, LPDDR5/LPDDR5X rated up to 8533 MT/s / 4266 MHz clock)",
+      "firmware_cross_check_note": "A7 V 2.00 firmware maps 4.5 GiB to Linux (4 GiB DDR0 memmap-4G.dtsi + 512 MiB DDR1 mem2, DmmCfg ilc32g32m-argocp), whereas A7R VI 1.02 maps 6.5 GiB (6 GiB DDR0 memmap-6G.dtsi + 512 MiB DDR1 mem2, DmmCfg ilc48g67m-argocp) and Sony's kernel ships memmap-8G.dtsi. Allocation of unmapped capacity beyond Linux's DDR0+mem2 window and A7R VI's exact physical FBGA code remain Unverified."
+    },
+    "a7rvi_ilce_7rm6_teardowns": {
+      "sources": [
+        "Kolari Vision (https://kolarivision.com/sony-a7r-vi-teardown-and-disassembly/)"
+      ],
+      "reported_highlights": "Redesigned interior mount and panel removal sequence vs A7R V (port-side cover before baseplate, hidden screws under card-slot covers), multilayer PCB and alloy thermal framing around 66.8 MP stacked sensor and BIONZ XR2; discrete DRAM/FPGA chip markings not yet publicly photographed."
+    },
+    "a7rv_ilce_7rm5_teardowns": {
+      "sources": [
+        "Kolari Vision (https://kolarivision.com/sony-a7r-v-teardown/)"
+      ],
+      "reported_highlights": "Multi-layered internal assembly, hidden screws around EVF/port-side/battery compartment, PoP/MCP packaging for CXD90057 (consistent with MIS.bin confirming Nanya LPDDR4/4X at 800/1600/3200 Mbps)."
+    }
+  }
+}

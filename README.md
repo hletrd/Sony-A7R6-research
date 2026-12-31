@@ -24,6 +24,7 @@ As of 2026-12-30, Sony lists **4.00** for the A7R V and **1.02** for the A7R VI.
 ## Research records
 
 - **[Consolidated findings, hardware specifications, and research notes](docs/findings.md)** · [Hardware spec JSON](data/2026-12-31-xr2-hardware-spec.json)
+- [BIONZ XR2 (`CXD90201`) RTOS evolution, physical RAM architecture, and teardown cross-verification](docs/research/2026-12-31-xr2-rtos-ram-architecture-and-teardowns.md) · [RTOS, RAM, and teardown JSON](data/2026-12-31-xr2-rtos-ram-and-teardown-synthesis.json)
 - [BIONZ XR2 (`CXD90201`) core architecture, live WBI2 clock measurements, DFS, and subsystem throughput](docs/research/2026-12-31-xr2-core-performance-clocks-and-wbi-telemetry.md) · [Core performance and clocks JSON](data/2026-12-31-xr2-core-performance-and-clocks.json)
 - [CXD90201 silicon internals, coprocessor topology, and board-level chips](docs/research/2026-12-31-cxd90201-soc-internals-and-board-chips.md) · [Chip architecture JSON](data/2026-12-31-cxd90201-chip-architecture.json)
 - [External BIONZ XR2 research audit and A7R VI binary cross-verification](docs/research/2026-12-30-external-repos-and-r6-cross-verification.md) · [XR2 subsystems and cross-verification JSON](data/2026-12-30-xr2-subsystems-and-cross-verification.json)
