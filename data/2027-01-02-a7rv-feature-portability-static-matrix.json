@@ -1,0 +1,470 @@
+{
+  "record_date": "2027-01-02",
+  "classification": "Direct observation (static presence) + External report (cited R5 experiments)",
+  "summary": "30-feature static portability matrix comparing A7R VI (1.02), A7 V (2.00), FX3, and A1 II donor features against A7R V (ILCE-7RM5 4.00) and a6700 (2.00), separating software-gated hooks present in R5 4.00 from format-limited and hardware/silicon-blocked features.",
+  "tier_counts": {
+    "tier1_software_hooks_present_in_r5": 14,
+    "tier2_partial_or_constrained_in_r5": 4,
+    "tier3_hardware_or_silicon_blocked_in_r5": 12
+  },
+  "features": [
+    {
+      "feature": "Shutter Angle",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "FX3",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 1,
+      "a7v_hits": 1,
+      "r5_hits": 1,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "BKID_APP_SETTING_SHUTTER_ANGLE (R5 0x02cf0fda / R6 0x02cf138a)",
+      "r5_portability_status": "Static hook verified in R5 4.00; runtime activation depends on menu/BK4 unlock (Unverified locally)"
+    },
+    {
+      "feature": "Anamorphic De-Squeeze",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "FX3",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 30,
+      "a7v_hits": 30,
+      "r5_hits": 28,
+      "a6700_hits": 3,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "BKID R5 0x02cf18a4 / R6 0x02cf18c4",
+      "r5_portability_status": "Static hook verified; externally reported working on R5 (Arcane Lantern)"
+    },
+    {
+      "feature": "User LUTs (Display / PPLUT)",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "FX3",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 2,
+      "a7v_hits": 2,
+      "r5_hits": 2,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "BKID_APP_SETTING_APPLY_LUT / EMBED_LUT_FILE (R5 0x02cf1312, /lut 22 MiB)",
+      "r5_portability_status": "Static hook verified; externally reported working (17^3 LUTs via ArakiW 4.39)"
+    },
+    {
+      "feature": "Base ISO / Cine EI",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "FX3",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 7,
+      "a7v_hits": 7,
+      "r5_hits": 7,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "BKID_APP_SETTING_BASE_ISO (R5 0x02cf1308 / R6 0x02cf107b)",
+      "r5_portability_status": "Static hook verified in R5 4.00; runtime gain-step behavior on IMX451 Unverified"
+    },
+    {
+      "feature": "Composite RAW NR Shooting",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "A1 II",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 1,
+      "a7v_hits": 1,
+      "r5_hits": 1,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "BKID_APP_SETTING_COMPRAW_NR_SHOOT_MODE (+ raw file type & shot count)",
+      "r5_portability_status": "Static BKID/appFw hooks verified in R5 4.00; burst speed limited by IMX451 100.5 ms readout"
+    },
+    {
+      "feature": "Composite RAW HDR Shooting",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "A1 II",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 3,
+      "a7v_hits": 3,
+      "r5_hits": 3,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "BKID_APP_SETTING_COMPRAW_HDR_SHOOT_MODE (+ DR set & shot count)",
+      "r5_portability_status": "Static BKID/appFw hooks verified in R5 4.00; runtime alignment Unverified"
+    },
+    {
+      "feature": "Step Crop Shooting",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 3,
+      "a7v_hits": 3,
+      "r5_hits": 3,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "STEP_CROP / StepCrop in appFw.so (R6 adds CP hooks)",
+      "r5_portability_status": "Partial/appFw hooks present in R5 4.00; CP sensor-crop path Unverified"
+    },
+    {
+      "feature": "Pre-Capture / Speed Boost",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "A1 II",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 1,
+      "a7v_hits": 1,
+      "r5_hits": 1,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "PRE_CAPTURE / SPEED_BOOST in appFw.so",
+      "r5_portability_status": "appFw strings present, but IMX451 100.5 ms 14-bit / 54.9 ms 12-bit readout caps e-shutter FPS far below A1 II / R6"
+    },
+    {
+      "feature": "Bright Focus / Bright Monitoring",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 9,
+      "a7v_hits": 7,
+      "r5_hits": 7,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "BKID_APP_SETTING_BRIGHT_MONITORING (+ AF area & brightness)",
+      "r5_portability_status": "Already present on R5 4.00 (R6 adds STILL_FINDER_LOW_BRIGHTNESS & Bright Focus refinements)"
+    },
+    {
+      "feature": "Focus Bracketing",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "A7R V (stock)",
+        "A7R VI"
+      ],
+      "r6_hits": 79,
+      "a7v_hits": 79,
+      "r5_hits": 79,
+      "a6700_hits": 54,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "BKID_APP_SETTING_BRACKET_OPTION",
+      "r5_portability_status": "Stock on R5 4.00; ArakiW 4.39 reports in-camera focus stacking extension"
+    },
+    {
+      "feature": "Auto Framing",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V",
+        "ZV-E1"
+      ],
+      "r6_hits": 12,
+      "a7v_hits": 12,
+      "r5_hits": 13,
+      "a6700_hits": 1,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "AUTO_FRAMING in appFw.so (R6 adds 8K 240Hz Auto Framing v2)",
+      "r5_portability_status": "Base Auto Framing hooks present in R5 4.00; R6 v2 8K/240Hz requires XR2"
+    },
+    {
+      "feature": "SRT / RTMP Live Streaming",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "FX3",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 2,
+      "a7v_hits": 2,
+      "r5_hits": 2,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "BKID_APP_SETTING_MOVIE_NETWORK_STREAMING_STREAMING",
+      "r5_portability_status": "Hooks present in R5 4.00; runtime availability depends on network libs/UI gating"
+    },
+    {
+      "feature": "Electronic Shutter Flash Sync",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "A1 II",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 1,
+      "a7v_hits": 1,
+      "r5_hits": 1,
+      "a6700_hits": 1,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "PRM_FEATURE_MANAGER_shutter_type_elec_strobe_flash",
+      "r5_portability_status": "Feature flag exists in R5 4.00, but IMX451 100.5 ms scan limits usable sync speed severely (~1/10 s)"
+    },
+    {
+      "feature": "C2PA Digital Signature (software)",
+      "tier": "Tier 1: Software/BKID hooks present in R5 4.00",
+      "donor_refs": [
+        "A1 II",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 46,
+      "a7v_hits": 46,
+      "r5_hits": 44,
+      "a6700_hits": 5,
+      "binary": "libmpr.so",
+      "bkid_or_evidence": "C2PA / SSIG in libmpr.so",
+      "r5_portability_status": "Software C2PA/SSIG present in R5 4.00, but R5 lacks XR2's OP-TEE hardware TA (6c7aaf8c) and device cert"
+    },
+    {
+      "feature": "3:2 Open Gate Video",
+      "tier": "Tier 2: Partial / constrained on R5 4.00",
+      "donor_refs": [
+        "FX5 (XR2)",
+        "A7R VI IMX01D"
+      ],
+      "r6_hits": 12,
+      "a7v_hits": 0,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "ImagerDrvParam",
+      "bkid_or_evidence": "IMX01D has native 4980x3320 3:2 modes; IMX451 lacks native 3:2 video mode",
+      "r5_portability_status": "Externally demonstrated via 3168x2112 binned upscaling to 3840x2560 (Arcane Lantern), but exceeds HEVC L5.1/5.2 picture size by 10.29% with playback/50p stretch caveats"
+    },
+    {
+      "feature": "32-Bit Float Audio (48/96 kHz)",
+      "tier": "Tier 2: Partial / constrained on R5 4.00",
+      "donor_refs": [
+        "FX3",
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 2,
+      "a7v_hits": 2,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "libmpr.so",
+      "bkid_or_evidence": "appFw.so has AUDIO_FORMAT_*32BITFLOAT_4CH (2 hits on R5), but R5 libmpr.so has 0 LPCM_FLOAT/FLOAT32 and no AUDIO_DSP1/2",
+      "r5_portability_status": "UI enum only in R5 4.00; media muxer (libmpr.so) and hardware DSP support absent"
+    },
+    {
+      "feature": "40 Memory Recall Slots (vs 12)",
+      "tier": "Tier 2: Partial / constrained on R5 4.00",
+      "donor_refs": [
+        "A7R VI"
+      ],
+      "r6_hits": 25,
+      "a7v_hits": 25,
+      "r5_hits": 16,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "R6 appFw.so adds 40 MR slot controllers (M1..M40) vs R5 12 slots",
+      "r5_portability_status": "Requires BK4 slot schema + appFw controller backport; Unverified on R5"
+    },
+    {
+      "feature": "Composite RAW HDR Display",
+      "tier": "Tier 2: Partial / constrained on R5 4.00",
+      "donor_refs": [
+        "A7R VI"
+      ],
+      "r6_hits": 9,
+      "a7v_hits": 9,
+      "r5_hits": 5,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "R6 expands HDR Display controllers beyond R5's base hooks",
+      "r5_portability_status": "Partial in R5 4.00; display pipeline differs on CXD90057"
+    },
+    {
+      "feature": "Dual Gain (DCG) Video & Stills",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 3,
+      "a7v_hits": 2,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "cpapp-b.bin",
+      "bkid_or_evidence": "Requires IMX01D/IMX910 16-bit DCG ADC (dg=7) & XR2 HcLcCorrect; IMX451 has 0 DCG modes",
+      "r5_portability_status": "Hardware-blocked (IMX451 silicon lacks DCG readout)"
+    },
+    {
+      "feature": "ARW 6.0 / X-OCN / LLVC RAW",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V",
+        "FX5"
+      ],
+      "r6_hits": 5,
+      "a7v_hits": 5,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "av-cam.bin",
+      "bkid_or_evidence": "Requires on-chip CXD90201 HLG_LLVC (PG_LLVC) codec block; 0 LLVC refs on R5",
+      "r5_portability_status": "Hardware-blocked (CXD90057 lacks LLVC codec silicon)"
+    },
+    {
+      "feature": "XAVC-MXF / MPEG-HD422 / Binary LUT",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V",
+        "FX5"
+      ],
+      "r6_hits": 7,
+      "a7v_hits": 7,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "libmpr.so",
+      "bkid_or_evidence": "XAVC-M4@2.40.00 / libXavcMxf / BINARYLUT compiled only in XR2 4.76 MiB libmpr.so",
+      "r5_portability_status": "Binary-absent on R5 4.00 (R5 libmpr.so is XAVC-M4@2.00.00 only)"
+    },
+    {
+      "feature": "False Color (VDF display overlay)",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI"
+      ],
+      "r6_hits": 4,
+      "a7v_hits": 0,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "AVBB_SCN_START_PANELEVF.so",
+      "bkid_or_evidence": "MSG_ID_VDF_SRVC_SET_FALSE_COLOR exists only in R6 1.02 VDF scenario (22 total symbols)",
+      "r5_portability_status": "Absent from R5 VDF display driver/scenario"
+    },
+    {
+      "feature": "Button Backlight Hardware Control",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 4,
+      "a7v_hits": 1,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "appFw.so",
+      "bkid_or_evidence": "set_btn_backlight_status absent on R5; R5 chassis lacks backlit rear buttons",
+      "r5_portability_status": "Hardware-blocked (no backlit button LEDs on R5 body)"
+    },
+    {
+      "feature": "HDMI 8K 120Hz EDID & Output",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 16,
+      "a7v_hits": 16,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "cpapp-b.bin",
+      "bkid_or_evidence": "smpte_8k & type120hz HDMI tables exist only on CXD90201",
+      "r5_portability_status": "Hardware-blocked (CXD90057 HDMI TX PHY / VBB limits)"
+    },
+    {
+      "feature": "120fps AF-C / AED Judger",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI",
+        "A1 II"
+      ],
+      "r6_hits": 4,
+      "a7v_hits": 0,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "cpapp-b.bin",
+      "bkid_or_evidence": "isAdamCmd120fps + 6-core CP_CA55 + on-die VIP NPU + 14.05 ms IMX01D readout",
+      "r5_portability_status": "Hardware-blocked (IMX451 readout speed & CXD90057 4-core CP / external AI bus)"
+    },
+    {
+      "feature": "2PD Phase-Detect + DNN_BIG_DF FP16",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI"
+      ],
+      "r6_hits": 1,
+      "a7v_hits": 0,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "cpapp-b.bin",
+      "bkid_or_evidence": "Requires IMX01D 2PD photodiodes, psd_2pd.bin, dual CA7_2 subcpu2, and VIP NPU Slot 21 FP16",
+      "r5_portability_status": "Hardware-blocked (IMX451 lacks 2PD; CXD90057 lacks CA7_2 subcpu2 and VIP 0x10000020)"
+    },
+    {
+      "feature": "IBIS MachXO3L PWM FPGA",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI"
+      ],
+      "r6_hits": 2,
+      "a7v_hits": 0,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "cpapp-b.bin",
+      "bkid_or_evidence": "Lattice LCMXO3L-1300E (pwm_fpga.bit) + 7 GPIOs exist only on R6 PCB",
+      "r5_portability_status": "Hardware-blocked (no Lattice FPGA on R5 PCB)"
+    },
+    {
+      "feature": "10-Tier Thermal Power Load & AI/SA_BATT Sensors",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI"
+      ],
+      "r6_hits": 2,
+      "a7v_hits": 0,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "upm.ko",
+      "bkid_or_evidence": "BO_ID_POWER_LOAD_LEVEL_THERMAL (0..9), DEVICE_TEMP_ID_AI_ENGINE, 4x SA_BATT",
+      "r5_portability_status": "Hardware-blocked (R5 lacks Smart-Auth battery SMBus PEC & on-die NPU thermal diode)"
+    },
+    {
+      "feature": "Bluetooth LE Audio (LC3) DSP",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 1,
+      "a7v_hits": 1,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "dsp2_txt.bin",
+      "bkid_or_evidence": "Cadence Tensilica Fusion F1 AUDIO_DSP2 + adsp.ko exist only on CXD90201",
+      "r5_portability_status": "Hardware-blocked (CXD90057 lacks AUDIO_DSP1/2 and QCA2066 BT 5.x LE Audio)"
+    },
+    {
+      "feature": "OP-TEE 4.7.7 + Inline eMMC AES-XTS",
+      "tier": "Tier 3: Hardware / silicon-blocked on R5",
+      "donor_refs": [
+        "A7R VI",
+        "A7 V"
+      ],
+      "r6_hits": 10,
+      "a7v_hits": 10,
+      "r5_hits": 0,
+      "a6700_hits": 0,
+      "binary": "tee-raw.dec",
+      "bkid_or_evidence": "10 PTAs (crypt_emmc.pta, bam.pta, icrypt_keymng.pta) + hardware XTS engine",
+      "r5_portability_status": "Hardware-blocked (CXD90057 uses Elliptic SPACC without OP-TEE/XTS eMMC silicon)"
+    }
+  ]
+}

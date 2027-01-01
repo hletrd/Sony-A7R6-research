@@ -1,0 +1,473 @@
+{
+  "record_date": "2027-01-02",
+  "classification": "Direct observation",
+  "summary": "Full LZ77-inflated live WBI2 factory-camera RAM forensics (R6 & A7 V), Linux initrd early-boot pipeline, all 10 OP-TEE PTAs and Secure World MMU map, ASBI DRF envelopes, and DmmCfg.bin flag=0x2 bank-domain resolution.",
+  "wbi2_live_ram_forensics": {
+    "r6": {
+      "compressed_file_bytes": 102317504,
+      "inflated_bytes": 351817728,
+      "sections_total": 1407,
+      "dmesg_records_decoded": 510,
+      "live_modules_count": 49,
+      "live_modules": [
+        "adsp",
+        "backup",
+        "cdrom",
+        "codec_drv",
+        "compass",
+        "crypto_drv",
+        "crypto_emmc",
+        "crypto_emmc_init",
+        "devno",
+        "dmm",
+        "emmc",
+        "grm_ma",
+        "icdt",
+        "indctr",
+        "input",
+        "ioexp",
+        "kikilog",
+        "ldec",
+        "liro",
+        "mcmn_drv",
+        "mmc_drv",
+        "ms_drv",
+        "nvme",
+        "nvme_core",
+        "osal_uipc",
+        "osal_ulogio",
+        "osal_utm",
+        "sata",
+        "scsi_common",
+        "scsi_mod",
+        "sd_mod",
+        "sr_mod",
+        "stream",
+        "stream2",
+        "udate",
+        "uipcpub_if",
+        "upm",
+        "usb_buspwr",
+        "usb_current",
+        "usb_extcmd",
+        "usb_pmg1",
+        "usb_portMonitor",
+        "usb_storage",
+        "usbg_buspower",
+        "usbg_sen",
+        "utimer",
+        "wlanMemoryAllocator",
+        "xhci_hcd",
+        "xhci_plat_hcd"
+      ],
+      "alfred_version": "v241206",
+      "liro_rev": "IPSX64",
+      "liro_avcam_addr": "0x201000000",
+      "upm_sram1_ipc": {
+        "base": "0xFD008000",
+        "size_bytes": 16384,
+        "irq": 75
+      },
+      "boot_mode": "BIS",
+      "emmc_encrypted_vfat_partitions": [
+        "cnflasha2",
+        "cnflasha3",
+        "cnflasha8",
+        "cnflasha9",
+        "cnflasha10",
+        "cnflasha11",
+        "cnflasha12",
+        "cnflasha16",
+        "cnflasha18",
+        "cnflasha20",
+        "cnflasha22"
+      ],
+      "udif_suspend_lowlevel_order": [
+        "emmc",
+        "cmmc",
+        "dma",
+        "pcidma",
+        "fusb_otg",
+        "pcie",
+        "hwtimer",
+        "wdt",
+        "cpuint",
+        "gpioint",
+        "gpio"
+      ],
+      "dmesg_milestones_sanitized": [
+        "Booting Linux on physical CPU 0x0000000000 [0x410fd034]4]",
+        "Machine model: CXD90XXXXX",
+        "OF: reserved mem: initialized node mem2, compatible id arm,rmemem",
+        "Early memory node rangeses",
+        "node   0: [mem 0x0000000200000000-0x000000037fffffff]f]",
+        "node   0: [mem 0x0000000640000000-0x000000065fffffff]f]",
+        "cma: Reserved 40 MiB at 0x000000020a00000000",
+        "sram1: fd000000,ffffffffc0000000,10000,2,2",
+        "sram2: 3fe000000,fffffffffe000000,1000000,2,2",
+        "sram3: 7fe000000,ffffffffe0000000,1000000,2,2",
+        "CPU features: detected: GIC system register CPU interfacece",
+        "Memory: 269008K/6815744K available (6016K kernel code, 1082K rwdata, 2184K rodata, 1344K init, 388K bss, 6505776K reserved, 40960K cma-reserved)d)",
+        "GICv3: 480 SPIs implementeded",
+        "GICv3: 16 PPIs implementeded",
+        "CPU features: detected: 32-bit EL0 Supportrt",
+        "CPU features: detected: CRC32 instructionsns",
+        "ssp-pl022 f1a42000.spi: ARM PL022 driver, device ID: 0x00341022",
+        "ssp-pl022 f1a42000.spi: mapped registers from 0x00000000f1a42000 to (____ptrval____)",
+        "dw_spi_mmio f1a34000.spi: DMA init failed",
+        "dw_spi_mmio f1a35000.spi: DMA init failed",
+        "dw_spi_mmio f1a36000.spi: DMA init failed",
+        "optee: probing for conduit method.d.",
+        "optee: revision 4.7.7",
+        "optee: Asynchronous notifications enableded",
+        "optee: initialized driverer",
+        "sony_usb_init: CXD413232",
+        "ALFReD (v241206)6)",
+        "eMMC: HS400 modede",
+        "WBI: wb_default_device: sector_size=0x200,phys_sector_size=0x200",
+        "Set MinDrv: emmc",
+        "UPM (upm_memory_init:65)base addr=0xFD008000, size=16384",
+        "UPM (upm_intercp_init_intr:43)IRQ 75",
+        "[MCMND][RM] First Event From Front. 00000001, 00000001, 00000001",
+        "upm_bootmode = BIS",
+        "LIRO (liro) rev: IPSX64",
+        "Param:adrs=201000000, debug=0, delay=0",
+        "wlanMemoryAllocator: Memory Allocated. g_pMemGfpAtomic[0] = 000000008d9d42b6, size = 65536",
+        "wlanMemoryAllocator: Memory Allocated. g_pMemGfpAtomic[1] = 00000000a7f39824, size = 65536",
+        "wlanMemoryAllocator: Memory Allocated. g_pMemGfpAtomic[2] = 00000000ad27784f, size = 65536",
+        "wlanMemoryAllocator: Memory Allocated. g_pMemGfpAtomic[3] = 00000000001b261e, size = 65536",
+        "PM: suspend entry (warm)m)",
+        "WBI: count_sections_p1:2664, 66810",
+        "UDIF: suspend start: unified driversrs",
+        "UDIF: suspend start: usbcurur",
+        "UDIF: suspend start: liroro",
+        "UDIF: suspend start: buspwrwr",
+        "UDIF: suspend start: usb_pmg1g1",
+        "UDIF: suspend start: adspsp",
+        "UDIF: suspend start: mmc_drvrv",
+        "UDIF: suspend start: ms_drvrv",
+        "UDIF: suspend start: mcmn_drvrv",
+        "UDIF: suspend start: grm_mama",
+        "UDIF: suspend start: UPMPM",
+        "UDIF: suspend start: kikilogog",
+        "UDIF: suspend start: usbprtmtm",
+        "UDIF: suspend start: icdtdt",
+        "UDIF: suspend start: dmmmm",
+        "UDIF: suspend start: stream2m2",
+        "UDIF: suspend start: streamam",
+        "UDIF: suspend start: udatete",
+        "UDIF: suspend start: indctrtr",
+        "UDIF: suspend start: ioexpxp",
+        "UDIF: suspend start: inputut",
+        "UDIF: suspend start: ulogioio",
+        "UDIF: suspend start: backupup",
+        "UDIF: suspend start: utimerer",
+        "UDIF: suspend start: uipcpubub",
+        "UDIF: suspend start: uipcpc",
+        "UDIF: suspend start: utmtm",
+        "UDIF: suspend start: emmcmc",
+        "UDIF: suspend start: cmmcmc",
+        "UDIF: suspend start: dmama",
+        "UDIF: suspend start: pcidmama",
+        "UDIF: suspend start: fusb_otgtg",
+        "UDIF: suspend start: pcieie",
+        "UDIF: suspend start: hwtimerer",
+        "UDIF: suspend start: wdtdt",
+        "UDIF: suspend start: cpuintnt",
+        "UDIF: suspend start: gpiointnt",
+        "UDIF: suspend start: gpioio",
+        "WARMBOOT",
+        "ssboot: optimizing image.....",
+        "ssboot: optimizing image donene",
+        "WBI: count_sections_p1:2870, 86074"
+      ]
+    },
+    "a7v": {
+      "compressed_file_bytes": 93401152,
+      "inflated_bytes": 314712064,
+      "sections_total": 1225,
+      "dmesg_records_decoded": 515,
+      "live_modules_count": 49,
+      "live_modules_identical_to_r6": true,
+      "alfred_version": "v251219",
+      "cpu_feature_added_vs_r6": "IRQ priority masking (GICv3 Pseudo-NMI)"
+    }
+  },
+  "initrd_early_boot": {
+    "chassis": "CXD90201",
+    "version_txt": "35030_04.2026091002",
+    "insmod_drv1": [
+      "devno.ko",
+      "crypto-emmc-init.ko unit_size=0x200",
+      "crypto-emmc.ko unit_size=0x200",
+      "emmc.ko tbl=0xFFFFFF8003E00000"
+    ],
+    "rootfs_mount": "/dev/nflasha7 -> /rootfs (ext2 ro, pivot_root)",
+    "init2_steps": [
+      "mount sysfs/debugfs/fstab/fstab.ext/tmp_wbshd",
+      "tee-supplicant -t ta -d",
+      "echo set > /proc/udm/drivers",
+      "insmod_drv2 (36 kernel modules incl. dmm.ko DmmConfig=/setting/DmmCfg.bin and nvme.ko max_host_mem_size_mb=0)",
+      "setup_bis || setup_senser",
+      "/usr/bin/bootin.elf &"
+    ],
+    "nvme_hmb_disabled": "nvme.ko max_host_mem_size_mb=0",
+    "crypto_emmc_init_ko": {
+      "author": "Sony Corporation, Socionext Inc.",
+      "pta_uuid": "7e592a35-4637-054a-62b1-746ec079ea63",
+      "pta_name": "crypt_emmc.pta",
+      "params": [
+        "unit_size=0x200",
+        "key_256bit",
+        "early_init"
+      ]
+    }
+  },
+  "optee_ptas_and_mmu_map": {
+    "tee_va_base": "0x210020000",
+    "pta_count": 10,
+    "ptas": [
+      {
+        "file_offset": "0x137a28",
+        "name": "rng.pta",
+        "uuid": "ab7a617c-b8e7-4d8f-8301-d09b61036b64",
+        "flags": "0x031c"
+      },
+      {
+        "file_offset": "0x137a70",
+        "name": "bam.pta",
+        "uuid": "b762647c-79e5-9237-688b-a4dffa704c11",
+        "flags": "0x021c"
+      },
+      {
+        "file_offset": "0x137ab8",
+        "name": "crypt_emmc.pta",
+        "uuid": "7e592a35-4637-054a-62b1-746ec079ea63",
+        "flags": "0x021c"
+      },
+      {
+        "file_offset": "0x137b00",
+        "name": "otp.pta",
+        "uuid": "c1ede7e0-4484-4982-b77c-7fbb62a10d84",
+        "flags": "0x021c"
+      },
+      {
+        "file_offset": "0x137b48",
+        "name": "crypto_ram.pta",
+        "uuid": "ab7a617c-b8e7-4d8f-8301-d09b61181877",
+        "flags": "0x021c"
+      },
+      {
+        "file_offset": "0x137b90",
+        "name": "device.pta",
+        "uuid": "7011a688-ddde-4053-a5a9-7b3c4ddf13b8",
+        "flags": "0x001c"
+      },
+      {
+        "file_offset": "0x137bd8",
+        "name": "secstor_ta_mgmt",
+        "uuid": "6e256cba-fc4d-4941-ad09-2ca1860342dd",
+        "flags": "0x001c"
+      },
+      {
+        "file_offset": "0x137c20",
+        "name": "system.pta",
+        "uuid": "3a2f8978-5dc0-11e8-9c2d-fa7ae01bbebc",
+        "flags": "0x011c"
+      },
+      {
+        "file_offset": "0x137c68",
+        "name": "socket",
+        "uuid": "3b996a7d-2c2b-4a49-a896-e1fb5766d2f4",
+        "flags": "0x011c"
+      },
+      {
+        "file_offset": "0x137cb0",
+        "name": "icrypt_keymng.pta",
+        "uuid": "99b6dcb3-c8ef-43a5-8db2-9776d0dddeef",
+        "flags": "0x021c"
+      }
+    ],
+    "static_mmu_regions": [
+      {
+        "name": "DRAM0_BASE",
+        "phys_addr": "0x0200000000",
+        "size_hex": "0x01fe000000",
+        "mem_type": "0x1d"
+      },
+      {
+        "name": "ROUNDDOWN(CONSOLE_UART_BASE, UART0_SIZE)",
+        "phys_addr": "0x00fc400000",
+        "size_hex": "0x0000200000",
+        "mem_type": "0x13"
+      },
+      {
+        "name": "ROUNDDOWN(GIC_BASE, GIC_SIZE)",
+        "phys_addr": "0x00f4400000",
+        "size_hex": "0x0000200000",
+        "mem_type": "0x14"
+      },
+      {
+        "name": "TZC400_BASE",
+        "phys_addr": "0x00f4000000",
+        "size_hex": "0x0000200000",
+        "mem_type": "0x14"
+      },
+      {
+        "name": "KGT_AREA_START",
+        "phys_addr": "0x00f1800000",
+        "size_hex": "0x0000200000",
+        "mem_type": "0x14"
+      },
+      {
+        "name": "SECSRAM_AREA_START",
+        "phys_addr": "0x00f1a00000",
+        "size_hex": "0x0000200000",
+        "mem_type": "0x14"
+      },
+      {
+        "name": "DDRPHY_AREA_START",
+        "phys_addr": "0x00f2000000",
+        "size_hex": "0x0001400000",
+        "mem_type": "0x14"
+      },
+      {
+        "name": "SCU_BASE",
+        "phys_addr": "0x00fc400000",
+        "size_hex": "0x0000200000",
+        "mem_type": "0x13"
+      },
+      {
+        "name": "TRNG_BASE",
+        "phys_addr": "0x00f4000000",
+        "size_hex": "0x0000200000",
+        "mem_type": "0x14"
+      },
+      {
+        "name": "ROUNDDOWN(COH_RAM_BASE, CORE_MMU_PGDIR_SIZE)",
+        "phys_addr": "0x0211000000",
+        "size_hex": "0x0000200000",
+        "mem_type": "0x14"
+      },
+      {
+        "name": "TEE_SHMEM_START",
+        "phys_addr": "0x0212800000",
+        "size_hex": "0x0001800000",
+        "mem_type": "0x0e"
+      }
+    ]
+  },
+  "asbi_drf_envelopes": {
+    "bl31.drf": {
+      "size_bytes": 1536,
+      "magic": "ASBI",
+      "r6_sha256": "d28e866f85841f111d540083c24d7ee8097334b148fae06a4995c6f35da8983e",
+      "a7v_sha256": "427b93d92fec8d3f979d27481e0125073bdb6b2c55577ea67e8031a391775334",
+      "block_0x28_equals_0x58_48b": true,
+      "block_0x28_to_0x87_r6_equals_a7v": true,
+      "zero_padding_0xa8_to_0x1ff": true,
+      "trailer_0x200_to_0x527_bytes": 808,
+      "zero_padding_0x528_to_0x5ff": true,
+      "payload_size_bytes": 37034,
+      "dec_r6_equals_a7v": false,
+      "bin_r6_equals_a7v": false
+    },
+    "tee-raw.drf": {
+      "size_bytes": 1536,
+      "magic": "ASBI",
+      "r6_sha256": "adbd75ff50465c645b022e970fa6a5855f74881ba3ed159a595a6e33c6397071",
+      "a7v_sha256": "4bfbed5cf76f654b8f1515f904027fa77e849522bbe1e746f69bbf5ca28d5ee4",
+      "block_0x28_equals_0x58_48b": true,
+      "block_0x28_to_0x87_r6_equals_a7v": true,
+      "zero_padding_0xa8_to_0x1ff": true,
+      "trailer_0x200_to_0x527_bytes": 808,
+      "zero_padding_0x528_to_0x5ff": true,
+      "payload_size_bytes": 1306480,
+      "dec_r6_equals_a7v": false,
+      "bin_r6_equals_a7v": false
+    },
+    "wole_app.drf": {
+      "size_bytes": 1536,
+      "magic": "ASBI",
+      "r6_sha256": "c7cc5d36d44be03169b7babc0870917dccbc4bdd35d7c0983aed1adccdb2d4ab",
+      "a7v_sha256": "54ea3228293d38e6f5f607149cd37929301c9709efbf8716be5e13d5bef1618e",
+      "block_0x28_equals_0x58_48b": true,
+      "block_0x28_to_0x87_r6_equals_a7v": true,
+      "zero_padding_0xa8_to_0x1ff": true,
+      "trailer_0x200_to_0x527_bytes": 808,
+      "zero_padding_0x528_to_0x5ff": true,
+      "payload_size_bytes": 38344,
+      "dec_r6_equals_a7v": true,
+      "bin_r6_equals_a7v": false
+    }
+  },
+  "dmmcfg_flag2_resolution": {
+    "extent_record_size_bytes": 20,
+    "dmm_ko_verified_fields": "offset+0x00: u32 phys_lo, +0x04: u16 mem_type, +0x06: u16 phys_hi, +0x08: u32 unit_id, +0x0c: u32 size_bytes, +0x10: u32 bank_flag",
+    "bank_flag_semantics": {
+      "0x00000001": "Primary DRAM bank (DDR0)",
+      "0x00000002": "Secondary DRAM / memory-bank domain (verified on R5 CP 0x5_0000_0000 4,096 MiB DDR1; used by R6 CP for four 2,048 MiB extents 0x0828/0x0829/0x0831/0x0832 at 0x4_0000_0000..0x6_0000_0000; absent on A7 V CP)",
+      "0x00010000": "On-die eSRAM"
+    },
+    "r6_cp_flag2_extents": [
+      {
+        "phys_addr": "0x400000000",
+        "type16": "0x0014",
+        "unit_id": "0x0828",
+        "size_bytes": 2147483648,
+        "size_mib": 2048.0,
+        "bank_flag": "0x00000002"
+      },
+      {
+        "phys_addr": "0x480000000",
+        "type16": "0x0014",
+        "unit_id": "0x0829",
+        "size_bytes": 2147483648,
+        "size_mib": 2048.0,
+        "bank_flag": "0x00000002"
+      },
+      {
+        "phys_addr": "0x500000000",
+        "type16": "0x0014",
+        "unit_id": "0x0831",
+        "size_bytes": 2147483648,
+        "size_mib": 2048.0,
+        "bank_flag": "0x00000002"
+      },
+      {
+        "phys_addr": "0x580000000",
+        "type16": "0x0014",
+        "unit_id": "0x0832",
+        "size_bytes": 2147483648,
+        "size_mib": 2048.0,
+        "bank_flag": "0x00000002"
+      }
+    ],
+    "r6_cp_flag2_rule_block_offsets": {
+      "0x0828": "0x38ac",
+      "0x0829": "0x3a3c",
+      "0x0831": "0x3bcc",
+      "0x0832": "0x3d5c",
+      "stride_bytes": 400
+    },
+    "r5_cp_flag2_extents": [
+      {
+        "phys_addr": "0x500000000",
+        "type16": "0x0014",
+        "unit_id": "0x001a",
+        "size_bytes": 1170210816,
+        "size_mib": 1116.0,
+        "bank_flag": "0x00000002"
+      },
+      {
+        "phys_addr": "0x545c00000",
+        "type16": "0x0014",
+        "unit_id": "0x0012",
+        "size_bytes": 3124756480,
+        "size_mib": 2980.0,
+        "bank_flag": "0x00000002"
+      }
+    ],
+    "a7v_cp_flag2_extents": []
+  }
+}

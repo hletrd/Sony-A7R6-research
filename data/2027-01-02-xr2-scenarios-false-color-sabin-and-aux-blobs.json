@@ -1,0 +1,735 @@
+{
+  "record_date": "2027-01-02",
+  "classification": "Direct observation",
+  "summary": "Four-camera audit of all 26 nflasha15/scenario modules, R6-exclusive False Color VDF pipeline, 36-file sabin/ ISP/AI accelerator archive, and auxiliary firmware blobs (CPIR, OldAmtCL, SysSound, facedmy, ulogio).",
+  "scenario_modules": {
+    "total_per_camera": 26,
+    "r6_equals_a7v_count": 5,
+    "r6_exclusive_false_color": {
+      "module": "AVBB_SCN_START_PANELEVF.so",
+      "r6_symbol_count": 22,
+      "a7v_symbol_count": 0,
+      "r5_symbol_count": 0,
+      "a6700_symbol_count": 0,
+      "symbols": [
+        "InternalSetFalseColor",
+        "InternalSetFalseColorTable",
+        "MSG_ID_VDF_INTERNAL_SET_FALSE_COLOR",
+        "MSG_ID_VDF_INTERNAL_SET_FALSE_COLOR_TABLE",
+        "MSG_ID_VDF_SRVC_SET_FALSE_COLOR",
+        "MSG_ID_VDF_SRVC_SET_FALSE_COLOR_COMP",
+        "MSG_ID_VDF_SRVC_SET_FALSE_COLOR_TABLE",
+        "MSG_ID_VDF_SRVC_SET_FALSE_COLOR_TABLE_COMP",
+        "N3VDF21VDF_FALSE_COLOR_TABLEE",
+        "N3VDF23VDF_FALSE_COLOR_SETTINGE",
+        "N3VDF28VDF_PRM_SRVC_SET_FALSE_COLORE",
+        "N3VDF34VDF_PRM_SRVC_SET_FALSE_COLOR_TABLEE",
+        "SetFalseColorComp",
+        "SetFalseColorTableComp",
+        "TRIGGER_DEV_FALSE_COLOR_COMP",
+        "TRIGGER_DEV_FALSE_COLOR_TABLE_COMP",
+        "VDF_PRM_INTERNAL_SET_FALSE_COLOR",
+        "VDF_PRM_INTERNAL_SET_FALSE_COLOR_TABLE",
+        "VDF_PRM_SRVC_SET_FALSE_COLOR",
+        "VDF_PRM_SRVC_SET_FALSE_COLOR_COMP",
+        "VDF_PRM_SRVC_SET_FALSE_COLOR_TABLE",
+        "VDF_PRM_SRVC_SET_FALSE_COLOR_TABLE_COMP"
+      ]
+    },
+    "r6_other_panelevf_additions_vs_a7v": [
+      "C_FPGA_FREQ_SEL_PORT_CHK",
+      "FAN_SET_SPEED_2",
+      "GET_FG_DATA_2",
+      "IOEXP_INIT_PORT",
+      "A_DUALPD_PSD_DATA_READ",
+      "A_DUALPD_PSD_DATA_WRITE",
+      "A_ZIT_2PD_EMBEDDED_HL_PT2",
+      "A_ZIT_2PD_EMBEDDED_WHITE_PT2",
+      "EXEC_COLOR_BAR_ON_OFF",
+      "BO_ID_POWER_LOAD_LEVEL_THERMAL",
+      "DEVICE_TEMP_ID_AI_ENGINE",
+      "DEVICE_TEMP_ID_SA_BATT1_CAB",
+      "DEVICE_TEMP_ID_SA_BATT1_CELL",
+      "DEVICE_TEMP_ID_SA_BATT2_CAB",
+      "DEVICE_TEMP_ID_SA_BATT2_CELL"
+    ],
+    "shared_pro_video_hooks": [
+      "AVBB_SCN_START_HDMI_SDI",
+      "AVBB_SCN_START_HDMI_SDI_SUB",
+      "AVBB_SCN_START_HDMI_INPUT",
+      "AVBB_SCN_START_HDMI_INPUT_SUB",
+      "HDMI_INPUT_AU_HP",
+      "HDMI_INPUT_AU_LINE",
+      "HDMI_INPUT_AU_SP",
+      "AU_MIC_PIROSHKI",
+      "BEAUNE_AUDIO_LOOPBACK"
+    ],
+    "modules": [
+      {
+        "name": "AVBB_SCN_START_AUDIO.so",
+        "r6_bytes": 76904,
+        "r6_sha256": "4306319b4c59fad2b90d49888a84f60d62e8e3f9112b85bd990cbaec463116c8",
+        "a7v_bytes": 76672,
+        "r6_equals_a7v": false,
+        "r5_bytes": 70296,
+        "a6700_bytes": 70448
+      },
+      {
+        "name": "AVBB_SCN_START_HDMI.so",
+        "r6_bytes": 250208,
+        "r6_sha256": "e54149cfde8ec63f3c6576a3c8ffe02971224df4f484cff5dd21043ab995aca0",
+        "a7v_bytes": 245304,
+        "r6_equals_a7v": false,
+        "r5_bytes": 225920,
+        "a6700_bytes": 227440
+      },
+      {
+        "name": "AVBB_SCN_START_HDMI_INPUT.so",
+        "r6_bytes": 251840,
+        "r6_sha256": "2c0ae39e68563f9200c6fce19f80f532c45a741aa0e0f5be9704c7e9542a63f6",
+        "a7v_bytes": 249544,
+        "r6_equals_a7v": false,
+        "r5_bytes": 226416,
+        "a6700_bytes": 227936
+      },
+      {
+        "name": "AVBB_SCN_START_HDMI_INPUT_SUB.so",
+        "r6_bytes": 320168,
+        "r6_sha256": "323807d429e438321f590c215bbefca466beed9522f31a7ec49192cf686b0de8",
+        "a7v_bytes": 316152,
+        "r6_equals_a7v": false,
+        "r5_bytes": 289816,
+        "a6700_bytes": 293096
+      },
+      {
+        "name": "AVBB_SCN_START_HDMI_SUB.so",
+        "r6_bytes": 307072,
+        "r6_sha256": "f50a292f88e16a1df8072d4e9ad011957f23d58b3b907d2e1da35bea8ca75f9a",
+        "a7v_bytes": 303056,
+        "r6_equals_a7v": false,
+        "r5_bytes": 278552,
+        "a6700_bytes": 281824
+      },
+      {
+        "name": "AVBB_SCN_START_MIC.so",
+        "r6_bytes": 86448,
+        "r6_sha256": "f9f20197a6800b0361b9b5ab521c494666808b17b60bebbf3d02298d61d390e6",
+        "a7v_bytes": 86216,
+        "r6_equals_a7v": false,
+        "r5_bytes": 78368,
+        "a6700_bytes": 78528
+      },
+      {
+        "name": "AVBB_SCN_START_MICSENSE.so",
+        "r6_bytes": 76984,
+        "r6_sha256": "d77ee1f6ca7c86492baf2c284e41bae45b58cd359e2d94c17988f3aeae65c0db",
+        "a7v_bytes": 76752,
+        "r6_equals_a7v": false,
+        "r5_bytes": 70216,
+        "a6700_bytes": 70376
+      },
+      {
+        "name": "AVBB_SCN_START_PANELEVF.so",
+        "r6_bytes": 290824,
+        "r6_sha256": "fe1c3bec9168ff16c74081e135b58ffc0d59172a787fcc01ea7ae8504475d8cf",
+        "a7v_bytes": 287072,
+        "r6_equals_a7v": false,
+        "r5_bytes": 265184,
+        "a6700_bytes": 268208
+      },
+      {
+        "name": "AVBB_SCN_START_VIDEO.so",
+        "r6_bytes": 287008,
+        "r6_sha256": "d6df927b4a4a5510405d5b5e05153a7b883b3f8b2ea9dc9cb0ab8054e91e73ff",
+        "a7v_bytes": 283256,
+        "r6_equals_a7v": false,
+        "r5_bytes": 257688,
+        "a6700_bytes": 260728
+      },
+      {
+        "name": "AVBB_SCN_STOP_AUDIO.so",
+        "r6_bytes": 85168,
+        "r6_sha256": "7b1da3b7594a0b341a87e50177b4217e0b03786cf7eef7e42d3f74f560c8d3c0",
+        "a7v_bytes": 84936,
+        "r6_equals_a7v": false,
+        "r5_bytes": 77592,
+        "a6700_bytes": 77744
+      },
+      {
+        "name": "AVBB_SCN_STOP_HDMI.so",
+        "r6_bytes": 307216,
+        "r6_sha256": "a7131768a4bcff050dcf21acdc30bb0902a2ae46dcf139b0febecbe8daf9ee5a",
+        "a7v_bytes": 303208,
+        "r6_equals_a7v": false,
+        "r5_bytes": 278864,
+        "a6700_bytes": 282160
+      },
+      {
+        "name": "AVBB_SCN_STOP_HDMI_INPUT.so",
+        "r6_bytes": 322656,
+        "r6_sha256": "128b63cbe603b6ef65146e79e54c4e19207a0fba3b70f6578b656c856a4b8a76",
+        "a7v_bytes": 318640,
+        "r6_equals_a7v": false,
+        "r5_bytes": 292488,
+        "a6700_bytes": 295776
+      },
+      {
+        "name": "AVBB_SCN_STOP_MIC.so",
+        "r6_bytes": 85480,
+        "r6_sha256": "f3bdb6919ef2254512c596822a4bc84a405fd85b1007802870bc483e62a0af96",
+        "a7v_bytes": 85248,
+        "r6_equals_a7v": false,
+        "r5_bytes": 77768,
+        "a6700_bytes": 77920
+      },
+      {
+        "name": "AVBB_SCN_STOP_MICSENSE.so",
+        "r6_bytes": 76984,
+        "r6_sha256": "18be7c15b6116a3543c5e131f0cf57bbbdcc1b3bbf7ed2f12eb7c86cbd9b709e",
+        "a7v_bytes": 76744,
+        "r6_equals_a7v": false,
+        "r5_bytes": 70216,
+        "a6700_bytes": 70368
+      },
+      {
+        "name": "AVBB_SCN_STOP_PANELEVF.so",
+        "r6_bytes": 280184,
+        "r6_sha256": "d682e532ad9a072dee6ca8ec03c1aab8b866437d40b77ce656b1fd6eab9f1e30",
+        "a7v_bytes": 276432,
+        "r6_equals_a7v": false,
+        "r5_bytes": 255664,
+        "a6700_bytes": 258680
+      },
+      {
+        "name": "AVBB_SCN_STOP_VIDEO.so",
+        "r6_bytes": 282208,
+        "r6_sha256": "9a84e40e4e4ef5fe9ddda43ee4832b75ff377279b715bf9160b5bb45df7c57b7",
+        "a7v_bytes": 278456,
+        "r6_equals_a7v": false,
+        "r5_bytes": 257232,
+        "a6700_bytes": 260264
+      },
+      {
+        "name": "CAMERA_SCN_EE_SETUP_START_STOP.so",
+        "r6_bytes": 187272,
+        "r6_sha256": "1a5d25799fa0c80ca124bed674a4fe26bb2b584823227ff5155ec35d9c95e3a0",
+        "a7v_bytes": 183880,
+        "r6_equals_a7v": false,
+        "r5_bytes": 169864,
+        "a6700_bytes": 171880
+      },
+      {
+        "name": "CAMERA_SCN_EE_SET_PRM.so",
+        "r6_bytes": 84880,
+        "r6_sha256": "3a8097433c32154b8f92159c5fd37db54920d5b3d20377e65a6d225333f04e53",
+        "a7v_bytes": 84760,
+        "r6_equals_a7v": false,
+        "r5_bytes": 78376,
+        "a6700_bytes": 78536
+      },
+      {
+        "name": "CAMERA_SCN_EE_START_STOP.so",
+        "r6_bytes": 12224,
+        "r6_sha256": "c3eb588faccd4236f6d5a2cc1eb23910e60e877ed91ccba807d63ad3be986369",
+        "a7v_bytes": 12224,
+        "r6_equals_a7v": true,
+        "r5_bytes": 13856,
+        "a6700_bytes": 13832
+      },
+      {
+        "name": "CAMERA_SCN_EXTERNAL_RAW_RECORD.so",
+        "r6_bytes": 12240,
+        "r6_sha256": "e1f392dfed644952869d86a001c66f98191a32ea17980387fe214771d85e8749",
+        "a7v_bytes": 12240,
+        "r6_equals_a7v": true,
+        "r5_bytes": 13872,
+        "a6700_bytes": 13856
+      },
+      {
+        "name": "CAMERA_SCN_FACE_REC_DATA.so",
+        "r6_bytes": 35096,
+        "r6_sha256": "c181b1e740c0475f615bdcd9f414e488c34eb85db5dc37df0a2166f0bffcd2d0",
+        "a7v_bytes": 35096,
+        "r6_equals_a7v": true,
+        "r5_bytes": 34400,
+        "a6700_bytes": 34384
+      },
+      {
+        "name": "CAMERA_SCN_MOVIE_REC_START.so",
+        "r6_bytes": 73928,
+        "r6_sha256": "86248b56acdf17b8db2d2cdc2b774e9ed734ffcf4b5642aadb0aeafc6728d57c",
+        "a7v_bytes": 73776,
+        "r6_equals_a7v": false,
+        "r5_bytes": 69704,
+        "a6700_bytes": 70136
+      },
+      {
+        "name": "CAMERA_SCN_SET_ZOOM_DRV.so",
+        "r6_bytes": 67768,
+        "r6_sha256": "92353ff4b6054f22e5b7f9e8a035d704815d698e9f9c4d5db128b75fb13da6ac",
+        "a7v_bytes": 67648,
+        "r6_equals_a7v": false,
+        "r5_bytes": 65072,
+        "a6700_bytes": 65528
+      },
+      {
+        "name": "CAMERA_SCN_VIDEOLIGHT_SW.so",
+        "r6_bytes": 69608,
+        "r6_sha256": "7a8d1b964742725bd6aeba8bf6ef8d457386c9c26d778d008df07aa209324b67",
+        "a7v_bytes": 69488,
+        "r6_equals_a7v": false,
+        "r5_bytes": 66632,
+        "a6700_bytes": 66744
+      },
+      {
+        "name": "MPR_SCN_EXEC_FACTORY_MODE.so",
+        "r6_bytes": 15440,
+        "r6_sha256": "5b77da93c7ce272d92b699461f470281df6fe9c385a162366b9e8741dd4d4b65",
+        "a7v_bytes": 15440,
+        "r6_equals_a7v": true,
+        "r5_bytes": 16768,
+        "a6700_bytes": 16744
+      },
+      {
+        "name": "MPR_SCN_EXEC_WIFI_TEST.so",
+        "r6_bytes": 15424,
+        "r6_sha256": "57449bdf4d91088cab69df18fde1e443c8feddd6d2bc3b454261747cc44f3369",
+        "a7v_bytes": 15424,
+        "r6_equals_a7v": true,
+        "r5_bytes": 16728,
+        "a6700_bytes": 16712
+      }
+    ]
+  },
+  "sabin_isp_and_ai_parameters": {
+    "xr2_file_count": 36,
+    "r5_file_count": 42,
+    "a6700_file_count": 41,
+    "identical_all_4_cameras_count": 34,
+    "identical_r6_and_a7v_count": 36,
+    "xr2_updated_vs_r5": [
+      "dcv_psf_table_still.bin (63,608 B)",
+      "sa_sabin_cp_cam_post.bin (1,909,504 B -> 697,344 B, SP container)"
+    ],
+    "r5_retired_on_xr2": [
+      "dcv_psf_table_movie.bin",
+      "dcv_psf_table_movie_hdmiraw.bin",
+      "sa_sabin_cp_zima_post.bin",
+      "sa_sabin_mp_cam_post.bin",
+      "sa_sabin_mp_zima_post.bin",
+      "sa_zoom_nr.bin"
+    ],
+    "files": [
+      {
+        "name": "aed2_dic1.bin",
+        "r6_bytes": 460032,
+        "r6_sha256": "20fc8751f3f8774b960b04eac57ce8829c162c274c627d990d9e9ee343317dd8",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 460032,
+        "header_hex_8b": "5d02e2fff0ff9eff"
+      },
+      {
+        "name": "aed2_dic2.bin",
+        "r6_bytes": 568000,
+        "r6_sha256": "5aa286fdd195d240cbc2e217c1a581b050428f3c8033a11d79b9f19b225703aa",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 568000,
+        "header_hex_8b": "c5f87301d6050000"
+      },
+      {
+        "name": "aed2_dica_s2f.bin",
+        "r6_bytes": 580,
+        "r6_sha256": "e88f7cd4c382182b1d2a2ec38536ac51761c465f8cb4bd32e1297174dd9af61b",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 580,
+        "header_hex_8b": "62bb7f3f01001000"
+      },
+      {
+        "name": "aed2_dicb_s2f.bin",
+        "r6_bytes": 580,
+        "r6_sha256": "90d97c016c79516041667f5a4a3b9708050389700bd7b481568e5f6ac019b4cd",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 580,
+        "header_hex_8b": "f5ec7f3f01001000"
+      },
+      {
+        "name": "aed_dic1.bin",
+        "r6_bytes": 460032,
+        "r6_sha256": "d3fa6482f87a91c0b929a18939ece17f0b45827239a371d0f3f14cded2271658",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 460032,
+        "header_hex_8b": "3aecd009c3fb60dd"
+      },
+      {
+        "name": "aed_dic2.bin",
+        "r6_bytes": 74800,
+        "r6_sha256": "2cd14e687b6559d5b20ac8228d26138d23ed623d65ccda3deae07191faf6bacb",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 74800,
+        "header_hex_8b": "0800000000000000"
+      },
+      {
+        "name": "bed_dic1.bin",
+        "r6_bytes": 460032,
+        "r6_sha256": "c4a796242e32d841ee7488b2209b9424a101c9c1bc3f65af542d4b2951bbf033",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 460032,
+        "header_hex_8b": "9ff46afcdc082cfd"
+      },
+      {
+        "name": "bed_dic2.bin",
+        "r6_bytes": 78828,
+        "r6_sha256": "5d20069c26594375989d241d3bedb35eab1d989b55965fdf2548cd8e1750c3bb",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 78828,
+        "header_hex_8b": "7000000000000000"
+      },
+      {
+        "name": "dcv_psf_table_movie_2k.bin",
+        "r6_bytes": 33408,
+        "r6_sha256": "587256e310cb8d96816d62f7ae0f49092b7b23c50bcb68e08eb62c48c5ec4f86",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 33408,
+        "header_hex_8b": "696d616765725f74"
+      },
+      {
+        "name": "dcv_psf_table_movie_3k.bin",
+        "r6_bytes": 33408,
+        "r6_sha256": "d1b611c028e053bf978754d071e6955a1d1ae919dd0f59d7da8a97f63cdf4c3f",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 33408,
+        "header_hex_8b": "696d616765725f74"
+      },
+      {
+        "name": "dcv_psf_table_movie_4k.bin",
+        "r6_bytes": 33408,
+        "r6_sha256": "9a65241302a37b517fdc90afbfcbacde7ed663860d73fc4659580dc3a26e6cd4",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 33408,
+        "header_hex_8b": "696d616765725f74"
+      },
+      {
+        "name": "dcv_psf_table_movie_6k.bin",
+        "r6_bytes": 33408,
+        "r6_sha256": "7639a07e28d09d51547a6ee7b5c7607d20badcc1ed3010405e68450d432a46c2",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 33408,
+        "header_hex_8b": "696d616765725f74"
+      },
+      {
+        "name": "dcv_psf_table_movie_8k.bin",
+        "r6_bytes": 33408,
+        "r6_sha256": "0fb6d4e61bc3d18e4ff27df456366245050044054fbbf904cb311dee5f9c9767",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 33408,
+        "header_hex_8b": "696d616765725f74"
+      },
+      {
+        "name": "dcv_psf_table_still.bin",
+        "r6_bytes": 63608,
+        "r6_sha256": "77e7f1c7750b8de0d7ba0c0c921c9d68e8254d0aed718b72c22e01c9c8cbd613",
+        "eq_a7v": true,
+        "eq_r5": false,
+        "eq_a6700": false,
+        "r5_bytes": 63608,
+        "header_hex_8b": "696d616765725f74"
+      },
+      {
+        "name": "fdn_front_dict.bin",
+        "r6_bytes": 103316,
+        "r6_sha256": "cbf0ee891b1ec2ce75e4334dca292553004cbc963756688cb7b0b80856844840",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 103316,
+        "header_hex_8b": "0c00000018000000"
+      },
+      {
+        "name": "fdn_side_dict.bin",
+        "r6_bytes": 103316,
+        "r6_sha256": "26c8577dfeb08e4091b961024013e3607263587fb8259a74b087987c17340f30",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 103316,
+        "header_hex_8b": "0c00000018000000"
+      },
+      {
+        "name": "pdn_dic.bin",
+        "r6_bytes": 72988,
+        "r6_sha256": "b2ac10a58b02620ff838d52787abd7347050719b48d62a6a60f4a89df10968b7",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 72988,
+        "header_hex_8b": "d4ff28001d010000"
+      },
+      {
+        "name": "sa_sabin_cp_cam_post.bin",
+        "r6_bytes": 697344,
+        "r6_sha256": "7453a75e3acf8fa3dccba6865995c9fa3a24b6e43c7cfa694456fe60fc357479",
+        "eq_a7v": true,
+        "eq_r5": false,
+        "eq_a6700": false,
+        "r5_bytes": 1909504,
+        "header_hex_8b": "5350010002005f00"
+      },
+      {
+        "name": "scd_dic1.bin",
+        "r6_bytes": 450000,
+        "r6_sha256": "dc3d4f1a7bad006772916210fd713a327b2d607cb077d74ef56b989038e1b88b",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 450000,
+        "header_hex_8b": "0303030303030303"
+      },
+      {
+        "name": "scd_dic2.bin",
+        "r6_bytes": 21347,
+        "r6_sha256": "8b3a4084dd2494e24fd4d3539257ad0093d31b935fbf10ffb3f6e7afb3fd9c69",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 21347,
+        "header_hex_8b": "0000000000000000"
+      },
+      {
+        "name": "scd_dic3.bin",
+        "r6_bytes": 21347,
+        "r6_sha256": "8e968bd821af7926e55290ba2f3a7f27cfe7dc4b90b0715d4167d4d0ec1cf5bd",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 21347,
+        "header_hex_8b": "0000000000000000"
+      },
+      {
+        "name": "spica_cetus_mov_bining_c_tap_step1.bin",
+        "r6_bytes": 42504,
+        "r6_sha256": "ccb58960c3afd7bcf80f59243d06b3fb0641d0d7d5634b71663e92fe5fc7fc96",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 42504,
+        "header_hex_8b": "8ffed3fc770a58f6"
+      },
+      {
+        "name": "spica_cetus_mov_bining_c_tap_step2.bin",
+        "r6_bytes": 42504,
+        "r6_sha256": "534fef90d0ca1ee7a1b182856c74d74c1ea9b2250e6b761438f5f097fcce197c",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 42504,
+        "header_hex_8b": "76ffa5fd17009801"
+      },
+      {
+        "name": "spica_cetus_mov_bining_y_tap_step1.bin",
+        "r6_bytes": 51000,
+        "r6_sha256": "5e3a54fa37f77ed3f9ebe47326ee2dbc5bfc1e03de4f388df3654c0aff42e0ed",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 51000,
+        "header_hex_8b": "a90100035804a8f4"
+      },
+      {
+        "name": "spica_cetus_mov_bining_y_tap_step2.bin",
+        "r6_bytes": 51000,
+        "r6_sha256": "882db70b221345dd79cfedb261cfb26a7c9957fca20dfa1b9b3ebe11119f1008",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 51000,
+        "header_hex_8b": "0400a8028c0130fe"
+      },
+      {
+        "name": "spica_cetus_mov_c_tap_step1.bin",
+        "r6_bytes": 42504,
+        "r6_sha256": "694b9a1d68c4081c1558ba877c4e03c9c47660ec7cc0aa235e6cdbd0043bb2d7",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 42504,
+        "header_hex_8b": "c5fe53fd7b0920f7"
+      },
+      {
+        "name": "spica_cetus_mov_c_tap_step2.bin",
+        "r6_bytes": 42504,
+        "r6_sha256": "790d85029b99dd5175f2ab99b612221cc437b81da7f1babd53f506a9ca49c322",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 42504,
+        "header_hex_8b": "7cff19fe3f000001"
+      },
+      {
+        "name": "spica_cetus_mov_y_tap_step1.bin",
+        "r6_bytes": 51000,
+        "r6_sha256": "eff05781b4789bef009e85a1f163cc6f93dfda57f706b94ffbb0eeead77cab62",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 51000,
+        "header_hex_8b": "8000e0ffa70aa8f5"
+      },
+      {
+        "name": "spica_cetus_mov_y_tap_step2.bin",
+        "r6_bytes": 51000,
+        "r6_sha256": "8dd6d828c55f0089d0ae82f7db2178a626f2ed0276781f8e2ebb41b596154a3c",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 51000,
+        "header_hex_8b": "b2ffe1ff970218ff"
+      },
+      {
+        "name": "spica_cetus_still_c_tap_step1.bin",
+        "r6_bytes": 42504,
+        "r6_sha256": "d60f15e0039f25a604eadc4e779e48b4cf128a8b655b2cd3a391b0008b8c64d8",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 42504,
+        "header_hex_8b": "e1fe1dfeff06a0fa"
+      },
+      {
+        "name": "spica_cetus_still_c_tap_step2.bin",
+        "r6_bytes": 42504,
+        "r6_sha256": "9bace61420e7004f1b0a04823c940ca91501d23d277419539cb7d7da5fcb10bc",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 42504,
+        "header_hex_8b": "6cff67fec3002000"
+      },
+      {
+        "name": "spica_cetus_still_y_tap_step1.bin",
+        "r6_bytes": 51000,
+        "r6_sha256": "44d7ff917960ee933cfc44e1a6d1e43fabe3c57f8551f354b9360e9b4eb84e43",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 51000,
+        "header_hex_8b": "83007403200f90ee"
+      },
+      {
+        "name": "spica_cetus_still_y_tap_step2.bin",
+        "r6_bytes": 51000,
+        "r6_sha256": "89cae847479324ddcc4af3e9628b25f2cc7613f555900fdb931a9bbb90a75604",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 51000,
+        "header_hex_8b": "63ff89fffb04b8fe"
+      },
+      {
+        "name": "star_kernel_param.bin",
+        "r6_bytes": 19338,
+        "r6_sha256": "c3ab61dba0c474e1340408437d467c9cf5bc2f9d0615ac7a9462bca62b21189a",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 19338,
+        "header_hex_8b": "c0004001b8014002"
+      },
+      {
+        "name": "udrt_dic1.bin",
+        "r6_bytes": 53668,
+        "r6_sha256": "7c11061c7e440b79603311a0543cf58f5acb3a85b7ddfa8587474d544c3b67da",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 53668,
+        "header_hex_8b": "1c03020148005000"
+      },
+      {
+        "name": "udrt_dic2.bin",
+        "r6_bytes": 53668,
+        "r6_sha256": "1641ba349a7de7c3d9b1adab0783b57b6a3e3b98df5744ad05b3ba025c16c0bf",
+        "eq_a7v": true,
+        "eq_r5": true,
+        "eq_a6700": true,
+        "r5_bytes": 53668,
+        "header_hex_8b": "1c03020148003800"
+      }
+    ]
+  },
+  "auxiliary_blobs": {
+    "cpImg_and_mpImages": {
+      "size_bytes": 2104064,
+      "sha256": "17a961b44de3b815a5207331535e873c1f2b5705ffe3cde16b2fed77d4df6a6f",
+      "cpImg_equals_mpImages": true,
+      "magic": "CPIR",
+      "version": 1,
+      "bitmap_entry_count": 713,
+      "entry_stride_bytes": 20
+    },
+    "OldAmtCL_bin": {
+      "size_bytes": 161766,
+      "sha256": "40d17dbba34f0a31d281db4b487ece12b9d518838faa26afca5f7fdb83d3062e",
+      "r6_equals_r5": true,
+      "magic": "II",
+      "version_hex": "0x0100",
+      "table_entries": 32,
+      "role": "Legacy A-mount lens correction/AF lookup table"
+    },
+    "SysSound_bin": {
+      "size_bytes": 727040,
+      "sha256": "8876224f88fb95eaf701622ea79ba72fdd6986c51df6e404c486489fe92d7c2e",
+      "frame_count_32b": 181760,
+      "encoding": "16-bit signed PCM left-aligned in 32-bit LE frames (0 non-zero low16 words)",
+      "duration_sec_at_48khz": 3.787
+    },
+    "facedmy_bin": {
+      "size_bytes": 51200,
+      "sha256": "e1db981a5261c8eb234071bbfbd15116d3bfbb651e91dfc1175578adbf7ec1ba",
+      "fill_pattern": "0x8021 repeated (160x160x2 YUV422 dummy face buffer)"
+    },
+    "ulogio_bin": {
+      "size_bytes": 3016,
+      "sha256": "dccc559031117b2e686bcea53e3b35525fbcfca8357a40455a283edf6b8b32b9",
+      "profile_tag": "LGNM191H_Dslr-Diadem(MP)",
+      "log_files": [
+        "ulogio_blog.dat",
+        "ulogio_dlog.dat",
+        "ulogio_klog.txt",
+        "ulogio_tlog.txt",
+        "/setting/filter.bin",
+        "/log/escapelog.bin"
+      ]
+    },
+    "DeviceInfo_xml": {
+      "version": "1.3.00.19200",
+      "db_name": "AVIndex",
+      "db_version": "1.0.00"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "record_date": "2027-01-02",
+  "classification": "Direct observation",
+  "summary": "Infineon CYPM1321-97BZXI USB-C PD flash PDO tables & usb_pmg1.ko driver, upm.ko hardware FCS MMIO registers, adsp.ko & AUDIO_DSP1 R6 vs A7 V diff, and GStreamer SRT/RTMP, UVC USB streaming, MFi, IPTC, and AWS IPF certificate bundle.",
+  "usb_c_pd": {
+    "controller_ic": "Infineon EZ-PD PMG1-S3 CYPM1321-97BZXI",
+    "firmware_files": [
+      {
+        "name": "RS_GM2_20250617_CYPM1321-97BZXI_SONY-DSC_0p4_08_fw1.cyacd2",
+        "size_bytes": 182578,
+        "sha256": "73a55e2e0d75975f53766d83c0f33f563165dd1a77375d321bca190394aa160e",
+        "r6_equals_a7v": true
+      },
+      {
+        "name": "RS_GM2_20250617_CYPM1321-97BZXI_SONY-DSC_0p4_08_fw2.cyacd2",
+        "size_bytes": 182579,
+        "sha256": "9131a8a6c451eb7a489c2ad264d174acf5bd7d69f8caf8fda41d9304a4fa869b",
+        "r6_equals_a7v": true
+      }
+    ],
+    "decoded_flash_config_tables": {
+      "port_table_offsets": [
+        "0x15160",
+        "0x15258"
+      ],
+      "vendor_string": "Sony",
+      "config_tag": "CSDP",
+      "usb_vid": "0x054C",
+      "usb_pid": "0x0FC6",
+      "source_pdos": [
+        {
+          "index": 1,
+          "raw_hex": "0x3401900a",
+          "voltage_mv": 5000,
+          "current_ma": 100,
+          "power_w": 0.5,
+          "flags": "Fixed Supply, DRP + USB Comm + DRD"
+        }
+      ],
+      "sink_pdos": [
+        {
+          "index": 1,
+          "raw_hex": "0x24019032",
+          "voltage_mv": 5000,
+          "current_ma": 500,
+          "power_w": 2.5,
+          "flags": "Fixed Supply, DRP + DRD"
+        },
+        {
+          "index": 2,
+          "raw_hex": "0x0002d0a7",
+          "voltage_mv": 9000,
+          "current_ma": 1670,
+          "power_w": 15.03,
+          "flags": "Fixed Supply"
+        }
+      ],
+      "sink_max_current_word": "0x00a70032 (500 mA / 1,670 mA)"
+    },
+    "usb_pmg1_ko": {
+      "size_bytes": 122048,
+      "sha256": "bdb161e6ebc9d5033101b45b883669772458697952e28c57efb682a2431d76c8",
+      "version": "1.0",
+      "bus_bridges": [
+        "usb_buspwric_ConnectBusPowerICWithDarwin",
+        "usb_buspwric_ConnectBusPowerICWithMira"
+      ],
+      "current_limit_steps_ma": [
+        100,
+        500,
+        900,
+        1500,
+        3000
+      ],
+      "supports_alt_mode_api": true,
+      "proc_interface": "/proc/udm/usb_pmg1"
+    }
+  },
+  "upm_hardware_fcs_mmio": {
+    "function": "k_upm_mp_dfs_driver_set_mode (upm.ko)",
+    "mmio_registers": [
+      "0xfc5e5410",
+      "0xfc5e5500",
+      "0xfc5e5520",
+      "0xfc5e5530"
+    ],
+    "adjacent_dtb_node": "fsn,boot@0xfc5e2400",
+    "behavior": "Writes 0x101 to 0xfc5e5410, polls bit 8 of 0xfc5e5530, writes (mode | (param << 8)) to 0xfc5e5520, triggers with 0x1 at 0xfc5e5500."
+  },
+  "adsp_and_audio_dsp1": {
+    "adsp_ko": {
+      "r6_bytes": 345432,
+      "r6_sha256": "86ad6f980144b59b8b05086ab85d1d42cd73fc4d1895315d099295102f89336a",
+      "a7v_bytes": 345416,
+      "a7v_sha256": "40ee242ceb6951764dd5c71a21b31839284b98172860b16ed0481f1b29920b83",
+      "fusion_f1_stages": [
+        "PCM",
+        "VOL",
+        "VOL-6db",
+        "SRC",
+        "CODEC (LC3 / AAC-LC / SBC / LPCM)"
+      ]
+    },
+    "audio_dsp1_txt": {
+      "r6_bytes": 176412,
+      "r6_sha256": "6cfe6b24f450366cb6ae2a69cb1454579bce1ba9d1f6553a2fb0afe7bf041a51",
+      "a7v_bytes": 176716,
+      "a7v_sha256": "dfcc2ff2d89885d9aaad0b1e2d45d9dae8556a0071380dfb8322a076a0cfacd3",
+      "size_delta_a7v_minus_r6_bytes": 304,
+      "dominant_64b_chunk_shifts_bytes": [
+        {
+          "delta": 304,
+          "blocks": 103
+        },
+        {
+          "delta": 0,
+          "blocks": 101
+        },
+        {
+          "delta": 256,
+          "blocks": 48
+        },
+        {
+          "delta": 192,
+          "blocks": 35
+        }
+      ],
+      "interpretation": "Same Xtensa XOS codebase with a +304-byte code/data insertion on A7 V rather than a distinct architecture."
+    }
+  },
+  "streaming_cloud_mfi_iptc": {
+    "srt_streaming": {
+      "library": "libInfraSrtLiveStreaming.so",
+      "size_bytes": 94336,
+      "engine": "GStreamer (PipelineGstSrt, srtsink, srtvideoessrc, srtvideoessrch265, srtaudioessrc)",
+      "codecs": [
+        "H.264/AVC",
+        "H.265/HEVC (srtvideoessrch265)"
+      ],
+      "telemetry": [
+        "SRT_MSRTT",
+        "SRT_MSSNDBUF",
+        "SRT_PKTDROP",
+        "SRT_PKTLOSS",
+        "SRT_TIMESTAMP"
+      ]
+    },
+    "rtmp_streaming": {
+      "library": "libInfraRtmpLiveStreaming.so",
+      "size_bytes": 90048,
+      "engine": "GStreamer (PipelineGstRtmp, rtmp://, rtmps://, rtmpvideoessrc, rtmpaudioessrc)",
+      "ca_bundle": {
+        "file": "RTMPcert.pem",
+        "size_bytes": 231212,
+        "root_ca_count": 149
+      }
+    },
+    "usb_uvc_streaming": {
+      "library": "libInfraStreamingUsb.so",
+      "size_bytes": 114880,
+      "kernel_gadget": "usb_f_uvc + usb_f_uac2",
+      "pixel_formats": [
+        "V4L2_PIX_FMT_MJPEG",
+        "V4L2_PIX_FMT_NV12",
+        "V4L2_PIX_FMT_YUYV"
+      ],
+      "profiles": [
+        "4K 30p",
+        "FHD 60p",
+        "FHD 30p",
+        "HD 720p 30p"
+      ]
+    },
+    "apple_mfi": {
+      "library": "libInfraMFiUsbConnectionManager.so",
+      "size_bytes": 139256,
+      "protocol": "USBiAP2 (iAP2Link)"
+    },
+    "iptc_metadata": {
+      "library": "libInfraIPTC.so",
+      "size_bytes": 106432,
+      "storage_path": "/setting/IPTC_001.XMP"
+    },
+    "ipf_cloud_certificates": {
+      "files": [
+        "IPF_CON_certification.pem",
+        "IPF_MQTT_certification.pem",
+        "IPF_WEB_certification.pem",
+        "IPF_WEBRTC_certification.pem"
+      ],
+      "each_size_bytes": 5889,
+      "cert_count_per_file": 5,
+      "roots": [
+        "Starfield Services Root Certificate Authority - G2 (valid to 2037-12-31)",
+        "Amazon Root CA 1 (valid to 2038-01-17)",
+        "Amazon Root CA 2 (valid to 2040-05-26)",
+        "Amazon Root CA 3 (valid to 2040-05-26)",
+        "Amazon Root CA 4 (valid to 2040-05-26)"
+      ],
+      "https_auth_cert": {
+        "file": "HTTPS_AUTH_certification.pem",
+        "size_bytes": 1424,
+        "root": "Starfield Services Root Certificate Authority - G2"
+      }
+    }
+  }
+}
