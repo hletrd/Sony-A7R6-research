@@ -1,0 +1,302 @@
+{
+  "date": "2027-01-01",
+  "scope": "darwin_core.bin Fujitsu/Spansion/Cypress/Infineon FM3 Cortex-M3 identification, OP-TEE TA and libmpr.so C2PA/JUMBF/SSIG signing architecture, AF-C 120fps AI judger & LiroSeq burst checks, appFw.so R6 vs A7 V feature diff, kemco.txt & lensfile.bin",
+  "darwin_core_fm3_identification": {
+    "identified_mcu_family": "Fujitsu / Spansion / Cypress / Infineon FM3 (MB9Bxxx / MB9Axxx, ARM Cortex-M3)",
+    "decisive_silicon_proof": [
+      "FM3-exclusive GPIO base 0x40033000..0x40033600 (FM4 relocated GPIO to 0x40063000) plus Cortex-M3 bit-band aliases 0x42660000..0x4266c000",
+      "Exact 48 external IRQs (IRQ 0..47) in vt@0x100 across all 4 cameras (FM3 = 48 IRQs; FM4 = 128 IRQs; FM0+ = 32 IRQs)",
+      "Exact FM3 APB/AHB map: 0x40010000 CRG, 0x40011000 HW WDT, 0x40015000 Dual Timer, 0x40023000 QPRC/PPG, 0x40025000 Base Timers BT0..15 (stride 0x40/0x200), 0x40027000 ADC0, 0x4002e000 CR Trim, 0x4002f000 Flash I/F, 0x40030000 EXTI, 0x40031000 INTREQ, 0x40035000/0x40035800 LVD/Deep Standby, 0x40038100..0x40038500 MFS1..5, 0x40039000 CRC, 0x4003b000 RTC, 0x40060000 DMAC (bit-band 0x42c00000)"
+    ],
+    "cameras": {
+      "r6": {
+        "bytes": 242048,
+        "sha256": "4baeae935de5eada4fac166ac525db34f2eef243925b2c42ccd471f848b7e21b",
+        "initial_sp": "0x200026d0",
+        "reset_vector": "0x000045f1",
+        "valid_external_irq_count": 48,
+        "max_external_irq_index": 47
+      },
+      "a7v": {
+        "bytes": 233608,
+        "sha256": "ba2bad56a4390f67c8ce672d7e91633a8bb4381eea980d7887b0dad0618d154a",
+        "initial_sp": "0x200026d0",
+        "reset_vector": "0x000045ed",
+        "valid_external_irq_count": 48,
+        "max_external_irq_index": 47
+      },
+      "r5": {
+        "bytes": 235792,
+        "sha256": "526590bb94cafdc7e9c6f41c54a3bf8c7c9816e0a326e18ad5a75216339debd6",
+        "initial_sp": "0x200026d0",
+        "reset_vector": "0x000045f9",
+        "valid_external_irq_count": 48,
+        "max_external_irq_index": 47
+      },
+      "a6700": {
+        "bytes": 230176,
+        "sha256": "e4b4b5f1767a6a77ff69a912ab66eb19e3800157c2cf07b256cc1a4cb61aad27",
+        "initial_sp": "0x200026d0",
+        "reset_vector": "0x000045ed",
+        "valid_external_irq_count": 48,
+        "max_external_irq_index": 47
+      }
+    },
+    "r6_only_battery_and_smbus_strings": [
+      "Check PEC [FALSE] : Read PEC = %x, Calc PEC = %x, size = %x",
+      "[i2c_async_ERROR]size %d err %d auth? %d",
+      "BAT[%d] VURST(%d),RAC(%d),",
+      "Vu_dc_now: %d Ittl_dc_now: %d Vu_dc_end: %d Vu_dc_pre: %d",
+      "RC CURVE TABLE is NULL",
+      "charging_task_main: batt_status=%d chg_info=%d",
+      "ReadPwrDwnSettings,%x,%x,%x,%x,%x,%x,%x,%x",
+      "Passthorough set:%d",
+      "Custom Start %d",
+      "sio_err[ast-sync]:%x"
+    ],
+    "a7v_only_charger_strings": [
+      "MChg CompBatSw:%d",
+      "MChg ReqBatSw:%d",
+      "MChg reset",
+      "MChg reset discharge"
+    ]
+  },
+  "optee_ta_and_c2pa_architecture": {
+    "optee_ta_file": "lib/ta/6c7aaf8c-3f49-4ef6-46ca-c3fed576e62a.ta",
+    "present_on_xr2_only": true,
+    "absent_on_r5_and_a6700": true,
+    "shdr_fields": {
+      "magic": "0x4f545348 (OTSH)",
+      "img_type": 1,
+      "img_type_name": "SHDR_BOOTSTRAP_TA (signed, unencrypted)",
+      "algorithm": "0x70414930 (TEE_ALG_RSASSA_PKCS1_PSS_MGF1_SHA256)",
+      "hash_bytes": 32,
+      "signature_bytes": 384,
+      "rsa_key_bits": 3072,
+      "elf_payload_offset": 456,
+      "elf_payload_bytes": 101048,
+      "elf_machine": "EM_AARCH64",
+      "elf_payload_identical_across_r6_and_both_a7v_copies": true,
+      "only_diff_bytes_between_copies": "384 bytes (offsets 52..435, randomized RSA-3072 PSS signature salt)"
+    },
+    "r6_ta_sha256": "b3464276fd86ae198379fc98187a6010682e8a277d1f5276441a7f0155a632ca",
+    "a7v_nflasha15_ta_sha256": "ce4f2b05c74c808b455d4da57c3871845a9f805b55f8030a441fb0f99d4e4162",
+    "a7v_updater_ta_sha256": "36c7e2606d4b214833a5e5e5eb489a9d9e73cff2b3e49b66902bb911d9c04803",
+    "c2pa_and_ssig_in_libmpr": {
+      "r6_libmpr_bytes": 4762720,
+      "a7v_libmpr_bytes": 4758576,
+      "r5_libmpr_bytes": 3541784,
+      "a6700_libmpr_bytes": 3180832,
+      "signature_algorithm": "ecdsa-with-SHA256",
+      "container_formats": [
+        "Still JPEG/RAW (MPR_RAW_JUMBF_RSV)",
+        "HEIF (HEIFCoreIC::createUUIDJumbf)",
+        "MP4 Movie (libMp4Signature::CreateMp4C2pa & CreateMp4Ssig, CalcChunkHashes)"
+      ],
+      "jumbf_assertions": [
+        "c2pa/urn:uuid:%s/c2pa.assertions/c2pa.hash.data",
+        "/c2pa.assertions/c2pa.hash.bmff.v3",
+        "/sony.indv_aut.v1/sony.cert_sony_1"
+      ],
+      "modes": "(C2PA+SSIG) with TrustTime & LICENSE_TYPE"
+    },
+    "network_root_ca_pems": {
+      "starfield_services_root_g2_2009_2037": [
+        "HTTPS_AUTH_certification.pem",
+        "IPF_CON_certification.pem",
+        "IPF_MQTT_certification.pem",
+        "IPF_WEBRTC_certification.pem",
+        "IPF_WEB_certification.pem"
+      ],
+      "globalsign_root_ca_1998_2028": [
+        "RTMPcert.pem"
+      ]
+    }
+  },
+  "afc_burst_and_ai_120fps_judger": {
+    "r6_only_120fps_judger_va": "0x0b368d5a",
+    "r6_only_120fps_aed_region_cap": 3,
+    "r6_only_120fps_strings": [
+      "[GetAdamProcessRequest]SetParam yet. exec isAdamCmd120fps:%d",
+      "[KeypointAdamExecuteJudger]Judge OK.120fps cmd.",
+      "[KeypointAdamExecuteJudger]Judge OK.Elapsed under 120fps:%d.",
+      "[KeypointAdamExecuteJudger]Judge time_margin_:%d, elapsed_time_from_prc:%d is_120fps_cmd:%s, adam_finish:%s",
+      "isAdamCmd120fps() ip include other AED",
+      "isAdamCmd120fps() ip only AED.but region_num(%d) over %d",
+      "isAdamCmd120fps() ip only AED.region_num:%d <= %d"
+    ],
+    "liroseq_custom_fps_param_checks_va": "0x0b4768b6",
+    "liroseq_custom_fps_tiers": [
+      "customFps_Elec_HiPlus",
+      "customFps_Elec_Hi",
+      "customFps_Elec_Mid",
+      "customFps_Elec_Lo"
+    ],
+    "lensfile_bin_all_four_cameras_identical": {
+      "bytes": 262592,
+      "sha256": "49a08398bd47b917bc54497f247ef19fcb77df593610aea15e4ae0c466e24824",
+      "vx_model_count": 57
+    },
+    "electronic_shutter_sound_assets_r6_and_a7v_identical": [
+      "20fps_KaSha.bin (43,776 B)",
+      "Dslr_Emnt_High_10FPS_Kasha.bin (23,552 B)",
+      "Dslr_Emnt_High_Kasha_20fps_RS_Design_E_48KHz.bin (25,600 B)",
+      "Dslr_Emnt_High_Kasha_60fps_RS_Design_C_48KHz.bin (17,664 B)",
+      "Dslr_Emnt_High_Kasha_RS_Design_C_48KHz.bin (19,968 B)",
+      "Dslr_Emnt_High_Shutter_Ka_RS_Design_C_48KHz.bin (3,584 B)",
+      "Dslr_Emnt_High_Shutter_Sha_RS_Design_C_48KHz.bin (17,408 B)"
+    ]
+  },
+  "appfw_feature_matrix_diff": {
+    "prm_feature_manager_flags_r6_and_a7v": 48,
+    "prm_feature_manager_flags_r5": 43,
+    "xr2_new_prm_feature_manager_flags": [
+      "battery_type",
+      "exclusive_drive_mode_exclusion_by_mecha_shutter",
+      "exclusive_movie_steadyshot_active_when_movie_file_format_8k",
+      "fixed_lens_optical_zoom",
+      "manual_zoom_lens_preset_focus_support_from_body"
+    ],
+    "r6_only_identifier_count": 86,
+    "a7v_only_identifier_count": 22,
+    "r6_only_key_features": {
+      "memory_recall_slots": "40 (convert_to_setting_memory_recall_40 vs 12 on A7 V)",
+      "button_backlight_control": "infra_wrapper_indicator::detail::set_btn_backlight_status",
+      "bright_focus_and_monitoring": [
+        "PID_SET_BRIGHT_FOCUS",
+        "NID_BRIGHT_FOCUS_STATUS",
+        "setting_bright_monitoring_af_area_t",
+        "setting_bright_monitoring_brightness_t"
+      ],
+      "composite_raw_hdr_display": "m_compraw_hdr_display_msg",
+      "step_crop": "m_step_crop_msg",
+      "live_view_power_limit": [
+        "LV_POWER_LIMIT_ON_EVF",
+        "LV_POWER_LIMIT_ON_LCD",
+        "m_lv_power_limit"
+      ],
+      "shooting_timing_pre_notification": "m_shooting_timing_pre_notification_mode_msg",
+      "eframing_format_v2": "vef_set_eframing_format_v2 (up to 7680x4320 / 8192x4320 and 240 Hz)",
+      "zoom_assist_and_ring_zoom": [
+        "set_zoom_assist_range_i",
+        "set_ring_zoom_mode_i",
+        "setting_lens_ring_setup_t",
+        "setting_zoom_func_on_ring_t"
+      ],
+      "detection_auto_target": "m_detection_auto_target_msg"
+    },
+    "a7v_branch_indicator": "infra_wrapper_imaging_argo_rs_branch.cpp",
+    "r6_only_identifiers_full": [
+      "Camera::CamUserIf::set_param_bright_focus_msg",
+      "Camera::CamUserIf::set_param_dial_spinal_msg",
+      "Camera::CamUserIf::set_param_ring_zoom_mode_msg",
+      "Camera::CamUserIf::set_param_zoom_assist_range_msg",
+      "EVkkkbvoid infra_wrapper_bt_classic::detail::create_msg_qid",
+      "INFRABB_VEF_MOV_FRAMERATE_100HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_120HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_12_50HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_15_00HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_200HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_23_98HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_240HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_24_00HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_25HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_30HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_50HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_60HZ",
+      "INFRABB_VEF_MOV_FRAMERATE_NOT_EXIST",
+      "INFRABB_VEF_MOV_SIZE_1280_720",
+      "INFRABB_VEF_MOV_SIZE_1440_1080",
+      "INFRABB_VEF_MOV_SIZE_1920_1080",
+      "INFRABB_VEF_MOV_SIZE_2048_1080",
+      "INFRABB_VEF_MOV_SIZE_2560_1440",
+      "INFRABB_VEF_MOV_SIZE_3840_2160",
+      "INFRABB_VEF_MOV_SIZE_4096_2160",
+      "INFRABB_VEF_MOV_SIZE_7680_4320",
+      "INFRABB_VEF_MOV_SIZE_8192_4320",
+      "INFRABB_VEF_MOV_SIZE_NOT_EXIST",
+      "JJJJDbool scr0056_0004_controller::process_EVENT_INPUT_TACT_RIGHT_ON",
+      "JJJJDbool scr0056_0004_page2_controller::process_EVENT_INPUT_TACT_LEFT_ON",
+      "JJJJDvoid scr7051_003_controller::set_mr_number_selecting",
+      "JJJJDvoid scr7051_003_page2_controller::set_mr_number_selecting",
+      "LV_POWER_LIMIT_ON_EVF",
+      "LV_POWER_LIMIT_ON_LCD",
+      "NID_BRIGHT_FOCUS_STATUS",
+      "No2_MailAddressLabel",
+      "No3_MailAddressValue",
+      "No7_MailAddressLabel",
+      "No8_MailAddressValue",
+      "PID_SET_BRIGHT_FOCUS",
+      "VEF_PATH_SET_EFRAMING_FORMAT",
+      "_acegikmovoid infra_wrapper_bb::detail::vef_set_eframing_output",
+      "const Camera::CamUserIf::param_notify_bright_focus_status_msg",
+      "const Camera::CamUserIf::param_notify_zoom_assist_pos_disp_msg",
+      "const Camera::CamUserIf::param_notify_zoom_assist_state_msg",
+      "const infra_wrapper_bb::vef_set_eframing_format_v2_in_t",
+      "const infra_wrapper_indicator::set_btn_backlight_status_in_t",
+      "hdmi_output_framerate: ",
+      "hdmi_output_size_when_no_rec_media: ",
+      "infra_wrapper_bb::vef_set_eframing_format_v2_out_t",
+      "infra_wrapper_imaging.cpp",
+      "infra_wrapper_indicator::set_btn_backlight_status_out_t",
+      "m_bright_focus_msg",
+      "m_bright_focus_status_msg",
+      "m_clear_image_zoom_type_msg",
+      "m_compraw_hdr_display_msg",
+      "m_detection_auto_target_msg",
+      "m_lv_power_limit",
+      "m_shooting_timing_pre_notification_mode_msg",
+      "m_step_crop_msg",
+      "model::ds_infra_notify_event_bright_monitoring_status",
+      "model::ds_infra_notify_event_zoom_assist_pos_disp",
+      "model::ds_infra_notify_event_zoom_assist_state",
+      "model::expand_mr_mode_t model::convert_to_expand_mr_mode_40",
+      "model::mr_mode_t model::convert_to_mr_mode_40",
+      "model::setting_bright_monitoring_af_area_t",
+      "model::setting_bright_monitoring_brightness_t",
+      "model::setting_bright_monitoring_t",
+      "model::setting_lens_ring_setup_t",
+      "model::setting_memory_recall_t model::convert_to_setting_memory_recall_40",
+      "model::setting_zoom_assist_range_t",
+      "model::setting_zoom_func_on_ring_t",
+      "record_size: ",
+      "stream_framerate: ",
+      "stream_size: ",
+      "void infra_wrapper_bb::detail::vef_set_eframing_format_v2",
+      "void infra_wrapper_imaging::detail::convert_bright_monitoring_status_notify",
+      "void infra_wrapper_imaging::detail::convert_zoom_assist_pos_disp_notify",
+      "void infra_wrapper_imaging::detail::convert_zoom_assist_state_notify",
+      "void infra_wrapper_imaging::detail::set_dial_spinal_i",
+      "void infra_wrapper_imaging::detail::set_param_bright_monitoring_i",
+      "void infra_wrapper_imaging::detail::set_ring_zoom_mode_i",
+      "void infra_wrapper_imaging::detail::set_zoom_assist_range_i",
+      "void infra_wrapper_indicator::detail::set_btn_backlight_status",
+      "void scr7051_003_page2_presenter::update_mr_number",
+      "void scr7051_003_presenter::update_mr_number"
+    ],
+    "a7v_only_identifiers_full": [
+      "AQQQQQCEGIKMOvoid scr7051_003_page2_presenter::update_mr_number",
+      "AQQQQQCEGIKMOvoid scr7051_003_presenter::update_mr_number",
+      "EVkqqbvoid infra_wrapper_bt_classic::detail::create_msg_qid",
+      "No2_IDLabel",
+      "No3_IDValue",
+      "No7_IDLabel",
+      "No8_IDValue",
+      "_ZN21infra_wrapper_imaging6detail15set_dial_spinalERKNS_20set_dial_spinal_in_tERNS_21set_dial_spinal_out_tE",
+      "_ZN21infra_wrapper_imaging6detail21set_zoom_assist_rangeERKNS_26set_zoom_assist_range_in_tERNS_27set_zoom_assist_range_out_tE",
+      "_ZN21infra_wrapper_imaging6detail22set_zoom_assist_cancelERKNS_27set_zoom_assist_cancel_in_tERNS_28set_zoom_assist_cancel_out_tE",
+      "_ZN21infra_wrapper_imaging6detail23set_measurement_settingERKNS_28set_measurement_setting_in_tERNS_29set_measurement_setting_out_tE",
+      "_ZN21infra_wrapper_imaging6detail25set_zoom_assist_zoom_modeERKNS_30set_zoom_assist_zoom_mode_in_tERNS_31set_zoom_assist_zoom_mode_out_tE",
+      "_ZN21infra_wrapper_imaging6detail28set_lens_action_if_cannot_afERKNS_33set_lens_action_if_cannot_af_in_tERNS_34set_lens_action_if_cannot_af_out_tE",
+      "bool scr0056_0004_controller::process_EVENT_INPUT_TACT_RIGHT_ON",
+      "bool scr0056_0004_page2_controller::process_EVENT_INPUT_TACT_LEFT_ON",
+      "infra_wrapper_imaging_argo_rs_branch.cpp",
+      "model::expand_mr_mode_t model::convert_to_expand_mr_mode_12",
+      "model::mr_mode_t model::convert_to_mr_mode_12",
+      "model::setting_memory_recall_t model::convert_to_setting_memory_recall_12",
+      "void infra_wrapper_bb::detail::vef_set_eframing_output",
+      "void scr7051_003_controller::set_mr_number_selecting",
+      "void scr7051_003_page2_controller::set_mr_number_selecting"
+    ]
+  }
+}

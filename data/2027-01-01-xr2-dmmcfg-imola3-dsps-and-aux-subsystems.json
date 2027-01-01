@@ -1,0 +1,1481 @@
+{
+  "date": "2027-01-01",
+  "scope": "Four-camera DmmCfg.bin physical DRAM/SRAM pool architecture, Linux DTB memory/PCIe topology, 3-core MIPS32 Imola3 vs 2-core Imola2 VCD, Cadence Tensilica XOS/Fusion F1 Audio DSP1/2, VeriSilicon ZSP5000HS HLG_VDSP, and auxiliary subsystems (pcie_phy_fw, sabin/idt_cam, bonobo, wole_app)",
+  "dmmcfg_all_eight_files": {
+    "r6_cp": {
+      "bytes": 49628,
+      "sha256": "e02c0e4340cfd30778458169da4c44d37253127d312f46371b2147be628ddefd",
+      "tag": "for ilc48g67m-argocp     2025/12/05 13:38:50",
+      "dram_flag1_mib": 5822.0,
+      "dram_flag2_mib": 8192.0,
+      "sram_mib": 9.625,
+      "pool_count": 21,
+      "pools": [
+        {
+          "pool_id": "0x07e5",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0200000000",
+          "phys_end": "0x0202000000",
+          "size_bytes": 33554432,
+          "size_mib": 32.0
+        },
+        {
+          "pool_id": "0x001f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0216200000",
+          "phys_end": "0x021df00000",
+          "size_bytes": 131072000,
+          "size_mib": 125.0
+        },
+        {
+          "pool_id": "0x000f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x021df00000",
+          "phys_end": "0x022e300000",
+          "size_bytes": 272629760,
+          "size_mib": 260.0
+        },
+        {
+          "pool_id": "0x0021",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x022e300000",
+          "phys_end": "0x023ff00000",
+          "size_bytes": 297795584,
+          "size_mib": 284.0
+        },
+        {
+          "pool_id": "0x02ce",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x023ff00000",
+          "phys_end": "0x0240000000",
+          "size_bytes": 1048576,
+          "size_mib": 1.0
+        },
+        {
+          "pool_id": "0x07c0",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0240000000",
+          "phys_end": "0x0260000000",
+          "size_bytes": 536870912,
+          "size_mib": 512.0
+        },
+        {
+          "pool_id": "0x04ec",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0260000000",
+          "phys_end": "0x0260a00000",
+          "size_bytes": 10485760,
+          "size_mib": 10.0
+        },
+        {
+          "pool_id": "0x0010",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0260a00000",
+          "phys_end": "0x02b8d00000",
+          "size_bytes": 1479540736,
+          "size_mib": 1411.0
+        },
+        {
+          "pool_id": "0x0022",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02b8d00000",
+          "phys_end": "0x02bff00000",
+          "size_bytes": 119537664,
+          "size_mib": 114.0
+        },
+        {
+          "pool_id": "0x02cf",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02bff00000",
+          "phys_end": "0x02c0000000",
+          "size_bytes": 1048576,
+          "size_mib": 1.0
+        },
+        {
+          "pool_id": "0x000e",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02c0000000",
+          "phys_end": "0x02fc600000",
+          "size_bytes": 1012924416,
+          "size_mib": 966.0
+        },
+        {
+          "pool_id": "0x0763",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02fc600000",
+          "phys_end": "0x0300000000",
+          "size_bytes": 60817408,
+          "size_mib": 58.0
+        },
+        {
+          "pool_id": "0x0642",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0300000000",
+          "phys_end": "0x0378c00000",
+          "size_bytes": 2025848832,
+          "size_mib": 1932.0
+        },
+        {
+          "pool_id": "0x082b",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0378c00000",
+          "phys_end": "0x0380000000",
+          "size_bytes": 121634816,
+          "size_mib": 116.0
+        },
+        {
+          "pool_id": "0x000c",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x03fe000000",
+          "phys_end": "0x03fe906000",
+          "size_bytes": 9461760,
+          "size_mib": 9.023
+        },
+        {
+          "pool_id": "0x07e3",
+          "mem_type": "0x000a",
+          "flag": "0x00010000",
+          "phys_start": "0x03fe906000",
+          "phys_end": "0x03fe951000",
+          "size_bytes": 307200,
+          "size_mib": 0.293
+        },
+        {
+          "pool_id": "0x07e4",
+          "mem_type": "0x000a",
+          "flag": "0x00010000",
+          "phys_start": "0x03fe951000",
+          "phys_end": "0x03fe9a0000",
+          "size_bytes": 323584,
+          "size_mib": 0.309
+        },
+        {
+          "pool_id": "0x0828",
+          "mem_type": "0x0014",
+          "flag": "0x00000002",
+          "phys_start": "0x0400000000",
+          "phys_end": "0x0480000000",
+          "size_bytes": 2147483648,
+          "size_mib": 2048.0
+        },
+        {
+          "pool_id": "0x0829",
+          "mem_type": "0x0014",
+          "flag": "0x00000002",
+          "phys_start": "0x0480000000",
+          "phys_end": "0x0500000000",
+          "size_bytes": 2147483648,
+          "size_mib": 2048.0
+        },
+        {
+          "pool_id": "0x0831",
+          "mem_type": "0x0014",
+          "flag": "0x00000002",
+          "phys_start": "0x0500000000",
+          "phys_end": "0x0580000000",
+          "size_bytes": 2147483648,
+          "size_mib": 2048.0
+        },
+        {
+          "pool_id": "0x0832",
+          "mem_type": "0x0014",
+          "flag": "0x00000002",
+          "phys_start": "0x0580000000",
+          "phys_end": "0x0600000000",
+          "size_bytes": 2147483648,
+          "size_mib": 2048.0
+        }
+      ]
+    },
+    "r6_mp": {
+      "bytes": 64364,
+      "sha256": "799d81e5b1e3e3a8876752dd8436ae66c8e4de720ad122b812caa9e3c8d3e99b",
+      "tag": "for ilc48g67m-argomp     2026/01/13 16:15:28",
+      "dram_flag1_mib": 5183.0,
+      "dram_flag2_mib": 0.0,
+      "sram_mib": 6.875,
+      "pool_count": 12,
+      "pools": [
+        {
+          "pool_id": "0x0762",
+          "mem_type": "0x000d",
+          "flag": "0x00000001",
+          "phys_start": "0x0215bfe000",
+          "phys_end": "0x0219afe000",
+          "size_bytes": 66060288,
+          "size_mib": 63.0
+        },
+        {
+          "pool_id": "0x001d",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0240000000",
+          "phys_end": "0x0246e00000",
+          "size_bytes": 115343360,
+          "size_mib": 110.0
+        },
+        {
+          "pool_id": "0x000f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0246e00000",
+          "phys_end": "0x024d400000",
+          "size_bytes": 106954752,
+          "size_mib": 102.0
+        },
+        {
+          "pool_id": "0x001e",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x024d400000",
+          "phys_end": "0x0268400000",
+          "size_bytes": 452984832,
+          "size_mib": 432.0
+        },
+        {
+          "pool_id": "0x0012",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0268400000",
+          "phys_end": "0x027ca00000",
+          "size_bytes": 341835776,
+          "size_mib": 326.0
+        },
+        {
+          "pool_id": "0x000e",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x027ca00000",
+          "phys_end": "0x02cce00000",
+          "size_bytes": 1346371584,
+          "size_mib": 1284.0
+        },
+        {
+          "pool_id": "0x05db",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02cce00000",
+          "phys_end": "0x02e0b00000",
+          "size_bytes": 332398592,
+          "size_mib": 317.0
+        },
+        {
+          "pool_id": "0x0010",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02e0b00000",
+          "phys_end": "0x02fbb00000",
+          "size_bytes": 452984832,
+          "size_mib": 432.0
+        },
+        {
+          "pool_id": "0x0021",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02fbb00000",
+          "phys_end": "0x02ff000000",
+          "size_bytes": 55574528,
+          "size_mib": 53.0
+        },
+        {
+          "pool_id": "0x001f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02ff000000",
+          "phys_end": "0x0300000000",
+          "size_bytes": 16777216,
+          "size_mib": 16.0
+        },
+        {
+          "pool_id": "0x0642",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0300000000",
+          "phys_end": "0x0380000000",
+          "size_bytes": 2147483648,
+          "size_mib": 2048.0
+        },
+        {
+          "pool_id": "0x000c",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x03fe000000",
+          "phys_end": "0x03fe6e0000",
+          "size_bytes": 7208960,
+          "size_mib": 6.875
+        }
+      ]
+    },
+    "a7v_cp": {
+      "bytes": 43272,
+      "sha256": "25495a9fe63a9a5feaf8c0a623df721acb9c664b2b58ee02e18541f44fc3c5a6",
+      "tag": "for ilc32g32m-argocp     2025/11/05 16:33:28",
+      "dram_flag1_mib": 3774.0,
+      "dram_flag2_mib": 0.0,
+      "sram_mib": 9.625,
+      "pool_count": 17,
+      "pools": [
+        {
+          "pool_id": "0x07e5",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0200000000",
+          "phys_end": "0x0202000000",
+          "size_bytes": 33554432,
+          "size_mib": 32.0
+        },
+        {
+          "pool_id": "0x001f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0216200000",
+          "phys_end": "0x021b700000",
+          "size_bytes": 89128960,
+          "size_mib": 85.0
+        },
+        {
+          "pool_id": "0x000f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x021b700000",
+          "phys_end": "0x0222000000",
+          "size_bytes": 110100480,
+          "size_mib": 105.0
+        },
+        {
+          "pool_id": "0x0021",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0222000000",
+          "phys_end": "0x0232d00000",
+          "size_bytes": 282066944,
+          "size_mib": 269.0
+        },
+        {
+          "pool_id": "0x02ce",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0232d00000",
+          "phys_end": "0x0232e00000",
+          "size_bytes": 1048576,
+          "size_mib": 1.0
+        },
+        {
+          "pool_id": "0x05db",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0232e00000",
+          "phys_end": "0x0240000000",
+          "size_bytes": 220200960,
+          "size_mib": 210.0
+        },
+        {
+          "pool_id": "0x07c0",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0240000000",
+          "phys_end": "0x025ea00000",
+          "size_bytes": 513802240,
+          "size_mib": 490.0
+        },
+        {
+          "pool_id": "0x04ec",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x025ea00000",
+          "phys_end": "0x025f400000",
+          "size_bytes": 10485760,
+          "size_mib": 10.0
+        },
+        {
+          "pool_id": "0x0031",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x025f400000",
+          "phys_end": "0x027f200000",
+          "size_bytes": 534773760,
+          "size_mib": 510.0
+        },
+        {
+          "pool_id": "0x0010",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x027f200000",
+          "phys_end": "0x02b8d00000",
+          "size_bytes": 967835648,
+          "size_mib": 923.0
+        },
+        {
+          "pool_id": "0x0022",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02b8d00000",
+          "phys_end": "0x02bff00000",
+          "size_bytes": 119537664,
+          "size_mib": 114.0
+        },
+        {
+          "pool_id": "0x02cf",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02bff00000",
+          "phys_end": "0x02c0000000",
+          "size_bytes": 1048576,
+          "size_mib": 1.0
+        },
+        {
+          "pool_id": "0x000e",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02c0000000",
+          "phys_end": "0x02fd400000",
+          "size_bytes": 1027604480,
+          "size_mib": 980.0
+        },
+        {
+          "pool_id": "0x0763",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02fd400000",
+          "phys_end": "0x0300000000",
+          "size_bytes": 46137344,
+          "size_mib": 44.0
+        },
+        {
+          "pool_id": "0x000c",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x03fe000000",
+          "phys_end": "0x03fe906000",
+          "size_bytes": 9461760,
+          "size_mib": 9.023
+        },
+        {
+          "pool_id": "0x07e3",
+          "mem_type": "0x000a",
+          "flag": "0x00010000",
+          "phys_start": "0x03fe906000",
+          "phys_end": "0x03fe951000",
+          "size_bytes": 307200,
+          "size_mib": 0.293
+        },
+        {
+          "pool_id": "0x07e4",
+          "mem_type": "0x000a",
+          "flag": "0x00010000",
+          "phys_start": "0x03fe951000",
+          "phys_end": "0x03fe9a0000",
+          "size_bytes": 323584,
+          "size_mib": 0.309
+        }
+      ]
+    },
+    "a7v_mp": {
+      "bytes": 62452,
+      "sha256": "d5f5965410e57923f0c5d3bd4815070eb4ce32c8817f0860c94d0dc63584d478",
+      "tag": "for ilc32g32m-argomp     2026/01/22 16:13:08",
+      "dram_flag1_mib": 3373.0,
+      "dram_flag2_mib": 0.0,
+      "sram_mib": 6.875,
+      "pool_count": 11,
+      "pools": [
+        {
+          "pool_id": "0x0762",
+          "mem_type": "0x000d",
+          "flag": "0x00000001",
+          "phys_start": "0x0215bfe000",
+          "phys_end": "0x0219afe000",
+          "size_bytes": 66060288,
+          "size_mib": 63.0
+        },
+        {
+          "pool_id": "0x001d",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0231200000",
+          "phys_end": "0x0236c00000",
+          "size_bytes": 94371840,
+          "size_mib": 90.0
+        },
+        {
+          "pool_id": "0x000f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0236c00000",
+          "phys_end": "0x023d200000",
+          "size_bytes": 106954752,
+          "size_mib": 102.0
+        },
+        {
+          "pool_id": "0x001e",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x023d200000",
+          "phys_end": "0x0259600000",
+          "size_bytes": 473956352,
+          "size_mib": 452.0
+        },
+        {
+          "pool_id": "0x0012",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0259600000",
+          "phys_end": "0x026dc00000",
+          "size_bytes": 341835776,
+          "size_mib": 326.0
+        },
+        {
+          "pool_id": "0x05db",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x026dc00000",
+          "phys_end": "0x0281900000",
+          "size_bytes": 332398592,
+          "size_mib": 317.0
+        },
+        {
+          "pool_id": "0x0010",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0281900000",
+          "phys_end": "0x029c900000",
+          "size_bytes": 452984832,
+          "size_mib": 432.0
+        },
+        {
+          "pool_id": "0x000e",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x029c900000",
+          "phys_end": "0x02fbb00000",
+          "size_bytes": 1595932672,
+          "size_mib": 1522.0
+        },
+        {
+          "pool_id": "0x0021",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02fbb00000",
+          "phys_end": "0x02fdc00000",
+          "size_bytes": 34603008,
+          "size_mib": 33.0
+        },
+        {
+          "pool_id": "0x001f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x02fdc00000",
+          "phys_end": "0x0300000000",
+          "size_bytes": 37748736,
+          "size_mib": 36.0
+        },
+        {
+          "pool_id": "0x000c",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x03fe000000",
+          "phys_end": "0x03fe6e0000",
+          "size_bytes": 7208960,
+          "size_mib": 6.875
+        }
+      ]
+    },
+    "r5_cp": {
+      "bytes": 43608,
+      "sha256": "25fddda0e5951f84bdf60627131d6f866723c2ecce85cb4b4de165924b06ccdf",
+      "tag": "for ilc32g32g61m-ipsxcp  2024/01/20 10:38:10",
+      "dram_flag1_mib": 3584.0,
+      "dram_flag2_mib": 4096.0,
+      "sram_mib": 10.0,
+      "pool_count": 17,
+      "pools": [
+        {
+          "pool_id": "0x001f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0820000000",
+          "phys_end": "0x0824600000",
+          "size_bytes": 73400320,
+          "size_mib": 70.0
+        },
+        {
+          "pool_id": "0x000f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0824600000",
+          "phys_end": "0x082f200000",
+          "size_bytes": 180355072,
+          "size_mib": 172.0
+        },
+        {
+          "pool_id": "0x0020",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x082f200000",
+          "phys_end": "0x0832800000",
+          "size_bytes": 56623104,
+          "size_mib": 54.0
+        },
+        {
+          "pool_id": "0x04ec",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0832800000",
+          "phys_end": "0x083ca00000",
+          "size_bytes": 169869312,
+          "size_mib": 162.0
+        },
+        {
+          "pool_id": "0x0632",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x083ca00000",
+          "phys_end": "0x083d000000",
+          "size_bytes": 6291456,
+          "size_mib": 6.0
+        },
+        {
+          "pool_id": "0x0021",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x083d000000",
+          "phys_end": "0x083fe00000",
+          "size_bytes": 48234496,
+          "size_mib": 46.0
+        },
+        {
+          "pool_id": "0x02ce",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x083fe00000",
+          "phys_end": "0x083ff00000",
+          "size_bytes": 1048576,
+          "size_mib": 1.0
+        },
+        {
+          "pool_id": "0x02cf",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x083ff00000",
+          "phys_end": "0x0840000000",
+          "size_bytes": 1048576,
+          "size_mib": 1.0
+        },
+        {
+          "pool_id": "0x0010",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0840000000",
+          "phys_end": "0x0880000000",
+          "size_bytes": 1073741824,
+          "size_mib": 1024.0
+        },
+        {
+          "pool_id": "0x0031",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0880000000",
+          "phys_end": "0x089fe00000",
+          "size_bytes": 534773760,
+          "size_mib": 510.0
+        },
+        {
+          "pool_id": "0x05ae",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x089fe00000",
+          "phys_end": "0x08ade00000",
+          "size_bytes": 234881024,
+          "size_mib": 224.0
+        },
+        {
+          "pool_id": "0x0642",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x08ade00000",
+          "phys_end": "0x08c0000000",
+          "size_bytes": 304087040,
+          "size_mib": 290.0
+        },
+        {
+          "pool_id": "0x000e",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x08c0000000",
+          "phys_end": "0x0900000000",
+          "size_bytes": 1073741824,
+          "size_mib": 1024.0
+        },
+        {
+          "pool_id": "0x001a",
+          "mem_type": "0x0014",
+          "flag": "0x00000002",
+          "phys_start": "0x0500000000",
+          "phys_end": "0x0545c00000",
+          "size_bytes": 1170210816,
+          "size_mib": 1116.0
+        },
+        {
+          "pool_id": "0x0012",
+          "mem_type": "0x0014",
+          "flag": "0x00000002",
+          "phys_start": "0x0545c00000",
+          "phys_end": "0x0600000000",
+          "size_bytes": 3124756480,
+          "size_mib": 2980.0
+        },
+        {
+          "pool_id": "0x000c",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x00fe000000",
+          "phys_end": "0x00fe500000",
+          "size_bytes": 5242880,
+          "size_mib": 5.0
+        },
+        {
+          "pool_id": "0x0392",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x00fe800000",
+          "phys_end": "0x00fed00000",
+          "size_bytes": 5242880,
+          "size_mib": 5.0
+        }
+      ]
+    },
+    "r5_mp": {
+      "bytes": 65892,
+      "sha256": "d14ffd35f69ddd066ac5cb3a8f8120ee216a2a4a34cce1e329b0639bdff976e2",
+      "tag": "for ilc32g61m-ipsxmp     2025/07/07 09:49:29",
+      "dram_flag1_mib": 3520.0,
+      "dram_flag2_mib": 0.0,
+      "sram_mib": 6.75,
+      "pool_count": 10,
+      "pools": [
+        {
+          "pool_id": "0x001d",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0424000000",
+          "phys_end": "0x0429a00000",
+          "size_bytes": 94371840,
+          "size_mib": 90.0
+        },
+        {
+          "pool_id": "0x000f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0429a00000",
+          "phys_end": "0x0431600000",
+          "size_bytes": 130023424,
+          "size_mib": 124.0
+        },
+        {
+          "pool_id": "0x0022",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0431600000",
+          "phys_end": "0x043d200000",
+          "size_bytes": 197132288,
+          "size_mib": 188.0
+        },
+        {
+          "pool_id": "0x0012",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x043d200000",
+          "phys_end": "0x047d200000",
+          "size_bytes": 1073741824,
+          "size_mib": 1024.0
+        },
+        {
+          "pool_id": "0x02ce",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x047d200000",
+          "phys_end": "0x047d400000",
+          "size_bytes": 2097152,
+          "size_mib": 2.0
+        },
+        {
+          "pool_id": "0x04ec",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x047d400000",
+          "phys_end": "0x0480100000",
+          "size_bytes": 47185920,
+          "size_mib": 45.0
+        },
+        {
+          "pool_id": "0x0010",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0480100000",
+          "phys_end": "0x04c0500000",
+          "size_bytes": 1077936128,
+          "size_mib": 1028.0
+        },
+        {
+          "pool_id": "0x05db",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x04c0500000",
+          "phys_end": "0x04fa100000",
+          "size_bytes": 968884224,
+          "size_mib": 924.0
+        },
+        {
+          "pool_id": "0x0021",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x04fa100000",
+          "phys_end": "0x0500000000",
+          "size_bytes": 99614720,
+          "size_mib": 95.0
+        },
+        {
+          "pool_id": "0x000c",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x00fe000000",
+          "phys_end": "0x00fe6c0000",
+          "size_bytes": 7077888,
+          "size_mib": 6.75
+        }
+      ]
+    },
+    "a6700_cp": {
+      "bytes": 43972,
+      "sha256": "c1d7f0aa9032d4db816195985a15749970586a489b36a8ad43c335e54fba65cd",
+      "tag": "for ilc8g8g26m-ipsxcp    2025/01/16 15:20:57",
+      "dram_flag1_mib": 768.0,
+      "dram_flag2_mib": 1024.0,
+      "sram_mib": 10.0,
+      "pool_count": 11,
+      "pools": [
+        {
+          "pool_id": "0x001f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0810000000",
+          "phys_end": "0x0814200000",
+          "size_bytes": 69206016,
+          "size_mib": 66.0
+        },
+        {
+          "pool_id": "0x000f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0814200000",
+          "phys_end": "0x0818d00000",
+          "size_bytes": 78643200,
+          "size_mib": 75.0
+        },
+        {
+          "pool_id": "0x0020",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0818d00000",
+          "phys_end": "0x081b800000",
+          "size_bytes": 45088768,
+          "size_mib": 43.0
+        },
+        {
+          "pool_id": "0x0021",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x081b800000",
+          "phys_end": "0x0821b00000",
+          "size_bytes": 103809024,
+          "size_mib": 99.0
+        },
+        {
+          "pool_id": "0x02ce",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0821b00000",
+          "phys_end": "0x0821c00000",
+          "size_bytes": 1048576,
+          "size_mib": 1.0
+        },
+        {
+          "pool_id": "0x0031",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0821c00000",
+          "phys_end": "0x0839f00000",
+          "size_bytes": 405798912,
+          "size_mib": 387.0
+        },
+        {
+          "pool_id": "0x0022",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0839f00000",
+          "phys_end": "0x083ff00000",
+          "size_bytes": 100663296,
+          "size_mib": 96.0
+        },
+        {
+          "pool_id": "0x02cf",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x083ff00000",
+          "phys_end": "0x0840000000",
+          "size_bytes": 1048576,
+          "size_mib": 1.0
+        },
+        {
+          "pool_id": "0x000e",
+          "mem_type": "0x0014",
+          "flag": "0x00000002",
+          "phys_start": "0x0500000000",
+          "phys_end": "0x0540000000",
+          "size_bytes": 1073741824,
+          "size_mib": 1024.0
+        },
+        {
+          "pool_id": "0x000c",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x00fe000000",
+          "phys_end": "0x00fe500000",
+          "size_bytes": 5242880,
+          "size_mib": 5.0
+        },
+        {
+          "pool_id": "0x0392",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x00fe800000",
+          "phys_end": "0x00fed00000",
+          "size_bytes": 5242880,
+          "size_mib": 5.0
+        }
+      ]
+    },
+    "a6700_mp": {
+      "bytes": 66772,
+      "sha256": "c71128d9d2737d8428c791700fa8c5808474d15a5895aa95195abf7bb3cb4982",
+      "tag": "for ilc32g26m-ipsxmp     2025/01/09 13:13:59",
+      "dram_flag1_mib": 3520.0,
+      "dram_flag2_mib": 0.0,
+      "sram_mib": 6.75,
+      "pool_count": 10,
+      "pools": [
+        {
+          "pool_id": "0x001d",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0424000000",
+          "phys_end": "0x0429b00000",
+          "size_bytes": 95420416,
+          "size_mib": 91.0
+        },
+        {
+          "pool_id": "0x000f",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0429b00000",
+          "phys_end": "0x0430400000",
+          "size_bytes": 110100480,
+          "size_mib": 105.0
+        },
+        {
+          "pool_id": "0x0022",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x0430400000",
+          "phys_end": "0x043d400000",
+          "size_bytes": 218103808,
+          "size_mib": 208.0
+        },
+        {
+          "pool_id": "0x0012",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x043d400000",
+          "phys_end": "0x047e000000",
+          "size_bytes": 1086324736,
+          "size_mib": 1036.0
+        },
+        {
+          "pool_id": "0x02ce",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x047e000000",
+          "phys_end": "0x047e200000",
+          "size_bytes": 2097152,
+          "size_mib": 2.0
+        },
+        {
+          "pool_id": "0x04ec",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x047e200000",
+          "phys_end": "0x047eb00000",
+          "size_bytes": 9437184,
+          "size_mib": 9.0
+        },
+        {
+          "pool_id": "0x0010",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x047eb00000",
+          "phys_end": "0x04c0000000",
+          "size_bytes": 1095761920,
+          "size_mib": 1045.0
+        },
+        {
+          "pool_id": "0x05db",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x04c0000000",
+          "phys_end": "0x04f9700000",
+          "size_bytes": 963641344,
+          "size_mib": 919.0
+        },
+        {
+          "pool_id": "0x0021",
+          "mem_type": "0x0014",
+          "flag": "0x00000001",
+          "phys_start": "0x04f9700000",
+          "phys_end": "0x0500000000",
+          "size_bytes": 110100480,
+          "size_mib": 105.0
+        },
+        {
+          "pool_id": "0x000c",
+          "mem_type": "0x0011",
+          "flag": "0x00010000",
+          "phys_start": "0x00fe000000",
+          "phys_end": "0x00fe6c0000",
+          "size_bytes": 7077888,
+          "size_mib": 6.75
+        }
+      ]
+    }
+  },
+  "dtb_memory_and_pcie_summary": {
+    "r6_linux_dtb": {
+      "memory_ddr0": "0x200000000 + 6144 MiB (6.0 GiB)",
+      "memory2_ddr1_reserved": "0x640000000 + 512 MiB",
+      "pcie_controllers": 5,
+      "compatible": [
+        "cxd,pcie-rc",
+        "cxd,pcie-ep"
+      ]
+    },
+    "a7v_linux_dtb": {
+      "memory_ddr0": "0x200000000 + 4096 MiB (4.0 GiB)",
+      "memory2_ddr1_reserved": "0x640000000 + 512 MiB",
+      "pcie_controllers": 5,
+      "compatible": [
+        "cxd,pcie-rc",
+        "cxd,pcie-ep"
+      ]
+    },
+    "r5_cxd90057_dtb": {
+      "memory_template": "0x400000000 + 8192 MiB (bootloader-patched)",
+      "pcie_controllers": 5,
+      "compatible": [
+        "snps,dw-pcie",
+        "cxd900xx-pcie-ep"
+      ],
+      "lane_layout": {
+        "pcie_n": 1,
+        "pcie_m0": 2,
+        "pcie_m1": 2,
+        "pcie_i": 4,
+        "pcie_c": 1
+      }
+    },
+    "a6700_cxd90057_dtb": {
+      "memory_template": "0x400000000 + 8192 MiB (bootloader-patched)",
+      "pcie_controllers": 5,
+      "compatible": [
+        "snps,dw-pcie",
+        "cxd900xx-pcie-ep"
+      ]
+    }
+  },
+  "imola3_vs_imola2_vcd": {
+    "isa_direct_observation": "MIPS32 Little-Endian (0x0000: b 0x40; 0x0040: mfc0 $k0, $12, 0; srl/andi 0x10; beqz 0x400)",
+    "imola3_r6_and_a7v_identical": true,
+    "imola3_bytes": 27262976,
+    "imola3_sha256": "0753459fd83f0c6117738edbcd5eb8b4f506c82204c43220d82acf322c77b305",
+    "imola3_sw_ver": "SW_VER_53_22_01_0",
+    "imola3_active_64kb_spans": [
+      {
+        "role": "Master SPU (MIPS32)",
+        "start": "0x000000",
+        "end": "0x2e0000",
+        "size_kb": 2944
+      },
+      {
+        "role": "Slave CORE0 (MBP)",
+        "start": "0x7b0000",
+        "end": "0x880000",
+        "size_kb": 832
+      },
+      {
+        "role": "Slave CORE1 (MBP)",
+        "start": "0xa30000",
+        "end": "0xb10000",
+        "size_kb": 896
+      },
+      {
+        "role": "Slave CORE2 (MBP)",
+        "start": "0xcc0000",
+        "end": "0xda0000",
+        "size_kb": 896
+      },
+      {
+        "role": "Table / tail",
+        "start": "0xf50000",
+        "end": "0xf60000",
+        "size_kb": 64
+      }
+    ],
+    "imola3_nonzero_bytes": 4237371,
+    "imola2_r5_and_a6700_identical": true,
+    "imola2_bytes": 10934476,
+    "imola2_sha256": "15e75a9732e2f9904ada1c919c631dac0da57e605ce3daa4c6fb2ebe98982b5b",
+    "imola2_sw_ver": "SW_VER_40_11_02_0",
+    "imola2_active_64kb_spans": [
+      {
+        "role": "Master SPU (MIPS32)",
+        "start": "0x000000",
+        "end": "0x250000",
+        "size_kb": 2368
+      },
+      {
+        "role": "Slave CORE0 (MBP)",
+        "start": "0x710000",
+        "end": "0x7d0000",
+        "size_kb": 768
+      },
+      {
+        "role": "Slave CORE1 (MBP)",
+        "start": "0x8b0000",
+        "end": "0x970000",
+        "size_kb": 768
+      },
+      {
+        "role": "Table / tail",
+        "start": "0xa60000",
+        "end": "0xa6d8cc",
+        "size_kb": 54
+      }
+    ],
+    "imola2_nonzero_bytes": 2967781,
+    "supported_codecs_verified": [
+      "HEVC (H.265, incl. range_extension)",
+      "AVC (H.264)",
+      "MPEG-2"
+    ],
+    "absent_codecs_verified": [
+      "AV1",
+      "VP9",
+      "VVC (H.266)",
+      "ProRes",
+      "JPEG/MJPEG"
+    ],
+    "imola3_exclusive_capabilities": [
+      "3-core parallel processing: (0 < active_imola_num) && (active_imola_num <= 3), core_idx <= 2",
+      "VEP command/terminate queues: m_que_enc_a_picture_vep_{cmd,uet}, m_que_enc_remove_ch_vep_inact, m_que_enc_stop_vep_terminate",
+      "Trial encode & trial decode pipeline: enc_hevc_command_trial.c, enc_hevc_mbl_bps_trial.c, vdc_master_wa_trial_dec.c, wa_trial_process.c",
+      "Slice-split line calculator & stripe bps: slice_split_line_calculator.cxx, enc_hevc_mbl_stripe_bps_slice.c",
+      "MemoryManager upgraded from 3.00 (Imola2) to 3.50 (Imola3); Dump 2.01 -> 2.02"
+    ]
+  },
+  "audio_dsps": {
+    "audio_dsp1": {
+      "core_and_rtos": "Cadence Tensilica Xtensa running XOS RTOS (XOS Fatal error, 16Sample_Proc, Frame_Proc), live 888 MHz",
+      "r6_bytes": 176412,
+      "r6_sha256": "6cfe6b24f450366cb6ae2a69cb1454579bce1ba9d1f6553a2fb0afe7bf041a51",
+      "a7v_bytes": 176716,
+      "a7v_sha256": "dfcc2ff2d89885d9aaad0b1e2d45d9dae8556a0071380dfb8322a076a0cfacd3",
+      "r6_vs_a7v_identical": false,
+      "byte_diffs_in_common_len": 133404
+    },
+    "audio_dsp2": {
+      "core_and_rtos": "Cadence Tensilica Fusion F1 DSP (FusionF1 boot detected IRQ in adsp.ko) running XOS + Cadence XAF (Xtensa Audio Framework), live 592 MHz",
+      "r6_vs_a7v_identical": true,
+      "nflasha3_dsp2_txt": {
+        "bytes": 596456,
+        "sha256": "ac76e60a0ff02735060bb6fbe14e0c7991b8b3f5850efc6486f9dff593ad9cb5"
+      },
+      "nflasha8_dsp2_txt": {
+        "bytes": 596376,
+        "sha256": "63a4705f480cfceec4e068d035a5982a6308295af8c1596a07639f5597ab7e71"
+      },
+      "nflasha3_vs_nflasha8_delta_bytes": 80,
+      "hardware_codecs_verified": [
+        "AAC-LC (encoder & 2-ch decoder)",
+        "LC3 (Bluetooth LE Audio encoder & decoder)",
+        "SBC (encoder & decoder)",
+        "LPCM (LpcmCnv, up to 4ch)",
+        "HiFi Sample Rate Converter (src-pp)",
+        "VolCtrl / pcm_gain"
+      ],
+      "kernel_driver": "kmod/adsp.ko (5.15.179-scel-rt84 SMP preempt_rt aarch64)"
+    }
+  },
+  "hlg_vdsp_zsp5000hs": {
+    "core_identification_direct_observation": "VeriSilicon ZSP5000HS programmable vector DSP",
+    "embedded_toolchain_signature": "$ZSPINFO: libzdma.a -m5000hs, ZView-5.22.1-Linux64, 2067 $",
+    "r6_bytes": 4604928,
+    "r6_sha256": "0661379a6af1776d8b06550ca86e0946f435cb72d7d4447afd5c51ecc4b292e2",
+    "a7v_bytes": 4604480,
+    "a7v_sha256": "892bdaf70e3c268dfab8191f89538bc6dea9ba7a4489c30be5058b040865ece1",
+    "header_0x300_identical": true,
+    "differing_4kb_blocks": 30,
+    "absent_on_bionz_xr": true
+  },
+  "auxiliary_subsystems": {
+    "pcie_phy_fw": {
+      "bytes": 16384,
+      "sha256": "963669fdc92d57141fa41095ecd7c5a1b972162d2e699a702ebfc8b6c1ef64dc",
+      "identical_across_all_four_cameras": true,
+      "format": "2048 u32 (reg_addr, val) CR-bus init pairs (1598 non-zero); flashed to OSPI NOR by nor_loader_writer.sh",
+      "pci_ids_in_pci_endpoint_test_ko": {
+        "sony_ep": "0x104d:0x912c",
+        "synopsys_dwc": "0x16c3:0xedda"
+      }
+    },
+    "sabin_accelerators": {
+      "r6_file_count": 37,
+      "a7v_file_count": 37,
+      "r5_file_count": 43,
+      "a6700_file_count": 42,
+      "idt_cam_xr2_bytes": 135696,
+      "idt_cam_xr2_sha256": "7feb3270ed79a5cdeef45855f1666340b84372a0c3c9f38b085caf311538ed0e",
+      "idt_cam_xr_bytes": 167312,
+      "idt_cam_xr_sha256": "a418791bdaabde26582ff1ce3e3d2c68beb9282ba7da91d1ec14be73cd3d485b",
+      "subsystem_role": "Hardware Stand-Alone Accelerator (SA-BIN) microcode & dictionary tables: IDT face/subject detection (idt_cam.bin), AED/BED/FDN/PDN/SCD subject dictionaries, and 2K/3K/4K/6K/8K/Still deconvolution PSF tables"
+    },
+    "bonobo_dsp": {
+      "role": "CMR / IBIS voice-coil actuator & ring-dial DSP (BonoboDSP_Send, [EC][CMR] Astra<->CMRBonobo SIO Com Err, Abnormal Elec Currency Err, Thermistor Err)",
+      "r6": {
+        "bytes": 172144,
+        "sha256": "76d1c3be2a4743b3a275e7af2f5eadbea99a028c9f4729ace5c0e7e293917f51",
+        "version_tag": "063131",
+        "sections": [
+          {
+            "index": 0,
+            "timestamp": "2026-01-14 17:41:32",
+            "sub_id": 0,
+            "word1_hex": "0x005056cc",
+            "word2_hex": "0x00000000"
+          },
+          {
+            "index": 1,
+            "timestamp": "2026-01-14 17:41:32",
+            "sub_id": 0,
+            "word1_hex": "0x00501a1d",
+            "word2_hex": "0x00000000"
+          },
+          {
+            "index": 2,
+            "timestamp": "2023-12-19 11:38:58",
+            "sub_id": 0,
+            "word1_hex": "0x00020000",
+            "word2_hex": "0x00000050"
+          },
+          {
+            "index": 3,
+            "timestamp": "2026-01-14 17:41:32",
+            "sub_id": 1,
+            "word1_hex": "0x0002bcb9",
+            "word2_hex": "0x00000052"
+          },
+          {
+            "index": 4,
+            "timestamp": "2026-01-14 17:41:32",
+            "sub_id": 2,
+            "word1_hex": "0x0002aaaf",
+            "word2_hex": "0x00000054"
+          },
+          {
+            "index": 5,
+            "timestamp": "2026-01-14 17:41:32",
+            "sub_id": 3,
+            "word1_hex": "0x00023506",
+            "word2_hex": "0x00000056"
+          }
+        ]
+      },
+      "a7v": {
+        "bytes": 172144,
+        "sha256": "2038903b7c6d1f60d22164d2bc21f3697c798caa59064e9a53787e2f8909153f",
+        "version_tag": "063131",
+        "sections": [
+          {
+            "index": 0,
+            "timestamp": "2025-04-21 14:28:31",
+            "sub_id": 0,
+            "word1_hex": "0x00506474",
+            "word2_hex": "0x00000000"
+          },
+          {
+            "index": 1,
+            "timestamp": "2025-04-21 14:28:31",
+            "sub_id": 0,
+            "word1_hex": "0x00501a1d",
+            "word2_hex": "0x00000000"
+          },
+          {
+            "index": 2,
+            "timestamp": "2023-12-19 11:38:58",
+            "sub_id": 0,
+            "word1_hex": "0x00020000",
+            "word2_hex": "0x00000050"
+          },
+          {
+            "index": 3,
+            "timestamp": "2025-04-21 14:28:31",
+            "sub_id": 1,
+            "word1_hex": "0x0002c0c7",
+            "word2_hex": "0x00000052"
+          },
+          {
+            "index": 4,
+            "timestamp": "2025-04-21 14:28:31",
+            "sub_id": 2,
+            "word1_hex": "0x0002aaaf",
+            "word2_hex": "0x00000054"
+          },
+          {
+            "index": 5,
+            "timestamp": "2025-04-21 14:28:31",
+            "sub_id": 3,
+            "word1_hex": "0x00023506",
+            "word2_hex": "0x00000056"
+          }
+        ]
+      },
+      "r5": {
+        "bytes": 172144,
+        "sha256": "81b7962f207dea9878c9b919e3d444aa734fb9ac93de26a71bbf634a71984ed0",
+        "version_tag": "063131",
+        "sections": [
+          {
+            "index": 0,
+            "timestamp": "2025-07-09 15:39:57",
+            "sub_id": 0,
+            "word1_hex": "0x0050c25e",
+            "word2_hex": "0x00000000"
+          },
+          {
+            "index": 1,
+            "timestamp": "2025-07-09 15:39:56",
+            "sub_id": 0,
+            "word1_hex": "0x005092ba",
+            "word2_hex": "0x00000000"
+          },
+          {
+            "index": 2,
+            "timestamp": "2020-02-28 10:53:15",
+            "sub_id": 0,
+            "word1_hex": "0x00026465",
+            "word2_hex": "0x00000050"
+          },
+          {
+            "index": 3,
+            "timestamp": "2025-07-09 15:39:56",
+            "sub_id": 1,
+            "word1_hex": "0x0002793a",
+            "word2_hex": "0x00000052"
+          },
+          {
+            "index": 4,
+            "timestamp": "2025-07-09 15:39:56",
+            "sub_id": 2,
+            "word1_hex": "0x0002aaaf",
+            "word2_hex": "0x00000054"
+          },
+          {
+            "index": 5,
+            "timestamp": "2025-07-09 15:39:56",
+            "sub_id": 3,
+            "word1_hex": "0x00023506",
+            "word2_hex": "0x00000056"
+          }
+        ]
+      },
+      "a6700": {
+        "bytes": 172144,
+        "sha256": "7d4e82856c57fef760e2254b194d0330a38180bdd397b4d3a19442243623d9e9",
+        "version_tag": "063131",
+        "sections": [
+          {
+            "index": 0,
+            "timestamp": "2023-02-03 19:59:17",
+            "sub_id": 0,
+            "word1_hex": "0x0050c2ba",
+            "word2_hex": "0x00000000"
+          },
+          {
+            "index": 1,
+            "timestamp": "2023-02-03 19:59:12",
+            "sub_id": 0,
+            "word1_hex": "0x005092ba",
+            "word2_hex": "0x00000000"
+          },
+          {
+            "index": 2,
+            "timestamp": "2020-02-28 10:53:15",
+            "sub_id": 0,
+            "word1_hex": "0x00020000",
+            "word2_hex": "0x00000050"
+          },
+          {
+            "index": 3,
+            "timestamp": "2023-02-03 19:59:12",
+            "sub_id": 1,
+            "word1_hex": "0x0002c0c7",
+            "word2_hex": "0x00000052"
+          },
+          {
+            "index": 4,
+            "timestamp": "2023-02-03 19:59:12",
+            "sub_id": 2,
+            "word1_hex": "0x0002aaaf",
+            "word2_hex": "0x00000054"
+          },
+          {
+            "index": 5,
+            "timestamp": "2023-02-03 19:59:12",
+            "sub_id": 3,
+            "word1_hex": "0x00023506",
+            "word2_hex": "0x00000056"
+          }
+        ]
+      }
+    },
+    "wole_app": {
+      "bytes": 38344,
+      "sha256": "266116fe3c6f493364473876987eaa4b850a25afff672121205f348d4d59638e",
+      "r6_vs_a7v_identical": true,
+      "isa_and_load_addr": "AArch64 bare-metal loaded in sram2 @ 0x3fe300000",
+      "function": "Low-power Wake-on-BLE monitor booting Qualcomm BT (hpbtfw21.tlv, hpnv21g.b8c / hpnv21.b8c) over 115.2k->3M baud UART using bt_conf.cnf LE pairing keys"
+    }
+  }
+}
