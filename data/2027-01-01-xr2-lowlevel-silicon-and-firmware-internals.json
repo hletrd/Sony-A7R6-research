@@ -1,0 +1,304 @@
+{
+  "date": "2027-01-01",
+  "scope": "BIONZ XR2 (CXD90201) EL3 BL31 DDR channel architecture, R6 IBIS Lattice MachXO3L FPGA driver & BK4 GPIOs, TOPPERS/FMP & CA7_2 SubCPU2, OP-TEE 4.7.7 shifted comparison, HLG_VDSP image.vbf, and board-level MCUs (CYPM1321-97BZXI & darwin_core)",
+  "bl31_el3_ddr_channels": {
+    "r6_sha256": "a9270e361ef41e3a7d58d12dd6cc420241ed2bbb79cf33f88bc538c3ffb5983b",
+    "a7v_sha256": "b015297cf127047925c3d6af84a03b0cc14f3f6c25cc9eb2e43660d7f46f5864",
+    "size_bytes": 37034,
+    "diff_bytes": 175,
+    "diff_percent": 0.47,
+    "self_refresh_entry_fn_offset": "0x380",
+    "mrw_helper_offset": "0x244",
+    "lpddr5_mr_commands": [
+      "MR23 (0x17) rank 0 & rank 1",
+      "MR28 (0x1c) rank 0 & rank 1"
+    ],
+    "scu_reset_writes": [
+      {
+        "addr": "0xfc5e1434",
+        "val": "0x00100010"
+      },
+      {
+        "addr": "0xfc5e1424",
+        "val": "0x10101010"
+      }
+    ],
+    "final_signal_write": {
+      "addr": "0xfc58e648",
+      "val": "0x40"
+    },
+    "r6_active_ddr_controllers": [
+      {
+        "idx": 0,
+        "ctrl_mmio": "0xf1800000",
+        "phy_mmio": "0xf2000000",
+        "mr23_table_word": "0xfffc",
+        "present_on_a7v": true
+      },
+      {
+        "idx": 1,
+        "ctrl_mmio": "0xf1900000",
+        "phy_mmio": "0xf3000000",
+        "mr23_table_word": "0xfffc",
+        "present_on_a7v": true
+      },
+      {
+        "idx": 2,
+        "ctrl_mmio": "0xf7000000",
+        "phy_mmio": "0xf6000000",
+        "mr23_table_word": "0xffff",
+        "present_on_a7v": true
+      },
+      {
+        "idx": 3,
+        "ctrl_mmio": "0xf7400000",
+        "phy_mmio": "0xf6400000",
+        "mr23_table_word": "0xffff",
+        "present_on_a7v": true
+      },
+      {
+        "idx": 4,
+        "ctrl_mmio": "0xf7800000",
+        "phy_mmio": "0xf6800000",
+        "mr23_table_word": "0xffff",
+        "present_on_a7v": false
+      },
+      {
+        "idx": 5,
+        "ctrl_mmio": "0xf7c00000",
+        "phy_mmio": "0xf6c00000",
+        "mr23_table_word": "0xffff",
+        "present_on_a7v": false
+      }
+    ],
+    "a7v_nop_padding_for_removed_channels": "8x AArch64 NOP (0xd503201f) at 0x464..0x483"
+  },
+  "r6_exclusive_ibis_fpga_pwm_fpga_bit": {
+    "bitstream_sha256": "01b6d0f39baa6bb1c6b11c5193ca977a0c561c4681133a40d569f9e5fd48cf93",
+    "bitstream_bytes": 20331,
+    "part": "LCMXO3L-1300E-5WLCSP36",
+    "design_name": "hermes_impl1.ncd",
+    "lsc_check_id_hex": "0x412b2043",
+    "lsc_compressed_bitstream": true,
+    "cpapp_subsystem": "TC (Tebure Correction / IBIS)",
+    "cpapp_key_functions": {
+      "tc_fpga_job_GetSramData": "0x0b67f624",
+      "tc_fpga_init_caller": "0x0b67f446",
+      "tc_fpga_init": "0x0b67e82e",
+      "tc_fpga_gpio_4bit_ctrl": "0x0b67f70e",
+      "tc_fpga_state_machine_42_states": "0x0b67f76c",
+      "stabilizer_pwm_freq_setter": "0x0b7d88c8",
+      "subcpu2_ca7_pwm_notify": "0x0b558b36",
+      "subcpu2_shared_mem_byte_0x606_write": "0x0b559bb8"
+    },
+    "r6_only_strings": [
+      "tc_fpga_job_GetSramData",
+      "TC: pwm freq type is not set.",
+      "eventCallback_End_StabilizerPwmFreqChange"
+    ],
+    "bk4_populated_section2_entries": {
+      "0x00fa02c6_dram_staging_addr": {
+        "r6": "0x0000000214dc2000",
+        "a7v": "ABSENT"
+      },
+      "0x00fa02c7_dram_staging_size": {
+        "r6": "0x000000000000d000",
+        "a7v": "ABSENT"
+      },
+      "0x00fa02c8_flag": {
+        "r6": 0,
+        "a7v": "ABSENT"
+      },
+      "gpio_pairs_r6_vs_a7v_unassigned": [
+        {
+          "role_slot": "init_spi_or_prog_pin",
+          "ids": [
+            "0x00f90bd0",
+            "0x00f90bcf"
+          ],
+          "r6_port_pin": [
+            10,
+            6
+          ],
+          "a7v": "0xffffffff"
+        },
+        {
+          "role_slot": "ctrl_0x0bfa2b3c",
+          "ids": [
+            "0x00f90be3",
+            "0x00f90be2"
+          ],
+          "r6_port_pin": [
+            30,
+            13
+          ],
+          "a7v": "ABSENT"
+        },
+        {
+          "role_slot": "ctrl_0x0bfa2b30",
+          "ids": [
+            "0x00f90bde",
+            "0x00f90bdd"
+          ],
+          "r6_port_pin": [
+            31,
+            10
+          ],
+          "a7v": "0xffffffff"
+        },
+        {
+          "role_slot": "pwm_sel_bit4_0x0bfa2b48",
+          "ids": [
+            "0x00f90bdc",
+            "0x00f90bdb"
+          ],
+          "r6_port_pin": [
+            31,
+            3
+          ],
+          "a7v": "0xffffffff"
+        },
+        {
+          "role_slot": "pwm_sel_bit5_0x0bfa2b54",
+          "ids": [
+            "0x00f90bda",
+            "0x00f90bd9"
+          ],
+          "r6_port_pin": [
+            31,
+            2
+          ],
+          "a7v": "0xffffffff"
+        },
+        {
+          "role_slot": "pwm_sel_bit6_0x0bfa2b60",
+          "ids": [
+            "0x00f90bd8",
+            "0x00f90bd7"
+          ],
+          "r6_port_pin": [
+            31,
+            1
+          ],
+          "a7v": "0xffffffff"
+        },
+        {
+          "role_slot": "pwm_sel_bit7_0x0bfa2b6c",
+          "ids": [
+            "0x00f90bd6",
+            "0x00f90bd5"
+          ],
+          "r6_port_pin": [
+            31,
+            0
+          ],
+          "a7v": "0xffffffff"
+        }
+      ]
+    }
+  },
+  "rtos_and_subcpu2_architecture": {
+    "cp_rtos_kernel_license": "TOPPERS/FMP (Flexible MultiProcessor Kernel) from 0650_prfile/PMBP/LICENSE/CP_TOPRS.txt",
+    "subcpu2_core_type": "Dual-core ARM Cortex-A7 (CA7_2 Core0 & Core1) in SRAM S1",
+    "subcpu2_evidence_string": "[TC] Error: SubCPU(CA7_2 Core1) is not responding. CPU may be hung.",
+    "subcpu2_r6_sha256": "acf7c6f6b8ffc537a7a549b282a19c3d2df856bf3c7148a8eb2acdd5c5bbe307",
+    "subcpu2_a7v_sha256": "76d9a68bf5b59414821fdddc9a8f2571043837221a2d494105c2468e12dbbe17",
+    "subcpu2_layout": {
+      "bootstrap_0x00000_0x06fff_identical_pct": 99.3,
+      "shared_tables_0x0c000_0x11fff_identical_pct": 100.0,
+      "app_payload_start": "0x22000",
+      "r6_payload_end": "0x4eae8",
+      "r6_payload_bytes": 183016,
+      "r6_arm32_function_count": 485,
+      "a7v_payload_end": "0x4e6cc",
+      "a7v_payload_bytes": 181964,
+      "a7v_arm32_function_count": 478,
+      "r6_extra_functions": 7,
+      "r6_extra_bytes": 1052,
+      "global_base_shift_r6_to_a7v": {
+        "r6": "0x00067ee4",
+        "a7v": "0x0006814c",
+        "delta_bytes": 616
+      }
+    }
+  },
+  "optee_4_7_7_tee_raw_dec_comparison": {
+    "r6_sha256": "06933e7f3b957b454ef2c445b29c6d001283c42b6bd222dc56dccd1c413c80be",
+    "a7v_sha256": "4a248495fdd30ced337b59964d04e86378177e74587d2f253b72b8c0747dd766",
+    "size_bytes": 1306480,
+    "raw_unshifted_diff_percent": 81.48,
+    "a7v_only_functional_addition": {
+      "function_name": "bam_regist_interrupt",
+      "error_string": "[TA-BAM:E]%d = interrupt_add_handler(it:%zu)",
+      "text_shift_bytes": 404,
+      "rodata_string_shift_bytes": 66
+    },
+    "shifted_identity_measurements": {
+      "boot_0x00000_0x06000_shift_0_pct": 99.18,
+      "core_text_0x08000_0x68000_shift_plus_404_pct": 95.28,
+      "rodata_pre_bam_0x70000_0x7f200_shift_0_pct": 99.94,
+      "rodata_ptas_crypto_0x7f270_0x137800_shift_plus_66_pct": 99.99
+    },
+    "shared_ptas": [
+      "bam.pta",
+      "crypt_emmc.pta",
+      "crypto_ram.pta",
+      "device.pta",
+      "icrypt_keymng.pta",
+      "otp.pta",
+      "rng.pta",
+      "system.pta"
+    ]
+  },
+  "hlg_vdsp_image_vbf_comparison": {
+    "r6_sha256": "0661379a6af1776d8b06550ca86e0946f435cb72d7d4447afd5c51ecc4b292e2",
+    "r6_bytes": 4604928,
+    "a7v_sha256": "892bdaf70e3c268dfab8191f89538bc6dea9ba7a4489c30be5058b040865ece1",
+    "a7v_bytes": 4604480,
+    "size_delta_bytes": 448,
+    "header_0x300_formula": "payload_size + 0x940 + 0x280 == file_size",
+    "r6_header_payload_size_hex": "0x00463840",
+    "a7v_header_payload_size_hex": "0x00463680",
+    "identical_middle_4mib_range": "0x040000..0x440000 (100.00% byte-identical)",
+    "tail_shifted_minus_448_identical_pct": 94.2,
+    "runtime_markers": [
+      "VDSPSysWrapZDMAStart",
+      "ReceiveZmcMessage",
+      "resumeAppDtcm",
+      "HOSTCOMM_INT_HANDLER"
+    ]
+  },
+  "board_level_mcus_and_pd_controller": {
+    "usb_c_pd_controller": {
+      "part_number": "Infineon EZ-PD PMG1-S3 CYPM1321-97BZXI",
+      "firmware_files_r6_and_a7v": [
+        "RS_GM2_20250617_CYPM1321-97BZXI_SONY-DSC_0p4_08_fw1.cyacd2",
+        "RS_GM2_20250617_CYPM1321-97BZXI_SONY-DSC_0p4_08_fw2.cyacd2"
+      ],
+      "r6_a7v_fw1_byte_identical": true,
+      "fw1_sha256": "73a55e2e0d75975f53766d83c0f33f563165dd1a77375d321bca190394aa160e",
+      "r5_legacy_files": [
+        "fw2_normal_app.cyacd",
+        "fw2_normal_cfg.cyacd"
+      ]
+    },
+    "darwin_frontcon_mcu": {
+      "architecture": "ARM Cortex-M (Thumb-2, initial SP 0x200026d0, dual vector tables at 0x000 and 0x100, NVIC/SCB 0xe000e100..0xe000ed22)",
+      "version_banner": "DWN_VER0.2.5.4",
+      "updater_bus": "/dev/sio%d + GPIO CS (ud_darwin_firmup.elf)",
+      "r6_bytes": 242048,
+      "r6_sha256": "4baeae935de5eada4fac166ac525db34f2eef243925b2c42ccd471f848b7e21b",
+      "a7v_bytes": 233608,
+      "a7v_sha256": "ba2bad56a4390f67c8ce672d7e91633a8bb4381eea980d7887b0dad0618d154a",
+      "r5_bytes": 235792,
+      "r6_only_battery_auth_strings": [
+        "[i2c_async_ERROR]size %d err %d auth? %d",
+        "Check PEC [FALSE] : Read PEC = %x, Calc PEC = %x, size = %x",
+        "Custom Start %d",
+        "Vu_dc_now: %d Ittl_dc_now: %d Vu_dc_end: %d Vu_dc_pre: %d",
+        "charging_task_main: batt_status=%d chg_info=%d",
+        "write battery mode,%x,%x"
+      ]
+    }
+  }
+}
