@@ -1,0 +1,1161 @@
+{
+  "record_date": "2027-01-02",
+  "topic": "BIONZ XR2 (CXD90201) PTP/CrSDK 80-opcode protocol surface, S700P broadcast events, unified libSysDef inhibition matrix, image.vbf ZSP5000HS VDSP firmware, major userspace libraries, and lens databases",
+  "ptp_crsdk_surface": {
+    "libInfraRemote_bytes": {
+      "R6": 1353496,
+      "A7V": 1341208,
+      "R5": 1312512
+    },
+    "rtti_typeinfo_counts": {
+      "R6": 191,
+      "A7V": 191,
+      "R5": 193
+    },
+    "rtti_added_on_xr2": [
+      "MrpwMultiInstanceOperation"
+    ],
+    "rtti_removed_from_xr2": [
+      "MrpwDebugCommandProcessor",
+      "MrpwDebugCommandProcessor::BufInfo"
+    ],
+    "isMultiInstanceOperation_bitmask": {
+      "base_opcode": "0x921a",
+      "mask": "0x0400800b",
+      "opcodes": [
+        "0x921a",
+        "0x921b",
+        "0x921d",
+        "0x9229",
+        "0x9234"
+      ]
+    },
+    "ptp_ext_cmd_tunnel_opcodes": {
+      "library": "libInfraPtpExtCmd.so",
+      "opcodes": [
+        "0x9280 (SendExtCommand)",
+        "0x9281 (GetExtResponse)"
+      ]
+    },
+    "ds_sdio_operation_code_info_count": 80,
+    "r6_table_equals_a7v": true,
+    "compiled_makeInstance_count": 73,
+    "table_entries": [
+      {
+        "opcode": "0x1001",
+        "class": "MrpwGetDeviceInfo",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x1002",
+        "class": "MrpwOpenSession",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x1003",
+        "class": "MrpwCloseSession",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x1004",
+        "class": "MrpwGetStorageIDs",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x1005",
+        "class": "MrpwGetStorageInfo",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x1006",
+        "class": "MrpwGetNumObjects",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x1007",
+        "class": "MrpwGetObjectHandles",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x1008",
+        "class": "MrpwGetObjectInfo",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x1009",
+        "class": "MrpwGetObject",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x100a",
+        "class": "MrpwGetThumb",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x100d",
+        "class": "MrpwSendObject",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x101b",
+        "class": "MrpwGetPartialObject",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9201",
+        "class": "MrpwSDIOConnect",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9202",
+        "class": "MrpwSDIOGetExtDeviceInfo",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9203",
+        "class": "MrpwSDIOGetExtDevicePropDesc",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9204",
+        "class": "MrpwSDIOGetExtDevicePropValue",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9205",
+        "class": "MrpwSDIOSetExtDevicePropValue",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9206",
+        "class": "MrpwSDIOGetControlDeviceDesc",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9207",
+        "class": "MrpwSDIOControlDevice",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9209",
+        "class": "MrpwSDIOGetAllExtDevicePropInfo",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x920c",
+        "class": "MrpwSDIOFreeObjectHandle",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x920d",
+        "class": "MrpwSDIOGetFocalMarkerInfo",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x920e",
+        "class": "MrpwSDIOGetFTPDisplayNameList",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x920f",
+        "class": "MrpwSDIOSetFTPSettingFilePassword",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9210",
+        "class": "MrpwSDIOOpenSession",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9211",
+        "class": "MrpwSDIOGetPartialLargeObject",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9212",
+        "class": "MrpwSDIOSetContentsTransferMode",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9213",
+        "class": "MrpwSDIOGetDeviceLog",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9214",
+        "class": "MrpwSDIOSetRemoteSdkInfo",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9215",
+        "class": "MrpwSDIOGetDisplayStringList",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9216",
+        "class": "MrpwSDIOGetVenderCodeVersion",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9219",
+        "class": "MrpwSDIOGetPartialLargeObjectForShortVideos",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x921a",
+        "class": "MrpwSDIOUploadData",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x921b",
+        "class": "MrpwSDIOControlUploadData",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x921c",
+        "class": "MrpwSDIOGetDeviceRegInfo",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x921d",
+        "class": "MrpwSDIODownloadData",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x921e",
+        "class": "MrpwSDIOGetAccessibilityDataForBase",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x921f",
+        "class": "MrpwSDIOGetFTPSettingList",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9220",
+        "class": "MrpwSDIOSetFTPSettingList",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9221",
+        "class": "MrpwSDIOControlGeneralSettingFile",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9222",
+        "class": "MrpwSDIOGetControlGeneralSettingResultFile",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9223",
+        "class": "MrpwSDIOGetLensInformation",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9224",
+        "class": "MrpwSDIOSetExternalDataList",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9225",
+        "class": "MrpwSDIOGetControlReqInfo",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9226",
+        "class": "OperationAppRequestSetSync",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9227",
+        "class": "MrpwSDIORequestFirmwareUpdateCheck",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9228",
+        "class": "MrpwSDIOSetFirmwareUpdateMode",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9229",
+        "class": "MrpwSDIOUploadPartialData",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x922b",
+        "class": "MrpwSDIOGetContentListProtocolBuffers",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x922c",
+        "class": "MrpwSDIOTransferFileToHTTPServer",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x922f",
+        "class": "MrpwSDIOOperationResultsSupported",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9230",
+        "class": "MrpwSDIOControlMonitoring",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9231",
+        "class": "MrpwSDIOGetPresetInfoList",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9232",
+        "class": "MrpwSDIOSetLicenseUploadMode",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9233",
+        "class": "MrpwSDIOGetDisplayFTPResult",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9234",
+        "class": "MrpwSDIOUploadFileCheck",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9238",
+        "class": "MrpwSDIOGetOSDImage",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9239",
+        "class": "MrpwSDIOGetRestrictionInfo",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x923a",
+        "class": "MrpwSDIOGetDeviceDescriptionFile",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x923b",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x923c",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x923d",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x923e",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x923f",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9240",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9243",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9244",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9247",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9248",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9249",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 1,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x924d",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9250",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9251",
+        "class": "MrpwSDIOGetExtDeviceProp",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9252",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9253",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 0,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9254",
+        "class": "MrpwSDIOPtpOperation (pass-through)",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 1
+      },
+      {
+        "opcode": "0x9801",
+        "class": "MrpwGetObjectPropsSupported",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9802",
+        "class": "MrpwGetObjectPropDesc",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9803",
+        "class": "MrpwGetObjectPropValue",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      },
+      {
+        "opcode": "0x9805",
+        "class": "MrpwGetObjectPropList",
+        "direction": 2,
+        "flag1": 0,
+        "passthrough_flag": 0
+      }
+    ],
+    "compiled_only_not_in_default_table": [
+      {
+        "opcode": "0x9208",
+        "class": "MrpwSDIOGetAllExtDeviceProp"
+      },
+      {
+        "opcode": "0x920a",
+        "class": "MrpwSDIOGetCautionInfo"
+      },
+      {
+        "opcode": "0x920b",
+        "class": "MrpwSDIORequestInhibitReason"
+      },
+      {
+        "opcode": "0x9217",
+        "class": "MrpwSDIOGetFTPJobList"
+      },
+      {
+        "opcode": "0x9218",
+        "class": "MrpwSDIOControlFTPJobList"
+      },
+      {
+        "opcode": "0x922a",
+        "class": "MrpwSDIOExecuteEFraming"
+      },
+      {
+        "opcode": "0x9235",
+        "class": "MrpwSDIOControlSynchronizedRelease"
+      },
+      {
+        "opcode": "0x9236",
+        "class": "MrpwSDIOSetSynchronizedReleaseInformation"
+      },
+      {
+        "opcode": "0x9237",
+        "class": "MrpwSDIOGetSynchronizedReleaseInformation"
+      }
+    ],
+    "appFw_EVENT_REMOTE_counts": {
+      "R6": 898,
+      "A7V": 898,
+      "R5": 850
+    },
+    "xr2_new_EVENT_REMOTE_vs_r5": [
+      "EVENT_REMOTE_CALL_SETTING",
+      "EVENT_REMOTE_FINDER_DISPLAY_QUALITY",
+      "EVENT_REMOTE_GREEN_TALLY_LAMP_CONTROL",
+      "EVENT_REMOTE_IMAGER_MODE",
+      "EVENT_REMOTE_MONITOR_DISPLAY_QUALITY",
+      "EVENT_REMOTE_RED_TALLY_LAMP_CONTROL",
+      "EVENT_REMOTE_RESET_SCENEFILE",
+      "EVENT_REMOTE_S700P_AWB_CANCEL_UISETBIZ",
+      "EVENT_REMOTE_S700P_AWB_EXECUTE_UISETBIZ",
+      "EVENT_REMOTE_S700P_B_BLACK_ABSOLUTE",
+      "EVENT_REMOTE_S700P_B_BLACK_PRESET",
+      "EVENT_REMOTE_S700P_B_BLACK_RELATIVE",
+      "EVENT_REMOTE_S700P_GAIN_DB_ABSOLUTE",
+      "EVENT_REMOTE_S700P_GAIN_DB_RELATIVE",
+      "EVENT_REMOTE_S700P_IRIS_POSITION_ABSOLUTE",
+      "EVENT_REMOTE_S700P_IRIS_POSITION_PRESET",
+      "EVENT_REMOTE_S700P_IRIS_POSITION_RELATIVE",
+      "EVENT_REMOTE_S700P_MASTER_BLACK_ABSOLUTE",
+      "EVENT_REMOTE_S700P_MASTER_BLACK_PRESET",
+      "EVENT_REMOTE_S700P_MASTER_BLACK_RELATIVE",
+      "EVENT_REMOTE_S700P_ND_FILTER_POSITION_ABS",
+      "EVENT_REMOTE_S700P_ND_FILTER_POSITION_REL",
+      "EVENT_REMOTE_S700P_ND_VARIABLE_VALUE",
+      "EVENT_REMOTE_S700P_ND_VARIABLE_VALUE_PRESET",
+      "EVENT_REMOTE_S700P_ND_VARIABLE_VALUE_RELATIVE",
+      "EVENT_REMOTE_S700P_REMOTE_VIEW_START",
+      "EVENT_REMOTE_S700P_R_BLACK_ABSOLUTE",
+      "EVENT_REMOTE_S700P_R_BLACK_PRESET",
+      "EVENT_REMOTE_S700P_R_BLACK_RELATIVE",
+      "EVENT_REMOTE_S700P_WHITE_ATW_FOR_700P_UISETBIZ",
+      "EVENT_REMOTE_S700P_WHITE_ATW_INVERT",
+      "EVENT_REMOTE_S700P_WHITE_BGAIN_ABSOLUTE",
+      "EVENT_REMOTE_S700P_WHITE_BGAIN_PRESET",
+      "EVENT_REMOTE_S700P_WHITE_BGAIN_RELATIVE",
+      "EVENT_REMOTE_S700P_WHITE_COLORTEMPBALANCE_ABSOLUTE",
+      "EVENT_REMOTE_S700P_WHITE_COLORTEMPBALANCE_PRESET",
+      "EVENT_REMOTE_S700P_WHITE_COLORTEMPBALANCE_RELATIVE",
+      "EVENT_REMOTE_S700P_WHITE_COLORTEMP_ABSOLUTE",
+      "EVENT_REMOTE_S700P_WHITE_COLORTEMP_PRESET",
+      "EVENT_REMOTE_S700P_WHITE_COLORTEMP_RELATIVE",
+      "EVENT_REMOTE_S700P_WHITE_RGAIN_ABSOLUTE",
+      "EVENT_REMOTE_S700P_WHITE_RGAIN_PRESET",
+      "EVENT_REMOTE_S700P_WHITE_RGAIN_RELATIVE",
+      "EVENT_REMOTE_SCENEFILE_STORE",
+      "EVENT_REMOTE_SHUTTER_CONTINUOUS_ANGLE_NUMBER",
+      "EVENT_REMOTE_SHUTTER_CONTINUOUS_SPEED_NUMBER",
+      "EVENT_REMOTE_SHUTTER_SELECT_MODE",
+      "EVENT_REMOTE_YELLOW_TALLY_LAMP_CONTROL"
+    ]
+  },
+  "libSysDef_matrix": {
+    "version_string": " 0.21 ",
+    "DefInh_dimensions": {
+      "features": 7744,
+      "factors": 6110,
+      "words_per_feature": 191,
+      "total_bytes": 5916416,
+      "total_bits": 47315840
+    },
+    "DefInh_zero_bit_diff_across_R6_A7V_R5": true,
+    "DefRsrc_bytes": {
+      "R6": 108676,
+      "A7V": 108676,
+      "R5": 108272,
+      "R6_equals_A7V": true
+    },
+    "MwfTbl_counts": {
+      "categories": 33,
+      "objects": 43,
+      "pins": 12
+    }
+  },
+  "image_vbf_vdsp_firmware": {
+    "path_in_cp_rtos": "/system/image.vbf",
+    "isa_and_toolchain": "VeriSilicon ZSP5000HS; $ZSPINFO: libzdma.a -m5000hs, ZView-5.22.1-Linux64, 2067 $",
+    "r6_bytes": 4604928,
+    "r6_sha256": "0661379a6af1776d8b06550ca86e0946f435cb72d7d4447afd5c51ecc4b292e2",
+    "a7v_bytes": 4604480,
+    "a7v_sha256": "892bdaf70e3c268dfab8191f89538bc6dea9ba7a4489c30be5058b040865ece1",
+    "size_delta_bytes": 448,
+    "identical_4k_blocks": "1095/1124",
+    "descriptor_at_0x300": {
+      "r6_payload_size": "0x00463840",
+      "a7v_payload_size": "0x00463680"
+    },
+    "runtime_components": [
+      "48-entry ZSP interrupt vector table (0x000..0x2ff)",
+      "3D strided ZDMA (lp0/1/2)",
+      "HostComm RPC",
+      "DTCM app suspend/resume",
+      "VdspCNNLse callbacks"
+    ]
+  },
+  "major_userspace_libraries_classified": {
+    "libObj.so": {
+      "bytes": 3278480,
+      "exported_syms": 601,
+      "role": "MWF UI/media object, BMP/GRM bitmap, ColorImageBuffer, CameraBackground, FSS, and matrix-compression engine"
+    },
+    "libmintx.so": {
+      "bytes": 2066144,
+      "exported_syms": 8982,
+      "role": "Sony Mint/Ppl/Ccl networking, OS abstraction, and container middleware"
+    },
+    "libInfraCryptCore.so": {
+      "bytes": 3390584,
+      "exported_syms": 42,
+      "role": "Sony iCrypt/SKD sign/verify/cipher core built on OpenSSL CRYPTOGAMS"
+    },
+    "libbluetoothdefault_qca.so": {
+      "bytes": 2607072,
+      "exported_syms": 4731,
+      "role": "Qualcomm Fluoride Bluetooth 5.3 stack (SBC/AAC/MP3/aptX/aptX-HD A2DP + BLE)"
+    }
+  },
+  "lens_databases": {
+    "lensfile_bin": {
+      "bytes": 262592,
+      "sha256": "49a08398bd47b917bc54497f247ef19fcb77df593610aea15e4ae0c466e24824",
+      "identical_across_all_4_cameras": true,
+      "entry_count": 57,
+      "header_bytes": 1144,
+      "payload_sum_bytes": 260944,
+      "entries": [
+        {
+          "vx_code": "VX8900",
+          "size_bytes": 3200
+        },
+        {
+          "vx_code": "VX8901",
+          "size_bytes": 3140
+        },
+        {
+          "vx_code": "VX8902",
+          "size_bytes": 2660
+        },
+        {
+          "vx_code": "VX8903",
+          "size_bytes": 5964
+        },
+        {
+          "vx_code": "VX8904",
+          "size_bytes": 4384
+        },
+        {
+          "vx_code": "VX89058924",
+          "size_bytes": 3208
+        },
+        {
+          "vx_code": "VX8905",
+          "size_bytes": 4936
+        },
+        {
+          "vx_code": "VX8906",
+          "size_bytes": 6472
+        },
+        {
+          "vx_code": "VX89138924",
+          "size_bytes": 4384
+        },
+        {
+          "vx_code": "VX89138925",
+          "size_bytes": 3928
+        },
+        {
+          "vx_code": "VX8913",
+          "size_bytes": 6864
+        },
+        {
+          "vx_code": "VX8915",
+          "size_bytes": 2832
+        },
+        {
+          "vx_code": "VX89168924",
+          "size_bytes": 2160
+        },
+        {
+          "vx_code": "VX89168925",
+          "size_bytes": 2160
+        },
+        {
+          "vx_code": "VX8916",
+          "size_bytes": 2156
+        },
+        {
+          "vx_code": "VX8922",
+          "size_bytes": 4680
+        },
+        {
+          "vx_code": "VX8923",
+          "size_bytes": 3960
+        },
+        {
+          "vx_code": "VX8928",
+          "size_bytes": 4844
+        },
+        {
+          "vx_code": "VX8932",
+          "size_bytes": 2476
+        },
+        {
+          "vx_code": "VX8935",
+          "size_bytes": 2528
+        },
+        {
+          "vx_code": "VX8936",
+          "size_bytes": 7904
+        },
+        {
+          "vx_code": "VX8937",
+          "size_bytes": 3136
+        },
+        {
+          "vx_code": "VX8938",
+          "size_bytes": 2624
+        },
+        {
+          "vx_code": "VX8942",
+          "size_bytes": 6292
+        },
+        {
+          "vx_code": "VX89438924",
+          "size_bytes": 1532
+        },
+        {
+          "vx_code": "VX89438925",
+          "size_bytes": 1224
+        },
+        {
+          "vx_code": "VX8943",
+          "size_bytes": 1848
+        },
+        {
+          "vx_code": "VX8944",
+          "size_bytes": 2880
+        },
+        {
+          "vx_code": "VX8945",
+          "size_bytes": 2516
+        },
+        {
+          "vx_code": "VX8946",
+          "size_bytes": 5936
+        },
+        {
+          "vx_code": "VX8948",
+          "size_bytes": 6320
+        },
+        {
+          "vx_code": "VX8949",
+          "size_bytes": 3040
+        },
+        {
+          "vx_code": "VX9101",
+          "size_bytes": 6180
+        },
+        {
+          "vx_code": "VX9102",
+          "size_bytes": 4984
+        },
+        {
+          "vx_code": "VX9103",
+          "size_bytes": 13212
+        },
+        {
+          "vx_code": "VX9104",
+          "size_bytes": 2064
+        },
+        {
+          "vx_code": "VX9105",
+          "size_bytes": 2600
+        },
+        {
+          "vx_code": "VX9106",
+          "size_bytes": 3020
+        },
+        {
+          "vx_code": "VX9107",
+          "size_bytes": 5504
+        },
+        {
+          "vx_code": "VX9108",
+          "size_bytes": 2140
+        },
+        {
+          "vx_code": "VX9109",
+          "size_bytes": 6660
+        },
+        {
+          "vx_code": "VX9110",
+          "size_bytes": 2160
+        },
+        {
+          "vx_code": "VX9111",
+          "size_bytes": 5956
+        },
+        {
+          "vx_code": "VX9113",
+          "size_bytes": 9028
+        },
+        {
+          "vx_code": "VX9114",
+          "size_bytes": 2164
+        },
+        {
+          "vx_code": "VX9115",
+          "size_bytes": 2576
+        },
+        {
+          "vx_code": "VX9116",
+          "size_bytes": 12200
+        },
+        {
+          "vx_code": "VX9123",
+          "size_bytes": 13212
+        },
+        {
+          "vx_code": "VX9124",
+          "size_bytes": 2584
+        },
+        {
+          "vx_code": "VX9129",
+          "size_bytes": 11908
+        },
+        {
+          "vx_code": "VX9200",
+          "size_bytes": 9292
+        },
+        {
+          "vx_code": "VX92018924",
+          "size_bytes": 4624
+        },
+        {
+          "vx_code": "VX92018925",
+          "size_bytes": 4000
+        },
+        {
+          "vx_code": "VX9201",
+          "size_bytes": 7148
+        },
+        {
+          "vx_code": "VX92028924",
+          "size_bytes": 1848
+        },
+        {
+          "vx_code": "VX92028925",
+          "size_bytes": 1536
+        },
+        {
+          "vx_code": "VX9202",
+          "size_bytes": 2156
+        }
+      ]
+    },
+    "cpapp_emount_id_to_vx_table": {
+      "entry_count": 29,
+      "record_stride_bytes": 68,
+      "identical_across_R6_A7V_R5": true,
+      "entries": [
+        {
+          "lens_id_dec": 28,
+          "lens_id_hex": "0x001c",
+          "vx_code": "VX8923"
+        },
+        {
+          "lens_id_dec": 31,
+          "lens_id_hex": "0x001f",
+          "vx_code": "VX8922"
+        },
+        {
+          "lens_id_dec": 32,
+          "lens_id_hex": "0x0020",
+          "vx_code": "VX8916"
+        },
+        {
+          "lens_id_dec": 33,
+          "lens_id_hex": "0x0021",
+          "vx_code": "VX8913"
+        },
+        {
+          "lens_id_dec": 43,
+          "lens_id_hex": "0x002b",
+          "vx_code": "VX8900"
+        },
+        {
+          "lens_id_dec": 44,
+          "lens_id_hex": "0x002c",
+          "vx_code": "VX8915"
+        },
+        {
+          "lens_id_dec": 45,
+          "lens_id_hex": "0x002d",
+          "vx_code": "VX8901"
+        },
+        {
+          "lens_id_dec": 46,
+          "lens_id_hex": "0x002e",
+          "vx_code": "VX8906"
+        },
+        {
+          "lens_id_dec": 47,
+          "lens_id_hex": "0x002f",
+          "vx_code": "VX8902"
+        },
+        {
+          "lens_id_dec": 48,
+          "lens_id_hex": "0x0030",
+          "vx_code": "VX8903"
+        },
+        {
+          "lens_id_dec": 52,
+          "lens_id_hex": "0x0034",
+          "vx_code": "VX8928"
+        },
+        {
+          "lens_id_dec": 53,
+          "lens_id_hex": "0x0035",
+          "vx_code": "VX8905"
+        },
+        {
+          "lens_id_dec": 54,
+          "lens_id_hex": "0x0036",
+          "vx_code": "VX8904"
+        },
+        {
+          "lens_id_dec": 55,
+          "lens_id_hex": "0x0037",
+          "vx_code": "VX8935"
+        },
+        {
+          "lens_id_dec": 56,
+          "lens_id_hex": "0x0038",
+          "vx_code": "VX8936"
+        },
+        {
+          "lens_id_dec": 57,
+          "lens_id_hex": "0x0039",
+          "vx_code": "VX8938"
+        },
+        {
+          "lens_id_dec": 58,
+          "lens_id_hex": "0x003a",
+          "vx_code": "VX8937"
+        },
+        {
+          "lens_id_dec": 59,
+          "lens_id_hex": "0x003b",
+          "vx_code": "VX8942"
+        },
+        {
+          "lens_id_dec": 60,
+          "lens_id_hex": "0x003c",
+          "vx_code": "VX8932"
+        },
+        {
+          "lens_id_dec": 61,
+          "lens_id_hex": "0x003d",
+          "vx_code": "VX8945"
+        },
+        {
+          "lens_id_dec": 62,
+          "lens_id_hex": "0x003e",
+          "vx_code": "VX8944"
+        },
+        {
+          "lens_id_dec": 63,
+          "lens_id_hex": "0x003f",
+          "vx_code": "VX8946"
+        },
+        {
+          "lens_id_dec": 64,
+          "lens_id_hex": "0x0040",
+          "vx_code": "VX8943"
+        },
+        {
+          "lens_id_dec": 65,
+          "lens_id_hex": "0x0041",
+          "vx_code": "VX8948"
+        },
+        {
+          "lens_id_dec": 66,
+          "lens_id_hex": "0x0042",
+          "vx_code": "VX9202"
+        },
+        {
+          "lens_id_dec": 67,
+          "lens_id_hex": "0x0043",
+          "vx_code": "VX9201"
+        },
+        {
+          "lens_id_dec": 68,
+          "lens_id_hex": "0x0044",
+          "vx_code": "VX9200"
+        },
+        {
+          "lens_id_dec": 69,
+          "lens_id_hex": "0x0045",
+          "vx_code": "VX8905"
+        },
+        {
+          "lens_id_dec": 70,
+          "lens_id_hex": "0x0046",
+          "vx_code": "VX8949"
+        }
+      ]
+    },
+    "dynamic_lens_rom_tables": [
+      "Mount_DividedInfo_BreathingCorrectionData (1st/2nd transfer + flash cache)",
+      "Mount_DividedInfo_ColorShading2GData",
+      "DistortionCorrectionAlgParam / CalcDistortionParam"
+    ]
+  }
+}

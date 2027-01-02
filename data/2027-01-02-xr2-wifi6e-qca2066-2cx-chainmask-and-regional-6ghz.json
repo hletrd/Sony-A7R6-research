@@ -1,0 +1,519 @@
+{
+  "record_date": "2027-01-02",
+  "topic": "BIONZ XR2 (CXD90201) Qualcomm QCA2066 / Murata 2CX Wi-Fi 6E driver source, 2x2 chainmask precedence, BDF power profiles, and 21-region 6 GHz activation matrix",
+  "regulatory_model_ids": {
+    "ILCE-7RM6": "WW187397",
+    "ILCE-7M5": "WW486983"
+  },
+  "wlan_chip_and_firmware": {
+    "driver_directory": "wlanDriver/driver/wlanDriver_qca2066",
+    "build_target_comment": "diadem-pro",
+    "amss_qc_image_version": "WLAN.HSP.1.1-04338-QCAHSPSWPL_V2_SILICONZ_CE-1",
+    "amss_image_variant": "6490.wlanfw.eval_v2_TOQ",
+    "bdf_module_prefix": "2cx (Murata Type 2CX)",
+    "bdf_build_date_symbol": "20251006",
+    "bdf_fab_variants": "bdwlan_2cx_*.e8c (standard) and bdwlang_2cx_*.e8c (GlobalFoundries, byte-identical copies)",
+    "firmware_files": {
+      "amss.bin": {
+        "bytes": 5181440,
+        "sha256_r6": "6da3aee4d5100693cef4fc1a77968b62d37111bdf959d114dc71df3c4b3a6534",
+        "identical_r6_a7v": true
+      },
+      "m3.bin": {
+        "bytes": 266684,
+        "sha256_r6": "7156755a7276b81c14683923277407c12702eea2ffc5b3a9716cda88880714ef",
+        "identical_r6_a7v": true
+      },
+      "Data.msc": {
+        "bytes": 818474,
+        "sha256_r6": "9e5bb4a09cf11a10e5edf49961ba873851c379f378f9df5738cc5e476a34d965",
+        "identical_r6_a7v": true
+      },
+      "regdb.bin": {
+        "bytes": 24278,
+        "sha256_r6": "3a6e908393450fd9a1129b56ba6a979ac6b5b3f6c5a98c90ce88ef1aa4e4b31a",
+        "identical_r6_a7v": true
+      },
+      "wlan/qcom_cfg.ini": {
+        "bytes": 3330,
+        "sha256_r6": "d720b56a503d7806b715a3c5bcf51182fef326bed910f191ea587b1b852c9090",
+        "identical_r6_a7v": true
+      },
+      "BDF/bdwlan_2cx_HH.e8c": {
+        "bytes": 59956,
+        "sha256_r6": "547b943fbc25f0497489c64a49a722ba0ac960ee56d5142ab6babc109e2a3d3b",
+        "identical_r6_a7v": true
+      },
+      "BDF/bdwlan_2cx_HS.e8c": {
+        "bytes": 59956,
+        "sha256_r6": "2b539ee0d924cdbaf39d0d176f957442c12431dc411700eb95657cb3115aef83",
+        "identical_r6_a7v": true
+      },
+      "BDF/bdwlan_2cx_SH.e8c": {
+        "bytes": 59956,
+        "sha256_r6": "7bacadc804ec62f3558b535c3d7dd39dca78ce00e73bf20970bb1bd1395c6008",
+        "identical_r6_a7v": true
+      },
+      "BDF/bdwlan_2cx_SS.e8c": {
+        "bytes": 59956,
+        "sha256_r6": "c36ee4a6479edbe50c58f50a7c97b5f0d1e0073814784dd53c3f0d2556e4c092",
+        "identical_r6_a7v": true
+      },
+      "BDF/bdwlang_2cx_HH.e8c": {
+        "bytes": 59956,
+        "sha256_r6": "547b943fbc25f0497489c64a49a722ba0ac960ee56d5142ab6babc109e2a3d3b",
+        "identical_r6_a7v": true
+      },
+      "BDF/bdwlang_2cx_HS.e8c": {
+        "bytes": 59956,
+        "sha256_r6": "2b539ee0d924cdbaf39d0d176f957442c12431dc411700eb95657cb3115aef83",
+        "identical_r6_a7v": true
+      },
+      "BDF/bdwlang_2cx_SH.e8c": {
+        "bytes": 59956,
+        "sha256_r6": "7bacadc804ec62f3558b535c3d7dd39dca78ce00e73bf20970bb1bd1395c6008",
+        "identical_r6_a7v": true
+      },
+      "BDF/bdwlang_2cx_SS.e8c": {
+        "bytes": 59956,
+        "sha256_r6": "c36ee4a6479edbe50c58f50a7c97b5f0d1e0073814784dd53c3f0d2556e4c092",
+        "identical_r6_a7v": true
+      }
+    }
+  },
+  "chainmask_and_6ghz_source_verification": {
+    "qcom_cfg_ini_key_settings": {
+      "gEnable2x2": 1,
+      "gSetTxChainmask1x1": 1,
+      "gSetRxChainmask1x1": 1,
+      "gVhtRxMCS2x2": 2,
+      "gVhtTxMCS2x2": 2,
+      "gChannelBondingMode5GHz": 1,
+      "oem_6g_support_disable": 0,
+      "gindoor_channel_support": 1,
+      "gThermalMitigationEnable": 1,
+      "bcast_twt": 1
+    },
+    "chainmask_precedence_proof": "wlan_mlme_api.c:960 returns false when (enable2x2 && !enable_bt_chain_sep), skipping WMI_PDEV_PARAM_TX/RX_CHAIN_MASK programming of gSet{Tx,Rx}Chainmask1x1 unless gEnable2x2=0 or firmware reports num_rf_chains != 2 (wlan_hdd_main.c:1906).",
+    "oem_6g_support_disable_proof": "wlan_hdd_cfg.c:547-555 passes oem_6g_support_disable to ucfg_wifi_pos_set_oem_6g_supported() (Wi-Fi Positioning / RTT 6G flag); actual regional 6 GHz channel enablement is governed by /lib/netconf/db.txt, regdb.bin (208 countries, 55 6 GHz freq rules), and BK4 0x00a5000c.",
+    "wlan_memory_allocator": {
+      "blocks": 4,
+      "block_bytes": 65536,
+      "total_bytes": 262144,
+      "alloc_flag": "GFP_ATOMIC"
+    }
+  },
+  "libWlanResource_analysis": {
+    "r6_bytes": 77168,
+    "a7v_bytes": 77168,
+    "differing_bytes_r6_vs_a7v": 23,
+    "code_diff_explanation": "20-byte ELF BuildID plus shifted BKID index: 0x02cf00d4/0x02cf00d5 on R6 vs 0x02cf00d5/0x02cf00d6 on A7 V",
+    "bdf_table_key_map": {
+      "0": "SS",
+      "1": "HH",
+      "2": "SH",
+      "3": "HS"
+    },
+    "bdf_byte_diffs": {
+      "HH_vs_HS": 1808,
+      "HH_vs_SH": 638,
+      "HH_vs_SS": 2309,
+      "HS_vs_SS": 698,
+      "SH_vs_SS": 1772
+    },
+    "bayhub_bk4_0x00f90af3": {
+      "R6_UC2": "0x00000042 (active)",
+      "A7V_UC2": "0x0000000b (active)",
+      "R5_UC2": "0xffffffff (disabled)"
+    }
+  },
+  "db_txt_comparison": {
+    "date_tag": "241203",
+    "r6_bytes": 9075,
+    "a7v_bytes": 9075,
+    "r6_equals_a7v": true,
+    "r5_bytes": 7302,
+    "r6_a7v_total_entries": 21,
+    "r6_a7v_6ghz_entries": 11,
+    "r5_total_entries": 21,
+    "r5_6ghz_entries": 0,
+    "entries_r6_a7v": [
+      {
+        "country_code": "US",
+        "sales_region": "No.18(UC2)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-7125 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "UM",
+        "sales_region": "No.25(UC2)",
+        "role": "STA",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-7125 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "JP",
+        "sales_region": "No.3(J1)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-6425 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "XA",
+        "sales_region": "No.23(J1)",
+        "role": "STA",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-6425 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "AF",
+        "sales_region": "No.14(CEC/AP2)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-6425 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "AX",
+        "sales_region": "No.19(E38)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-6425 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "AL",
+        "sales_region": "No.26(E38)",
+        "role": "STA",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-6425 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "DZ",
+        "sales_region": "No.27(CN1/CN2)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      },
+      {
+        "country_code": "AS",
+        "sales_region": "No.29(CN1/CN2)",
+        "role": "STA",
+        "has_5ghz": true,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      },
+      {
+        "country_code": "AD",
+        "sales_region": "No.9(AF1)",
+        "role": "GO/STA",
+        "has_5ghz": false,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      },
+      {
+        "country_code": "AI",
+        "sales_region": "No.28(JE3)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      },
+      {
+        "country_code": "AG",
+        "sales_region": "No.30(KR2)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-6425 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "AR",
+        "sales_region": "No.31(KR2)",
+        "role": "STA",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-6425 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "AM",
+        "sales_region": "No.32(IN5/NEW1)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      },
+      {
+        "country_code": "AU",
+        "sales_region": "No.33(IN5/NEW1)",
+        "role": "STA",
+        "has_5ghz": true,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      },
+      {
+        "country_code": "AT",
+        "sales_region": "No.34(LA5/NEW2)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      },
+      {
+        "country_code": "AZ",
+        "sales_region": "No.35(LA5/NEW2)",
+        "role": "STA",
+        "has_5ghz": true,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      },
+      {
+        "country_code": "BS",
+        "sales_region": "No.36(E38/NEW2)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-6425 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "BH",
+        "sales_region": "No.37(E38/NEW2)",
+        "role": "STA",
+        "has_5ghz": true,
+        "has_6ghz": true,
+        "bands_6ghz": [
+          "5945-6425 MHz @ 160 MHz (23 dBm)"
+        ]
+      },
+      {
+        "country_code": "AE",
+        "sales_region": "No.38(LA5/NEW2)",
+        "role": "GO",
+        "has_5ghz": true,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      },
+      {
+        "country_code": "AN",
+        "sales_region": "No.39(LA5/NEW2)",
+        "role": "STA",
+        "has_5ghz": true,
+        "has_6ghz": false,
+        "bands_6ghz": []
+      }
+    ]
+  },
+  "r6_14_regional_bk4_wlan_matrix": [
+    {
+      "preset_file": "CX85300_ALLLANG.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 25,
+      "sta_country_code": "UM",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": true,
+      "sta_6ghz_band": [
+        "5945-7125 MHz @ 160 MHz (23 dBm)"
+      ]
+    },
+    {
+      "preset_file": "CX85300_E38.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 37,
+      "sta_country_code": "BH",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": true,
+      "sta_6ghz_band": [
+        "5945-6425 MHz @ 160 MHz (23 dBm)"
+      ]
+    },
+    {
+      "preset_file": "CX85300_J1.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 23,
+      "sta_country_code": "XA",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": true,
+      "sta_6ghz_band": [
+        "5945-6425 MHz @ 160 MHz (23 dBm)"
+      ]
+    },
+    {
+      "preset_file": "CX85300_KR2.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 31,
+      "sta_country_code": "AR",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": true,
+      "sta_6ghz_band": [
+        "5945-6425 MHz @ 160 MHz (23 dBm)"
+      ]
+    },
+    {
+      "preset_file": "CX85300_LA5.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 39,
+      "sta_country_code": "AN",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": false,
+      "sta_6ghz_band": []
+    },
+    {
+      "preset_file": "CX85300_UC2.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 25,
+      "sta_country_code": "UM",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": true,
+      "sta_6ghz_band": [
+        "5945-7125 MHz @ 160 MHz (23 dBm)"
+      ]
+    },
+    {
+      "preset_file": "CX85301_AF1.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 9,
+      "sta_country_code": "AD",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": false,
+      "sta_has_6ghz": false,
+      "sta_6ghz_band": []
+    },
+    {
+      "preset_file": "CX85301_ALLLANG.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 25,
+      "sta_country_code": "UM",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": true,
+      "sta_6ghz_band": [
+        "5945-7125 MHz @ 160 MHz (23 dBm)"
+      ]
+    },
+    {
+      "preset_file": "CX85301_AP2.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 23,
+      "sta_country_code": "XA",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": true,
+      "sta_6ghz_band": [
+        "5945-6425 MHz @ 160 MHz (23 dBm)"
+      ]
+    },
+    {
+      "preset_file": "CX85301_CEC.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 23,
+      "sta_country_code": "XA",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": true,
+      "sta_6ghz_band": [
+        "5945-6425 MHz @ 160 MHz (23 dBm)"
+      ]
+    },
+    {
+      "preset_file": "CX85301_CN2.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 29,
+      "sta_country_code": "AS",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": false,
+      "sta_6ghz_band": []
+    },
+    {
+      "preset_file": "CX85301_FS1.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 33,
+      "sta_country_code": "AU",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": false,
+      "sta_6ghz_band": []
+    },
+    {
+      "preset_file": "CX85301_IN5.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 33,
+      "sta_country_code": "AU",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": false,
+      "sta_6ghz_band": []
+    },
+    {
+      "preset_file": "CX85301_JE3.bin",
+      "bk4_0x00a50007_wlan_en": "00",
+      "bk4_0x00a50009": "00",
+      "bk4_0x00a5000a": "01",
+      "bk4_0x00a5000c_ccodeno": 29,
+      "sta_country_code": "AS",
+      "bk4_0x00f90af3_bayhub": "42000000",
+      "sta_has_5ghz": true,
+      "sta_has_6ghz": false,
+      "sta_6ghz_band": []
+    }
+  ]
+}

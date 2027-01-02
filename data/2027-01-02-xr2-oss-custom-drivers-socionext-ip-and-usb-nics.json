@@ -1,0 +1,237 @@
+{
+  "record_date": "2027-01-02",
+  "topic": "BIONZ XR2 (CXD90201) Sony OSS custom kernel drivers, Socionext co-developed hardware IP, and USB Ethernet NIC drivers",
+  "source_catalog": "https://oss.sony.net/Products/Linux/DI/ILCE-7RM6_Ver102.html",
+  "oss_archive_counts": {
+    "ILCE-7RM6_Ver102": 60,
+    "ILCE-7RM5_Ver400": 14
+  },
+  "downloaded_tarballs": {
+    "cemmc-init.tar.gz": {
+      "bytes": 6972,
+      "sha256": "1c71c0fe9a42ae3cd1598c6af708323b0a8d237e9759fef0b57c6fa759a71f32"
+    },
+    "cryptoram.tar.gz": {
+      "bytes": 33220,
+      "sha256": "fd2b44e4f40df96e92f7221615a6e04dfa47e3b711be683a125763f29b40204c"
+    },
+    "ldec.tar.gz": {
+      "bytes": 23159,
+      "sha256": "f8be2282272a9c99ccf8395951a486abcc8f8d261a0c10593016bd499767f697"
+    },
+    "sio.tar.gz": {
+      "bytes": 10933,
+      "sha256": "90501763925c544e34590e91128769515bcdf9eb70812887c2237d6f195568d5"
+    },
+    "AX88179_178A-Driver.tar.gz": {
+      "bytes": 70606,
+      "sha256": "343c0f372f905eb76267ef750c8008f1933db403fd10c2beed61fa66ef67aa57"
+    },
+    "R8152-USB-ETHER-Driver.tar.gz": {
+      "bytes": 114881,
+      "sha256": "addeed99e5d7937c424d4215ba149aaeb3cb6be639734d64542acdc66dc45e89"
+    },
+    "wlanDriver.tar.gz": {
+      "bytes": 14774438,
+      "sha256": "1d7480d8dfda0a23704d9beabcc749bb3c713b7ffa328a954109d0b4ee7f7394"
+    }
+  },
+  "custom_drivers": {
+    "ldec": {
+      "tarball": "ldec.tar.gz",
+      "copyright": "Copyright 2022 Sony Corporation, SOCIONEXT INC.",
+      "license": "GPL-2.0",
+      "driver_version": "1.1",
+      "role": "Hardware DDR-to-DDR LZ77 decompression engine driven via DMAC linked-list transfers",
+      "ioctl": {
+        "LDEC_DECOMPRESS": 1
+      },
+      "limits": {
+        "max_records": 8191,
+        "max_record_bytes": 4096,
+        "alignment_bytes": 32,
+        "timeout_us": 60000000
+      },
+      "clocks": [
+        "ldec_pclk",
+        "ldec_aclk"
+      ],
+      "mmio_registers": {
+        "0x00": "LZDECOMP_DECMODE",
+        "0x04": "LZDECOMP_START",
+        "0x08": "LZDECOMP_TIMEOUT",
+        "0x0c": "LZDECOMP_RECORDS",
+        "0x10": "LZDECOMP_DESTADDR (64-bit)",
+        "0x18": "LZDECOMP_CURRADDR (64-bit)",
+        "0x24": "LZDECOMP_BUSCLEAN",
+        "0x28": "LZDECOMP_INTEN",
+        "0x2c": "LZDECOMP_INTMSK",
+        "0x30": "LZDECOMP_INTCLR",
+        "0x34": "LZDECOMP_INT",
+        "0x38": "LZDECOMP_INTRAW",
+        "0x3c": "LZDECOMP_SRAMLIM (init 0x00FC00FB)",
+        "0x40": "LZDECOMP_CMDQUELIM (init 0x00000808)"
+      },
+      "source_files": [
+        "Makefile",
+        "ldec_debug.h",
+        "ldec_driver.h",
+        "ldec_drv.c",
+        "ldec_drv.h",
+        "ldec_hw.h",
+        "ldec_reg.h"
+      ]
+    },
+    "sio": {
+      "tarball": "sio.tar.gz",
+      "copyright": "Copyright 2022 Sony Corporation, SOCIONEXT INC.",
+      "license": "GPL-2.0",
+      "driver_name": "sio-driver",
+      "dt_compatible": "cxd,sio",
+      "channels": 2,
+      "apb_bus_clock_mhz": 96,
+      "apb_clock_comment_evidence": "D_APB_1CLK_NS 11 // APB 96MHz about 10.4ns",
+      "baud_rate_min_bps": 2048,
+      "baud_rate_max_bps": 12000000,
+      "baud_preset_count": 33,
+      "ioctl_magic": "g",
+      "ioctl_range": "0..17 (plus 18..25 under DEBUG_TEST_SIO)",
+      "mmio_registers": {
+        "0x00": "SIOCS",
+        "0x04": "SIOM",
+        "0x08": "SIOSA",
+        "0x0c": "SION",
+        "0x10": "SIOEN",
+        "0x14": "SIOBGC0",
+        "0x18": "SIOBGC1",
+        "0x1c": "SIOCKST0",
+        "0x20": "SIOCKST1",
+        "0x24": "SIOCKSTEN",
+        "0x28": "SIOICK0",
+        "0x2c": "SIOICK1",
+        "0x30": "SIOICKEN",
+        "0x34": "SIOIDLY0",
+        "0x38": "SIOIDLY1",
+        "0x3c": "SIOIDLYEN",
+        "0x40": "SIOCSCNT",
+        "0x44": "SIOCSINT0",
+        "0x48": "SIOCSINT1",
+        "0x4c": "SIOPOL",
+        "0x50": "CSSEL",
+        "0x100": "DATABUF"
+      },
+      "source_files": [
+        "Makefile",
+        "pbl_sio.h",
+        "sdebug.h",
+        "sio.h",
+        "sio_lin.c"
+      ]
+    },
+    "cemmc_init": {
+      "tarball": "cemmc-init.tar.gz",
+      "copyright": "Copyright 2022 Sony Corporation, Socionext Inc.",
+      "license": "GPL",
+      "target_module": "crypto-emmc-init.ko",
+      "version": "1.0",
+      "tee_pta_uuid": "7e592a35-4637-054a-62b1-746ec079ea63",
+      "tee_commands": {
+        "CRYPT_EMMC_PTA_CMD_INIT": 1,
+        "CRYPT_EMMC_PTA_CMD_SETKEY": 2
+      },
+      "key_modes": [
+        "AES-XTS-128 (key1=16B, key2=16B)",
+        "AES-XTS-256 (key1=32B, key2=32B)"
+      ],
+      "unit_size_bounds_bytes": {
+        "min": 16,
+        "block_multiple": 16,
+        "max": 536870896
+      },
+      "clocks": [
+        "aclk",
+        "s_pclk",
+        "ns_pclk"
+      ],
+      "pm_resume_paths": [
+        "Hot resume (pm_is_mem_alive() == 1)",
+        "Snapshot Boot SSB (re-establishes TEE session)"
+      ],
+      "fpga_config_macro": "CONFIG_ARCH_CXD90XXX_FPGA",
+      "sony_makefile_build_targets": [
+        "BUILD_RULE_HOST_USERSPACE (MainLSI userspace)",
+        "BUILD_RULE_HOST_DRIVER (MainLSI Linux driver)",
+        "BUILD_RULE_LIRO (LIRO RTOS)",
+        "BUILD_RULE_MP_LIRO (IPS-X MP LIRO)",
+        "BUILD_RULE_CP (IPS-X CP)",
+        "BUILD_RULE_PROISP (Dpro proisp)"
+      ]
+    },
+    "cryptoram": {
+      "tarball": "cryptoram.tar.gz",
+      "copyright": "Copyright 2022 Sony Corporation; Copyright (c) 2018-2022 Socionext Inc.",
+      "license": "GPL-2.0",
+      "driver_name": "crypto_if",
+      "dt_compatible": "cxd,crypto_ram",
+      "hardware_engine": "Socionext NETSEC",
+      "version": "1.0",
+      "linux_crypto_priority": 10000,
+      "desc_ring_entries": 256,
+      "max_scatter_entries": 16,
+      "max_userspace_data_items": 255,
+      "userspace_ioctl_magic": "C",
+      "userspace_ioctls": [
+        "0: CRYPTO_IOCTL_INIT",
+        "1: CRYPTO_IOCTL_EXIT",
+        "2: CRYPTO_IOCTL_SET_CRYPTO_PARAM",
+        "3: CRYPTO_IOCTL_SET_ENC_PARAM",
+        "4: CRYPTO_IOCTL_SET_DEC_PARAM",
+        "5: CRYPTO_IOCTL_SET_AUTH_PARAM",
+        "6: CRYPTO_IOCTL_EXECUTE",
+        "7: CRYPTO_IOCTL_CANCEL",
+        "8: CRYPTO_IOCTL_RELEASE_DRV",
+        "9: CRYPTO_IOCTL_WAIT_COMPLETION"
+      ],
+      "registered_algorithms": {
+        "skcipher": [
+          "ecb(aes)",
+          "cbc(aes)",
+          "ctr(aes)"
+        ],
+        "aead": [
+          "gcm(aes)",
+          "ccm(aes)",
+          "rfc7539(chacha20,poly1305)"
+        ],
+        "shash": [
+          "md5",
+          "sha256",
+          "sha384",
+          "sha512",
+          "sha3-256",
+          "sha3-384",
+          "sha3-512"
+        ]
+      }
+    }
+  },
+  "usb_ethernet_drivers": {
+    "realtek_r8152v": {
+      "tarball": "R8152-USB-ETHER-Driver.tar.gz",
+      "driver_version": "v2.19.2 (2024/10/21)",
+      "chip_revisions": "RTL_VER_01..RTL_VER_17 (includes RTL8152, RTL8153, RTL8156A)",
+      "max_speed_support": "2500 Mbps (SPEED_2500)"
+    },
+    "asix_ax88179_178a": {
+      "tarball": "AX88179_178A-Driver.tar.gz",
+      "driver_version": "3.4.0",
+      "supported_families": [
+        "AX88179",
+        "AX88179A",
+        "AX88178A",
+        "AX88772D",
+        "AX88279 (programmer included)"
+      ]
+    }
+  }
+}
